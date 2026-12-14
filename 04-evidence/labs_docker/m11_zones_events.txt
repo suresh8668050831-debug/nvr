@@ -1,0 +1,7 @@
+events: 10 with zones: 5
+1797078715.758296-pahwop person zones ['dock_person', 'fence_line'] snap True
+1797078705.591802-c130nl car zones [] snap True
+1797078665.758428-wn0bm0 person zones ['dock_person'] snap True
+1797078651.008725-fzl0ms car zones ['fence_line'] snap True
+1797078647.602977-71m2w9 person zones [] snap True
+1797078608.008324-8pvtsl person zones ['dock_person', 'fence_line'] snap True

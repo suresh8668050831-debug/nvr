@@ -1,0 +1,20 @@
+55,59d54
+<       dock_person:
+<         friendly_name: Dock (person)
+<         coordinates: "0.5,0,1,0,1,1,0.5,1"
+<         objects:
+<           - person
+2026-12-12 17:12:30.221041616  Line #  : 45
+2026-12-12 17:12:30.221110313  [2026-12-12 17:12:30] frigate.util.config            INFO    : Migrating frigate config from 0.17-0 to 0.18-0...
+2026-12-12 17:12:30.221113088  Key     : cameras -> warehouse_cam -> ffmpeg -> inputs -> 1 -> roles -> 0
+2026-12-12 17:12:30.221119487  Value   : live
+--
+2026-12-12 17:12:30.221124283  
+2026-12-12 17:12:30.221144313  *************************************************************
+2026-12-12 17:12:30.221144821  ***    End Config Validation Errors                       ***
+2026-12-12 17:12:30.221147436  *************************************************************
+2026-12-12 17:12:30.221328076  [2026-12-12 17:12:30] frigate.util.config            INFO    : Migrating frigate config from 0.18-0 to 0.19-0...
+2026-12-12 17:12:30.221402297  [2026-12-12 17:12:30] frigate.util.config            INFO    : Finished frigate config migration...
+2026-12-12 17:12:30.221454958  [2026-12-12 17:12:30] frigate.util.config            INFO    : Checking if frigate config needs migration...
+2026-12-12 17:12:30.233608890  [2026-12-12 17:12:30] frigate.util.config            INFO    : frigate config does not need migration...
+s6-rc: info: service nginx successfully started

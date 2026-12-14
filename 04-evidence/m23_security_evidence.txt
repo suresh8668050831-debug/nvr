@@ -1,0 +1,20 @@
+# Lab 23 — Security verification (static part)
+
+Verified at commit `5cbfe3be`.
+
+| Check | Command | Result |
+|-------|---------|--------|
+| Auth port documented | `grep 8971 docs/docs/frigate/installation.md` | 3+ hits, authenticated UI/API |
+| Auth dependencies exist | `grep require_role/allow_any_authenticated frigate/api/auth.py` | present |
+| nginx headers active | `grep '^add_header' .../security_headers.conf` | `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` |
+| CSP / X-Frame-Options | same file | **absent by design** (file comment: HA iframe cards break) |
+| Secrets in example config | `grep -c 'password:' config/config.yml.example` | 0 |
+| Committed private keys | `grep -rl 'BEGIN ... PRIVATE KEY' config/ docs/` | none |
+| Auth guard list | `frigate/api/auth.py` | `/review`, `/reviews/` guarded |
+| Internal port 5000 | docs | internal, unauthenticated by design |
+
+Not verified here (needs a running stack): live curl codes on 8971/5000,
+external port scan for 5000/8554/8555, broker ACL publish denial.
+Those are marked BLOCKED in the master report.
+
+Evidence: `evidence/static_results.json` (LAB23 checks).

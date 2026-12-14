@@ -1,0 +1,149 @@
+[
+  {
+    "lab": "LAB17",
+    "kind": "pos",
+    "name": "duplicate storm 5x -> exactly 1 notification",
+    "pass": true,
+    "detail": "rows=1"
+  },
+  {
+    "lab": "LAB17",
+    "kind": "pos",
+    "name": "one audit row per delivery attempt",
+    "pass": true,
+    "detail": "audit_rows=5"
+  },
+  {
+    "lab": "LAB17",
+    "kind": "pos",
+    "name": "same key after 60 s cooldown -> 2nd notification",
+    "pass": true,
+    "detail": "rows=2"
+  },
+  {
+    "lab": "LAB17",
+    "kind": "neg",
+    "name": "camera outside alert set -> suppressed",
+    "pass": true,
+    "detail": "rows=2"
+  },
+  {
+    "lab": "LAB17",
+    "kind": "neg",
+    "name": "daytime event -> suppressed by schedule",
+    "pass": true,
+    "detail": "rows=2"
+  },
+  {
+    "lab": "LAB17",
+    "kind": "neg",
+    "name": "non-person label -> suppressed",
+    "pass": true,
+    "detail": "rows=2"
+  },
+  {
+    "lab": "LAB17",
+    "kind": "neg",
+    "name": "broker outage -> one liveness alert",
+    "pass": true,
+    "detail": "alerts=1"
+  },
+  {
+    "lab": "LAB17",
+    "kind": "pos",
+    "name": "broker restart -> reconciliation run recorded",
+    "pass": true,
+    "detail": "reconciliation=1"
+  },
+  {
+    "lab": "LAB19",
+    "kind": "pos",
+    "name": "two adjacent cameras, 8 s apart -> exactly 1 incident",
+    "pass": true,
+    "detail": "[{\"incident_id\": \"inc-1\", \"label\": \"person\", \"cameras\": [\"dock\", \"fence\"], \"evidence_ids\": [\"c1\", \"c2\"]}]"
+  },
+  {
+    "lab": "LAB19",
+    "kind": "neg",
+    "name": "same cameras 30 s apart -> 2 incidents",
+    "pass": true,
+    "detail": "delta > 15 s"
+  },
+  {
+    "lab": "LAB19",
+    "kind": "neg",
+    "name": "different labels -> 2 incidents",
+    "pass": true,
+    "detail": "label mismatch"
+  },
+  {
+    "lab": "LAB19",
+    "kind": "neg",
+    "name": "non-adjacent cameras -> 2 incidents",
+    "pass": true,
+    "detail": "adjacency map"
+  },
+  {
+    "lab": "LAB19",
+    "kind": "pos",
+    "name": "summary output satisfies schema",
+    "pass": true,
+    "detail": "{\"incident_id\": \"inc-1\", \"label\": \"person\", \"cameras\": [\"dock\", \"fence\"], \"evidence_ids\": [\"c1\", \"c2\"], \"summary\": \"person on dock, fence\"}"
+  },
+  {
+    "lab": "LAB19",
+    "kind": "neg",
+    "name": "schema-invalid summary rejected",
+    "pass": true,
+    "detail": "missing summary key"
+  },
+  {
+    "lab": "LAB21",
+    "kind": "pos",
+    "name": "golden_person_clip",
+    "pass": true,
+    "detail": "{\"verifier\": \"verifier_04_detection\", \"case\": \"golden_person_clip\", \"passed\": true, \"event_id\": \"g1\", \"evidence_files\": [\"m21_replay.log\"]}"
+  },
+  {
+    "lab": "LAB21",
+    "kind": "neg",
+    "name": "dog_clip_no_person",
+    "pass": true,
+    "detail": "{\"verifier\": \"verifier_04_detection\", \"case\": \"dog_clip_no_person\", \"passed\": true, \"event_id\": null, \"evidence_files\": [\"m21_replay.log\"]}"
+  },
+  {
+    "lab": "LAB21",
+    "kind": "neg",
+    "name": "person outside dock zone -> verifier reports no hit",
+    "pass": true,
+    "detail": "hits=0"
+  },
+  {
+    "lab": "LAB21",
+    "kind": "pos",
+    "name": "API and DB rows agree",
+    "pass": true,
+    "detail": "field-by-field equal"
+  },
+  {
+    "lab": "LAB21",
+    "kind": "neg",
+    "name": "API/DB mismatch is detected",
+    "pass": true,
+    "detail": "zones differ"
+  },
+  {
+    "lab": "LAB22",
+    "kind": "pos",
+    "name": "correlation ID rebuilds full incident path",
+    "pass": true,
+    "detail": "[[\"rule\", \"match\"], [\"cooldown\", \"pass\"], [\"send\", \"delivered\"]]"
+  },
+  {
+    "lab": "LAB22",
+    "kind": "neg",
+    "name": "unknown correlation ID returns no rows",
+    "pass": true,
+    "detail": "0 rows"
+  }
+]

@@ -1,0 +1,1120 @@
+[
+  {
+    "name": "version",
+    "method": "GET",
+    "path": "/api/version",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 8.5,
+    "bytes": 15,
+    "ctype": "text/plain; charset=utf-8",
+    "body_head": "0.19.0-5cbfe3be"
+  },
+  {
+    "name": "config",
+    "method": "GET",
+    "path": "/api/config",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 12.0,
+    "bytes": 27961,
+    "ctype": "application/json",
+    "body_head": "{\"version\":\"0.19-0\",\"safe_mode\":false,\"environment_vars\":{},\"logger\":{\"default\":\"info\",\"logs\":{}},\"auth\":{\"enabled\":true,\"reset_admin_password\":false,\"cookie_name\":\"frigate_token\","
+  },
+  {
+    "name": "config raw",
+    "method": "GET",
+    "path": "/api/config/raw",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 9.6,
+    "bytes": 1856,
+    "ctype": "text/plain; charset=utf-8",
+    "body_head": "\"# VisionGuard lab config - container paths (/config, /media/frigate).\\nmqtt:\\n  enabled: true\\n  host: mosquitto\\n  port: 1883\\n\\nauth:\\n  enabled: true\\n  reset_admin_password: f"
+  },
+  {
+    "name": "config raw paths",
+    "method": "GET",
+    "path": "/api/config/raw_paths",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 9.1,
+    "bytes": 370,
+    "ctype": "application/json",
+    "body_head": "{\"cameras\":{\"warehouse_cam\":{\"ffmpeg\":{\"inputs\":[{\"path\":\"rtsp://host.docker.internal:8654/warehouse_cam_sub\",\"roles\":[\"detect\"]},{\"path\":\"rtsp://host.docker.internal:8654/warehous"
+  },
+  {
+    "name": "config schema",
+    "method": "GET",
+    "path": "/api/config/schema.json",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 110.8,
+    "bytes": 65536,
+    "ctype": "application/json",
+    "body_head": "{\"$defs\":{\"AlertsConfig\":{\"additionalProperties\":false,\"description\":\"Configure alerts\",\"properties\":{\"enabled\":{\"default\":true,\"description\":\"Enable or disable alert generation fo"
+  },
+  {
+    "name": "stats",
+    "method": "GET",
+    "path": "/api/stats",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 9.7,
+    "bytes": 6466,
+    "ctype": "application/json",
+    "body_head": "{\"cameras\":{\"warehouse_cam\":{\"camera_fps\":5.1,\"process_fps\":5.0,\"skipped_fps\":0.0,\"skipped_pct\":0.0,\"dropped_fps\":0,\"dropped_pct\":0.0,\"detection_fps\":20.0,\"detection_enabled\":true,"
+  },
+  {
+    "name": "stats history",
+    "method": "GET",
+    "path": "/api/stats/history",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 14.6,
+    "bytes": 65536,
+    "ctype": "application/json",
+    "body_head": "[{\"cameras\":{\"warehouse_cam\":{\"camera_fps\":3.72,\"process_fps\":2.84,\"skipped_fps\":0.86,\"skipped_pct\":23.1,\"dropped_fps\":0,\"dropped_pct\":0.0,\"detection_fps\":5.37,\"detection_enabled\":"
+  },
+  {
+    "name": "auth headers (no cookie)",
+    "method": "GET",
+    "path": "/api/auth",
+    "status": 401,
+    "expected": [
+      401
+    ],
+    "pass": true,
+    "ms": 9.2,
+    "bytes": 0,
+    "ctype": "",
+    "body_head": ""
+  },
+  {
+    "name": "events default",
+    "method": "GET",
+    "path": "/api/events?limit=5",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 17.8,
+    "bytes": 4817,
+    "ctype": "application/json",
+    "body_head": "[{\"id\":\"1797219145.505005-qn7qtj\",\"camera\":\"warehouse_cam\",\"label\":\"person\",\"zones\":[\"dock_person\",\"fence_line\"],\"start_time\":1797219145.505005,\"end_time\":1797219155.756291,\"has_cl"
+  },
+  {
+    "name": "events by camera",
+    "method": "GET",
+    "path": "/api/events?limit=3&camera=warehouse_cam",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 14.9,
+    "bytes": 2876,
+    "ctype": "application/json",
+    "body_head": "[{\"id\":\"1797219145.505005-qn7qtj\",\"camera\":\"warehouse_cam\",\"label\":\"person\",\"zones\":[\"dock_person\",\"fence_line\"],\"start_time\":1797219145.505005,\"end_time\":1797219155.756291,\"has_cl"
+  },
+  {
+    "name": "events summary",
+    "method": "GET",
+    "path": "/api/events/summary?timezone=UTC",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 51.4,
+    "bytes": 65536,
+    "ctype": "application/json",
+    "body_head": "[{\"camera\":\"warehouse_cam\",\"label\":\"car\",\"sub_label\":null,\"data\":{\"box\":[0.009375,0.25555555555555554,0.246875,0.3388888888888889],\"region\":[0.0,0.0,0.5,0.8888888888888888],\"score\""
+  },
+  {
+    "name": "events explore",
+    "method": "GET",
+    "path": "/api/events/explore?limit=3",
+    "status": 200,
+    "expected": [
+      200,
+      422
+    ],
+    "pass": true,
+    "ms": 16.9,
+    "bytes": 4201,
+    "ctype": "application/json",
+    "body_head": "[{\"id\":\"1797219145.505005-qn7qtj\",\"camera\":\"warehouse_cam\",\"label\":\"person\",\"zones\":[\"dock_person\",\"fence_line\"],\"start_time\":1797219145.505005,\"end_time\":1797219155.756291,\"has_cl"
+  },
+  {
+    "name": "events search (semantic search off)",
+    "method": "GET",
+    "path": "/api/events/search?query=person&limit=3",
+    "status": 400,
+    "expected": [
+      400
+    ],
+    "pass": true,
+    "ms": 11.5,
+    "bytes": 60,
+    "ctype": "application/json",
+    "body_head": "{\"success\":false,\"message\":\"Semantic search is not enabled\"}"
+  },
+  {
+    "name": "event detail",
+    "method": "GET",
+    "path": "/api/events/1797219145.505005-qn7qtj",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 11.1,
+    "bytes": 1057,
+    "ctype": "application/json",
+    "body_head": "{\"id\":\"1797219145.505005-qn7qtj\",\"label\":\"person\",\"sub_label\":null,\"camera\":\"warehouse_cam\",\"start_time\":1797219145.505005,\"end_time\":1797219155.756291,\"false_positive\":null,\"zones"
+  },
+  {
+    "name": "event snapshot",
+    "method": "GET",
+    "path": "/api/events/1797219145.505005-qn7qtj/snapshot.jpg",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 22.1,
+    "bytes": 9541,
+    "ctype": "image/jpeg",
+    "body_head": "\ufffd\ufffd\ufffd\ufffd\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000\u0001\u0000\u0001\u0000\u0000\ufffd\ufffd\u0000C\u0000\r\t \u000b \b\r\u000b \u000b\u000e\u000e\r\u000f\u0013 \u0015\u0013\u0012\u0012\u0013'\u001c\u001e\u0017 .)10.)-,3:J>36F7,-@WAFLNRSR2>ZaZP`JQRO\ufffd\ufffd\u0000C\u0001\u000e\u000e\u000e\u0013\u0011\u0013&\u0015\u0015&O5-5OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO\ufffd\ufffd\u0000\u0011\b\u0001h\u0002\ufffd\u0003\u0001\"\u0000\u0002\u0011\u0001\u0003\u0011\u0001\ufffd\ufffd\u0000"
+  },
+  {
+    "name": "event thumbnail",
+    "method": "GET",
+    "path": "/api/events/1797219145.505005-qn7qtj/thumbnail.jpg",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 18.4,
+    "bytes": 1989,
+    "ctype": "image/jpeg",
+    "body_head": "\ufffd\ufffd\ufffd\ufffd\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000\u0001\u0000\u0001\u0000\u0000\ufffd\ufffd\u0000C\u0000 \u0007\u0007\b\u0007\u0006 \b\b\b\u000b  \u000b\u000e\u0018\u0010\u000e\r\r\u000e\u001d\u0015\u0016\u0011\u0018#\u001f%$\"\u001f\"!&+7/&)4)!\"0A149;>>>%.DIC<H7=>;\ufffd\ufffd\u0000C\u0001 \u000b\u000b\u000e\r\u000e\u001c\u0010\u0010\u001c;(\"(;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\ufffd\ufffd\u0000\u0011\b\u0000\ufffd\u0000\ufffd\u0003\u0001\"\u0000\u0002\u0011\u0001\u0003\u0011\u0001\ufffd\ufffd\u0000"
+  },
+  {
+    "name": "event snapshot clean",
+    "method": "GET",
+    "path": "/api/events/1797219145.505005-qn7qtj/snapshot-clean.webp",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 15.9,
+    "bytes": 3412,
+    "ctype": "image/webp",
+    "body_head": "RIFFL\r\u0000\u0000WEBPVP8 @\r\u0000\u0000\ufffd|\u0000\ufffd\u0001*\ufffd\u0002h\u0001>\ufffdZ\ufffdO'%\ufffd\ufffd\ufffdUX\ufffd\ufffd\u0016\ufffdin\ufffdF\ufffdfNX\u0013\ufffd\ufffdf\ufffd\ufffd/i\ufffd\u05fc\ufffd\ufffd\ufffd\u001f\ufffd\ufffd\u0006\ufffd%\ufffdF\ufffd[\ufffd<\ufffd<\ufffd\ufffd,\ufffd\ufffd^}j\ufffd\ufffdb\u001a|\ufffd\ufffd\u0012\ufffd^\ufffd\ufffdM\u0018\u0017\ufffdO?\ufffd;\u007fhV\ufffd\ufffd\u0010;\ufffd\ufffd\ufffd\ufffd\ufffdu}\ufffd\ufffdYE%\ufffd\ufffd4&\u001b*s\u0012\ufffdY\ufffd\u0016\ufffd\u0014\ufffd'\ufffd\u001c[\ufffd+o\u0003\ufffd8y9\ufffdT\ufffd\u007f\ufffdv\u007f\ufffd\u038f\ufffd\u00070\ufffdU\ufffdXz\ufffd\ufffd\ufffd^"
+  },
+  {
+    "name": "event preview gif",
+    "method": "GET",
+    "path": "/api/events/1797219145.505005-qn7qtj/preview.gif",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 90.6,
+    "bytes": 38316,
+    "ctype": "image/gif",
+    "body_head": "GIF89a@\u0001\ufffd\u0000\ufffd\u001f\u0000\u0000\u0000\u0000$\u0000\u0000H\u0000\u0000l\u0000\u0000\ufffd\u0000\u0000\ufffd\u0000\u0000\ufffd\u0000\u0000\ufffd\u0000\u0000\u0000$\u0000$$\u0000H$\u0000l$\u0000\ufffd$\u0000\ufffd$\u0000\ufffd$\u0000\ufffd$\u0000\u0000H\u0000$H\u0000HH\u0000lH\u0000\ufffdH\u0000\ufffdH\u0000\ufffdH\u0000\ufffdH\u0000\u0000l\u0000$l\u0000Hl\u0000ll\u0000\ufffdl\u0000\ufffdl\u0000\ufffdl\u0000\ufffdl\u0000\u0000\ufffd\u0000$\ufffd\u0000H\ufffd\u0000l\ufffd\u0000\ufffd\ufffd\u0000\ufffd\ufffd\u0000\u0610\u0000\ufffd\ufffd\u0000\u0000\ufffd\u0000$\ufffd\u0000H\ufffd\u0000l\ufffd\u0000\ufffd\ufffd\u0000\ufffd\ufffd\u0000\u0634\u0000\ufffd\ufffd\u0000\u0000\ufffd\u0000$\ufffd\u0000H\ufffd\u0000l\ufffd\u0000\ufffd\ufffd\u0000\ufffd\ufffd\u0000\ufffd\ufffd\u0000\ufffd\ufffd"
+  },
+  {
+    "name": "event clip (first 64 KB)",
+    "method": "GET",
+    "path": "/api/events/1797219145.505005-qn7qtj/clip.mp4",
+    "status": 200,
+    "expected": [
+      200,
+      206
+    ],
+    "pass": true,
+    "ms": 107.6,
+    "bytes": 65536,
+    "ctype": "video/mp4",
+    "body_head": "\u0000\u0000\u0000$ftypisom\u0000\u0000\u0002\u0000isomiso6iso2avc1mp41\u0000\u0000\u0003\u0006moov\u0000\u0000\u0000lmvhd\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0003\ufffd\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000@\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0002\u0000\u0000\u0002\btrak\u0000\u0000\u0000\\tkhd\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+  },
+  {
+    "name": "review list",
+    "method": "GET",
+    "path": "/api/review?limit=5",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 16.0,
+    "bytes": 3746,
+    "ctype": "application/json",
+    "body_head": "[{\"id\":\"1797218704.751101-vijtac\",\"camera\":\"warehouse_cam\",\"start_time\":1797218704.751101,\"end_time\":null,\"severity\":\"alert\",\"thumb_path\":\"/media/frigate/clips/review/thumb-warehou"
+  },
+  {
+    "name": "review summary",
+    "method": "GET",
+    "path": "/api/review/summary",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 16.7,
+    "bytes": 207,
+    "ctype": "application/json",
+    "body_head": "{\"last24Hours\":{\"reviewed_alert\":0,\"reviewed_detection\":0,\"total_alert\":5,\"total_detection\":0},\"2026-12-14\":{\"day\":\"2026-12-14\",\"reviewed_alert\":0,\"reviewed_detection\":0,\"total_ale"
+  },
+  {
+    "name": "review motion activity",
+    "method": "GET",
+    "path": "/api/review/activity/motion",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 45.7,
+    "bytes": 6351,
+    "ctype": "application/json",
+    "body_head": "[{\"start_time\":1797217140,\"motion\":29.500978469848633,\"camera\":\"warehouse_cam_hq,warehouse_cam\"},{\"start_time\":1797217170,\"motion\":71.624267578125,\"camera\":\"warehouse_cam_hq,wareho"
+  },
+  {
+    "name": "review by event",
+    "method": "GET",
+    "path": "/api/review/event/1797219145.505005-qn7qtj",
+    "status": 404,
+    "expected": [
+      200,
+      404
+    ],
+    "pass": true,
+    "ms": 10.7,
+    "bytes": 51,
+    "ctype": "application/json",
+    "body_head": "{\"success\":false,\"message\":\"Review item not found\"}"
+  },
+  {
+    "name": "review segment",
+    "method": "GET",
+    "path": "/api/review/1797218704.751101-vijtac",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 9.1,
+    "bytes": 1081,
+    "ctype": "application/json",
+    "body_head": "{\"id\":\"1797218704.751101-vijtac\",\"camera\":\"warehouse_cam\",\"start_time\":1797218704.751101,\"end_time\":null,\"severity\":\"alert\",\"thumb_path\":\"/media/frigate/clips/review/thumb-warehous"
+  },
+  {
+    "name": "review clip (first 64 KB)",
+    "method": "GET",
+    "path": "/api/review/1797218704.751101-vijtac/clip.mp4",
+    "status": 200,
+    "expected": [
+      200,
+      206
+    ],
+    "pass": true,
+    "ms": 114.3,
+    "bytes": 65536,
+    "ctype": "video/mp4",
+    "body_head": "\u0000\u0000\u0000$ftypisom\u0000\u0000\u0002\u0000isomiso6iso2avc1mp41\u0000\u0000\u0003\u0006moov\u0000\u0000\u0000lmvhd\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0003\ufffd\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000@\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0002\u0000\u0000\u0002\btrak\u0000\u0000\u0000\\tkhd\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+  },
+  {
+    "name": "labels",
+    "method": "GET",
+    "path": "/api/labels",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 21.7,
+    "bytes": 16,
+    "ctype": "application/json",
+    "body_head": "[\"car\",\"person\"]"
+  },
+  {
+    "name": "audio_labels",
+    "method": "GET",
+    "path": "/api/audio_labels",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 12.3,
+    "bytes": 9024,
+    "ctype": "application/json",
+    "body_head": "{\"0\":\"speech\",\"1\":\"speech\",\"2\":\"speech\",\"3\":\"speech\",\"4\":\"babbling\",\"5\":\"speech\",\"6\":\"yell\",\"7\":\"bellow\",\"8\":\"whoop\",\"9\":\"yell\",\"10\":\"yell\",\"11\":\"yell\",\"12\":\"whispering\",\"13\":\"laug"
+  },
+  {
+    "name": "sub_labels",
+    "method": "GET",
+    "path": "/api/sub_labels",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 12.6,
+    "bytes": 2,
+    "ctype": "application/json",
+    "body_head": "[]"
+  },
+  {
+    "name": "categorized_object_names",
+    "method": "GET",
+    "path": "/api/categorized_object_names",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 9.7,
+    "bytes": 155,
+    "ctype": "application/json",
+    "body_head": "{\"car\":[\"amazon\",\"an_post\",\"canada_post\",\"dhl\",\"dpd\",\"fedex\",\"gls\",\"nzpost\",\"postnl\",\"postnord\",\"purolator\",\"royal_mail\",\"ups\",\"usps\"],\"person\":[\"amazon\"]}"
+  },
+  {
+    "name": "profile",
+    "method": "GET",
+    "path": "/api/profile",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 9.1,
+    "bytes": 94,
+    "ctype": "application/json",
+    "body_head": "{\"username\":\"anonymous\",\"role\":\"admin\",\"allowed_cameras\":[\"warehouse_cam_hq\",\"warehouse_cam\"]}"
+  },
+  {
+    "name": "active",
+    "method": "GET",
+    "path": "/api/profile/active",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 9.4,
+    "bytes": 23,
+    "ctype": "application/json",
+    "body_head": "{\"active_profile\":null}"
+  },
+  {
+    "name": "profiles",
+    "method": "GET",
+    "path": "/api/profiles",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 14.8,
+    "bytes": 57,
+    "ctype": "application/json",
+    "body_head": "{\"profiles\":[],\"active_profile\":null,\"last_activated\":{}}"
+  },
+  {
+    "name": "presets",
+    "method": "GET",
+    "path": "/api/ffmpeg/presets",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 11.9,
+    "bytes": 533,
+    "ctype": "application/json",
+    "body_head": "{\"hwaccel_args\":[\"preset-vaapi\",\"preset-intel-qsv-h264\",\"preset-intel-qsv-h265\",\"preset-nvidia\"],\"input_args\":[\"preset-http-jpeg-generic\",\"preset-http-mjpeg-generic\",\"preset-http-r"
+  },
+  {
+    "name": "recordings/summary",
+    "method": "GET",
+    "path": "/api/recordings/summary",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 12.7,
+    "bytes": 19,
+    "ctype": "application/json",
+    "body_head": "{\"2026-12-14\":true}"
+  },
+  {
+    "name": "recordings/storage",
+    "method": "GET",
+    "path": "/api/recordings/storage",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 12.1,
+    "bytes": 290,
+    "ctype": "application/json",
+    "body_head": "{\"warehouse_cam\":{\"usage\":122.13,\"bandwidth\":229.55,\"streams\":{\"main\":{\"usage\":122.13,\"bandwidth\":229.55}},\"usage_percent\":0.11110272157546987},\"warehouse_cam_hq\":{\"usage\":122.13,\""
+  },
+  {
+    "name": "recordings/unavailable",
+    "method": "GET",
+    "path": "/api/recordings/unavailable?cameras=warehouse_cam&after=1797215563&before=1797219163&scale=1",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 13.5,
+    "bytes": 241,
+    "ctype": "application/json",
+    "body_head": "[{\"start_time\":1797215563,\"end_time\":1797217157},{\"start_time\":1797217887,\"end_time\":1797217916},{\"start_time\":1797218276,\"end_time\":1797218301},{\"start_time\":1797218662,\"end_time\""
+  },
+  {
+    "name": "warehouse_cam",
+    "method": "GET",
+    "path": "/api/warehouse_cam",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 2376.2,
+    "bytes": 65536,
+    "ctype": "multipart/x-mixed-replace;boundary=frame",
+    "body_head": "--frame\r Content-Type: image/jpeg\r \r \ufffd\ufffd\ufffd\ufffd\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000\u0001\u0000\u0001\u0000\u0000\ufffd\ufffd\u0000C\u0000 \u0007\u0007\b\u0007\u0006 \b\b\b\u000b  \u000b\u000e\u0018\u0010\u000e\r\r\u000e\u001d\u0015\u0016\u0011\u0018#\u001f%$\"\u001f\"!&+7/&)4)!\"0A149;>>>%.DIC<H7=>;\ufffd\ufffd\u0000C\u0001 \u000b\u000b\u000e\r\u000e\u001c\u0010\u0010\u001c;(\"(;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+  },
+  {
+    "name": "warehouse_cam/latest.jpg",
+    "method": "GET",
+    "path": "/api/warehouse_cam/latest.jpg",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 18.7,
+    "bytes": 10346,
+    "ctype": "image/jpeg",
+    "body_head": "\ufffd\ufffd\ufffd\ufffd\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000\u0001\u0000\u0001\u0000\u0000\ufffd\ufffd\u0000C\u0000 \u0007\u0007\b\u0007\u0006 \b\b\b\u000b  \u000b\u000e\u0018\u0010\u000e\r\r\u000e\u001d\u0015\u0016\u0011\u0018#\u001f%$\"\u001f\"!&+7/&)4)!\"0A149;>>>%.DIC<H7=>;\ufffd\ufffd\u0000C\u0001 \u000b\u000b\u000e\r\u000e\u001c\u0010\u0010\u001c;(\"(;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\ufffd\ufffd\u0000\u0011\b\u0001h\u0002\ufffd\u0003\u0001\"\u0000\u0002\u0011\u0001\u0003\u0011\u0001\ufffd\ufffd\u0000"
+  },
+  {
+    "name": "warehouse_cam/grid.jpg",
+    "method": "GET",
+    "path": "/api/warehouse_cam/grid.jpg",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 21.0,
+    "bytes": 25201,
+    "ctype": "image/jpeg",
+    "body_head": "\ufffd\ufffd\ufffd\ufffd\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000\u0001\u0000\u0001\u0000\u0000\ufffd\ufffd\u0000C\u0000 \u0007\u0007\b\u0007\u0006 \b\b\b\u000b  \u000b\u000e\u0018\u0010\u000e\r\r\u000e\u001d\u0015\u0016\u0011\u0018#\u001f%$\"\u001f\"!&+7/&)4)!\"0A149;>>>%.DIC<H7=>;\ufffd\ufffd\u0000C\u0001 \u000b\u000b\u000e\r\u000e\u001c\u0010\u0010\u001c;(\"(;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\ufffd\ufffd\u0000\u0011\b\u0001h\u0002\ufffd\u0003\u0001\"\u0000\u0002\u0011\u0001\u0003\u0011\u0001\ufffd\ufffd\u0000"
+  },
+  {
+    "name": "warehouse_cam/recordings",
+    "method": "GET",
+    "path": "/api/warehouse_cam/recordings",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 56.2,
+    "bytes": 65536,
+    "ctype": "application/json",
+    "body_head": "[{\"id\":\"1797217157.0-eufjzt\",\"start_time\":1797217157,\"end_time\":1797217169.489967,\"segment_size\":0.9,\"motion\":507,\"objects\":0,\"motion_heatmap\":{\"0\":38,\"1\":27,\"2\":24,\"3\":26,\"4\":32,\""
+  },
+  {
+    "name": "warehouse_cam/recordings/summary",
+    "method": "GET",
+    "path": "/api/warehouse_cam/recordings/summary",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 16.3,
+    "bytes": 186,
+    "ctype": "application/json",
+    "body_head": "[{\"events\":91,\"hours\":[{\"hour\":\"09\",\"events\":9,\"motion\":16353,\"objects\":218,\"duration\":149},{\"hour\":\"08\",\"events\":82,\"motion\":185100,\"objects\":1038,\"duration\":1764}],\"day\":\"2026-12"
+  },
+  {
+    "name": "warehouse_cam/recordings/coverage",
+    "method": "GET",
+    "path": "/api/warehouse_cam/recordings/coverage?after=1797215563&before=1797219163",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 16.1,
+    "bytes": 687,
+    "ctype": "application/json",
+    "body_head": "{\"spans\":[{\"start_time\":1797217157,\"end_time\":1797217316.466744,\"streams\":[\"main\"]},{\"start_time\":1797217317.50394,\"end_time\":1797217886.097341,\"streams\":[\"main\"]},{\"start_time\":17"
+  },
+  {
+    "name": "warehouse_cam/person/best.jpg",
+    "method": "GET",
+    "path": "/api/warehouse_cam/person/best.jpg",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 11.1,
+    "bytes": 1989,
+    "ctype": "image/jpeg",
+    "body_head": "\ufffd\ufffd\ufffd\ufffd\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000\u0001\u0000\u0001\u0000\u0000\ufffd\ufffd\u0000C\u0000 \u0007\u0007\b\u0007\u0006 \b\b\b\u000b  \u000b\u000e\u0018\u0010\u000e\r\r\u000e\u001d\u0015\u0016\u0011\u0018#\u001f%$\"\u001f\"!&+7/&)4)!\"0A149;>>>%.DIC<H7=>;\ufffd\ufffd\u0000C\u0001 \u000b\u000b\u000e\r\u000e\u001c\u0010\u0010\u001c;(\"(;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\ufffd\ufffd\u0000\u0011\b\u0000\ufffd\u0000\ufffd\u0003\u0001\"\u0000\u0002\u0011\u0001\u0003\u0011\u0001\ufffd\ufffd\u0000"
+  },
+  {
+    "name": "warehouse_cam/person/snapshot.jpg",
+    "method": "GET",
+    "path": "/api/warehouse_cam/person/snapshot.jpg",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 28.0,
+    "bytes": 9541,
+    "ctype": "image/jpeg",
+    "body_head": "\ufffd\ufffd\ufffd\ufffd\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000\u0001\u0000\u0001\u0000\u0000\ufffd\ufffd\u0000C\u0000\r\t \u000b \b\r\u000b \u000b\u000e\u000e\r\u000f\u0013 \u0015\u0013\u0012\u0012\u0013'\u001c\u001e\u0017 .)10.)-,3:J>36F7,-@WAFLNRSR2>ZaZP`JQRO\ufffd\ufffd\u0000C\u0001\u000e\u000e\u000e\u0013\u0011\u0013&\u0015\u0015&O5-5OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO\ufffd\ufffd\u0000\u0011\b\u0001h\u0002\ufffd\u0003\u0001\"\u0000\u0002\u0011\u0001\u0003\u0011\u0001\ufffd\ufffd\u0000"
+  },
+  {
+    "name": "warehouse_cam/person/thumbnail.jpg",
+    "method": "GET",
+    "path": "/api/warehouse_cam/person/thumbnail.jpg",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 13.1,
+    "bytes": 1989,
+    "ctype": "image/jpeg",
+    "body_head": "\ufffd\ufffd\ufffd\ufffd\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000\u0001\u0000\u0001\u0000\u0000\ufffd\ufffd\u0000C\u0000 \u0007\u0007\b\u0007\u0006 \b\b\b\u000b  \u000b\u000e\u0018\u0010\u000e\r\r\u000e\u001d\u0015\u0016\u0011\u0018#\u001f%$\"\u001f\"!&+7/&)4)!\"0A149;>>>%.DIC<H7=>;\ufffd\ufffd\u0000C\u0001 \u000b\u000b\u000e\r\u000e\u001c\u0010\u0010\u001c;(\"(;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\ufffd\ufffd\u0000\u0011\b\u0000\ufffd\u0000\ufffd\u0003\u0001\"\u0000\u0002\u0011\u0001\u0003\u0011\u0001\ufffd\ufffd\u0000"
+  },
+  {
+    "name": "ptz info (no ptz configured)",
+    "method": "GET",
+    "path": "/api/warehouse_cam/ptz/info",
+    "status": 200,
+    "expected": [
+      200,
+      400,
+      404
+    ],
+    "pass": true,
+    "ms": 12.4,
+    "bytes": 2,
+    "ctype": "application/json",
+    "body_head": "{}"
+  },
+  {
+    "name": "go2rtc/streams",
+    "method": "GET",
+    "path": "/api/go2rtc/streams",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 12.2,
+    "bytes": 2,
+    "ctype": "application/json",
+    "body_head": "{}"
+  },
+  {
+    "name": "go2rtc/streams/warehouse_cam",
+    "method": "GET",
+    "path": "/api/go2rtc/streams/warehouse_cam",
+    "status": 500,
+    "expected": [
+      500
+    ],
+    "pass": true,
+    "ms": 13.9,
+    "bytes": 56,
+    "ctype": "application/json",
+    "body_head": "{\"success\":false,\"message\":\"Error fetching stream data\"}"
+  },
+  {
+    "name": "go2rtc/streams/warehouse_cam/bitrate",
+    "method": "GET",
+    "path": "/api/go2rtc/streams/warehouse_cam/bitrate",
+    "status": 404,
+    "expected": [
+      404
+    ],
+    "pass": true,
+    "ms": 6.8,
+    "bytes": 44,
+    "ctype": "application/json",
+    "body_head": "{\"success\":false,\"message\":\"Unknown stream\"}"
+  },
+  {
+    "name": "hardware/hwaccel",
+    "method": "GET",
+    "path": "/api/hardware/hwaccel",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 9.4,
+    "bytes": 33,
+    "ctype": "application/json",
+    "body_head": "{\"recommended\":\"\",\"available\":[]}"
+  },
+  {
+    "name": "hardware/probe",
+    "method": "GET",
+    "path": "/api/hardware/probe",
+    "status": 200,
+    "expected": [
+      200,
+      500
+    ],
+    "pass": true,
+    "ms": 11.6,
+    "bytes": 113,
+    "ctype": "application/json",
+    "body_head": "[{\"key\":\"cpu\",\"detector\":\"cpu\",\"name\":\"CPU\",\"units\":[{\"device\":\"cpu\",\"label\":\"CPU\"}],\"count\":1,\"unlimited\":true}]"
+  },
+  {
+    "name": "vainfo",
+    "method": "GET",
+    "path": "/api/vainfo",
+    "status": 200,
+    "expected": [
+      200,
+      400,
+      500
+    ],
+    "pass": true,
+    "ms": 11.4,
+    "bytes": 177,
+    "ctype": "application/json",
+    "body_head": "{\"return_code\":1,\"stderr\":\"error: XDG_RUNTIME_DIR is invalid or not set in the environment.\\nerror: can't connect to X server!\\nerror: failed to initialize display\",\"stdout\":\"\"}"
+  },
+  {
+    "name": "nvinfo",
+    "method": "GET",
+    "path": "/api/nvinfo",
+    "status": 200,
+    "expected": [
+      200,
+      400,
+      500
+    ],
+    "pass": true,
+    "ms": 6.8,
+    "bytes": 2,
+    "ctype": "application/json",
+    "body_head": "{}"
+  },
+  {
+    "name": "metrics",
+    "method": "GET",
+    "path": "/api/metrics",
+    "status": 200,
+    "expected": [
+      200,
+      403
+    ],
+    "pass": true,
+    "ms": 10.6,
+    "bytes": 33931,
+    "ctype": "text/plain; version=1.0.0; charset=utf-8",
+    "body_head": "# HELP python_gc_objects_collected_total Objects collected during gc # TYPE python_gc_objects_collected_total counter python_gc_objects_collected_total{generation=\"0\"} 10799.0 pyth"
+  },
+  {
+    "name": "timeline",
+    "method": "GET",
+    "path": "/api/timeline",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 6.8,
+    "bytes": 37629,
+    "ctype": "application/json",
+    "body_head": "[{\"timestamp\":1797076170.764457,\"camera\":\"warehouse_cam\",\"source\":\"tracked_object\",\"source_id\":\"1797076170.764457-s021w4\",\"class_type\":\"visible\",\"data\":{\"box\":[0.040625,0.102777777"
+  },
+  {
+    "name": "timeline/hourly",
+    "method": "GET",
+    "path": "/api/timeline/hourly",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 10.2,
+    "bytes": 65536,
+    "ctype": "application/json",
+    "body_head": "{\"start\":1797219150.506405,\"end\":1797217464.338665,\"count\":200,\"hours\":{\"1797220800.0\":[{\"camera\":\"warehouse_cam\",\"timestamp\":1797219023.084679,\"data\":{\"box\":[0.0359375,0.080555555"
+  },
+  {
+    "name": "triggers/status/warehouse_cam",
+    "method": "GET",
+    "path": "/api/triggers/status/warehouse_cam",
+    "status": 404,
+    "expected": [
+      404
+    ],
+    "pass": true,
+    "ms": 10.6,
+    "bytes": 72,
+    "ctype": "application/json",
+    "body_head": "{\"success\":false,\"message\":\"No triggers found for camera warehouse_cam\"}"
+  },
+  {
+    "name": "exports",
+    "method": "GET",
+    "path": "/api/exports",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 12.6,
+    "bytes": 266,
+    "ctype": "application/json",
+    "body_head": "[{\"id\":\"warehouse_cam_gfhfla\",\"camera\":\"warehouse_cam\",\"name\":\"lab12_export\",\"date\":1797079374,\"video_path\":\"/media/frigate/exports/lab12_export_gfhfla.mp4\",\"thumb_path\":\"/media/fr"
+  },
+  {
+    "name": "jobs/export",
+    "method": "GET",
+    "path": "/api/jobs/export",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 8.7,
+    "bytes": 2,
+    "ctype": "application/json",
+    "body_head": "[]"
+  },
+  {
+    "name": "notices",
+    "method": "GET",
+    "path": "/api/notices",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 11.1,
+    "bytes": 593,
+    "ctype": "application/json",
+    "body_head": "[{\"id\":\"failed_login:admin:1797218967\",\"kind\":\"failed_login\",\"severity\":\"warning\",\"category\":\"system\",\"scope\":\"admin:1797218967\",\"params\":{\"user\":\"admin\"},\"link\":\"/logs\",\"first_see"
+  },
+  {
+    "name": "notices/stats",
+    "method": "GET",
+    "path": "/api/notices/stats",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 9.4,
+    "bytes": 417,
+    "ctype": "application/json",
+    "body_head": "[{\"kind\":\"analytics_prompt\",\"occurrences\":1,\"acknowledgements\":0,\"mutes\":0,\"first_seen\":1797075863.019993,\"last_seen\":1797075863.019993,\"reported_occurrences\":0,\"reported_acknowled"
+  },
+  {
+    "name": "notices/muted_checks",
+    "method": "GET",
+    "path": "/api/notices/muted_checks",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 12.7,
+    "bytes": 2,
+    "ctype": "application/json",
+    "body_head": "[]"
+  },
+  {
+    "name": "notifications/pubkey",
+    "method": "GET",
+    "path": "/api/notifications/pubkey",
+    "status": 400,
+    "expected": [
+      400
+    ],
+    "pass": true,
+    "ms": 13.2,
+    "bytes": 60,
+    "ctype": "application/json",
+    "body_head": "{\"success\":false,\"message\":\"Notifications are not enabled.\"}"
+  },
+  {
+    "name": "logs/frigate",
+    "method": "GET",
+    "path": "/api/logs/frigate",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 12.8,
+    "bytes": 50168,
+    "ctype": "application/json",
+    "body_head": "{\"totalLines\":465,\"lines\":[\"2026-12-14 08:54:47.993073005  [INFO] Preparing Frigate...\",\"2026-12-14 08:54:48.332027667  [INFO] Starting Frigate...\",\"2026-12-14 08:54:49.663356346  "
+  },
+  {
+    "name": "unknown endpoint",
+    "method": "GET",
+    "path": "/api/nope",
+    "status": 404,
+    "expected": [
+      404
+    ],
+    "pass": true,
+    "ms": 12.2,
+    "bytes": 46,
+    "ctype": "application/json",
+    "body_head": "{\"success\":false,\"message\":\"Camera not found\"}"
+  },
+  {
+    "name": "bad event id",
+    "method": "GET",
+    "path": "/api/events/not-an-id",
+    "status": 404,
+    "expected": [
+      404
+    ],
+    "pass": true,
+    "ms": 12.7,
+    "bytes": 17,
+    "ctype": "application/json",
+    "body_head": "\"Event not found\""
+  },
+  {
+    "name": "bad review id",
+    "method": "GET",
+    "path": "/api/review/not-an-id",
+    "status": 404,
+    "expected": [
+      404
+    ],
+    "pass": true,
+    "ms": 11.1,
+    "bytes": 51,
+    "ctype": "application/json",
+    "body_head": "{\"success\":false,\"message\":\"Review item not found\"}"
+  },
+  {
+    "name": "bad limit type",
+    "method": "GET",
+    "path": "/api/events?limit=abc",
+    "status": 422,
+    "expected": [
+      422
+    ],
+    "pass": true,
+    "ms": 9.8,
+    "bytes": 151,
+    "ctype": "application/json",
+    "body_head": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"query\",\"limit\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}"
+  },
+  {
+    "name": "bad label",
+    "method": "GET",
+    "path": "/api/warehouse_cam/unicorn/best.jpg",
+    "status": 404,
+    "expected": [
+      404
+    ],
+    "pass": true,
+    "ms": 11.6,
+    "bytes": 45,
+    "ctype": "application/json",
+    "body_head": "{\"success\":false,\"message\":\"Event not found\"}"
+  },
+  {
+    "name": "unknown camera",
+    "method": "GET",
+    "path": "/api/nope_cam/latest.jpg",
+    "status": 404,
+    "expected": [
+      404
+    ],
+    "pass": true,
+    "ms": 9.8,
+    "bytes": 46,
+    "ctype": "application/json",
+    "body_head": "{\"success\":false,\"message\":\"Camera not found\"}"
+  },
+  {
+    "name": "bad image extension",
+    "method": "GET",
+    "path": "/api/warehouse_cam/latest.bmp",
+    "status": 422,
+    "expected": [
+      400,
+      404,
+      422
+    ],
+    "pass": true,
+    "ms": 9.6,
+    "bytes": 176,
+    "ctype": "application/json",
+    "body_head": "{\"detail\":[{\"type\":\"enum\",\"loc\":[\"path\",\"extension\"],\"msg\":\"Input should be 'webp', 'png', 'jpg' or 'jpeg'\",\"input\":\"bmp\",\"ctx\":{\"expected\":\"'webp', 'png', 'jpg' or 'jpeg'\"}}]}"
+  },
+  {
+    "name": "wrong method on version",
+    "method": "DELETE",
+    "path": "/api/version",
+    "status": 405,
+    "expected": [
+      405
+    ],
+    "pass": true,
+    "ms": 8.6,
+    "bytes": 31,
+    "ctype": "application/json",
+    "body_head": "{\"detail\":\"Method Not Allowed\"}"
+  },
+  {
+    "name": "wrong method on events",
+    "method": "PUT",
+    "path": "/api/events",
+    "status": 405,
+    "expected": [
+      405
+    ],
+    "pass": true,
+    "ms": 9.6,
+    "bytes": 31,
+    "ctype": "application/json",
+    "body_head": "{\"detail\":\"Method Not Allowed\"}"
+  },
+  {
+    "name": "export without camera",
+    "method": "GET",
+    "path": "/api/export",
+    "status": 404,
+    "expected": [
+      404
+    ],
+    "pass": true,
+    "ms": 10.7,
+    "bytes": 46,
+    "ctype": "application/json",
+    "body_head": "{\"success\":false,\"message\":\"Camera not found\"}"
+  },
+  {
+    "name": "login endpoint on GET",
+    "method": "GET",
+    "path": "/api/login",
+    "status": 401,
+    "expected": [
+      401
+    ],
+    "pass": true,
+    "ms": 6.3,
+    "bytes": 38,
+    "ctype": "application/json",
+    "body_head": "{\"detail\":\"No authorization headers.\"}"
+  },
+  {
+    "name": "TLS version without cookie",
+    "method": "GET",
+    "path": "/api/version",
+    "status": 401,
+    "expected": [
+      401
+    ],
+    "pass": true,
+    "ms": 23.0,
+    "bytes": 172,
+    "ctype": "text/html",
+    "body_head": "<html>\r <head><title>401 Authorization Required</title></head>\r <body>\r <center><h1>401 Authorization Required</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r "
+  },
+  {
+    "name": "TLS stats without cookie",
+    "method": "GET",
+    "path": "/api/stats",
+    "status": 401,
+    "expected": [
+      401
+    ],
+    "pass": true,
+    "ms": 26.7,
+    "bytes": 172,
+    "ctype": "text/html",
+    "body_head": "<html>\r <head><title>401 Authorization Required</title></head>\r <body>\r <center><h1>401 Authorization Required</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r "
+  },
+  {
+    "name": "TLS login",
+    "method": "POST",
+    "path": "/api/login",
+    "status": 200,
+    "expected": [
+      200
+    ],
+    "pass": true,
+    "ms": 406.3,
+    "bytes": 0,
+    "ctype": "",
+    "body_head": ""
+  },
+  {
+    "name": "TLS profile with cookie",
+    "method": "GET",
+    "path": "/api/profile",
+    "status": 200,
+    "expected": 200,
+    "pass": true,
+    "ms": 0,
+    "bytes": 0,
+    "ctype": "",
+    "body_head": "cookie from login"
+  }
+]

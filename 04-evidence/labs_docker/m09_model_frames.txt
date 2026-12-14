@@ -1,0 +1,78 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Lab 09 - direct model replay on real frames
+model: /config/model_cache/cpu_model.tflite  input [  1 320 320   3] dtype uint8
+live object threshold: 0.5
+
+frame_dog_husky_1.jpg -> DOG ABOVE 0.5
+    dog 0.641 box [0.012, 0.139, 0.982, 0.94]
+    suitcase 0.336 box [-0.003, 0.145, 0.532, 0.986]
+    backpack 0.23 box [-0.004, 0.297, 0.149, 0.844]
+    suitcase 0.23 box [0.684, 0.033, 0.998, 0.96]
+    laptop 0.219 box [0.74, -0.0, 0.993, 0.496]
+    person 0.219 box [0.038, 0.604, 0.915, 1.0]
+
+frame_dog_husky_3.jpg -> DOG ABOVE 0.5
+    dog 0.746 box [0.01, 0.105, 0.995, 0.942]
+    dog 0.488 box [0.012, 0.632, 0.981, 1.0]
+    person 0.238 box [0.004, 0.417, 0.723, 0.993]
+    dog 0.23 box [-0.019, 0.727, 0.628, 1.002]
+    dog 0.195 box [0.226, 0.454, 0.967, 0.99]
+    person 0.188 box [0.677, 0.594, 0.87, 0.818]
+
+frame_dog_husky_8.jpg -> DOG ABOVE 0.5
+    dog 0.754 box [0.022, 0.065, 0.993, 0.843]
+    car 0.285 box [-0.003, 0.831, 0.303, 0.996]
+    suitcase 0.266 box [0.07, 0.734, 0.68, 0.998]
+    car 0.254 box [-0.004, 0.064, 0.262, 0.981]
+    teddy bear 0.246 box [0.575, 0.723, 0.997, 0.999]
+    teddy bear 0.23 box [0.785, 0.595, 0.985, 0.833]
+
+frame_dog_puppies_1.jpg -> NO dog >= 0.5
+    chair 0.574 box [0.388, 0.76, 0.923, 0.972]
+    vase 0.547 box [0.403, 0.54, 0.634, 0.619]
+    chair 0.523 box [0.179, 0.696, 0.827, 0.989]
+    cat 0.512 box [0.477, 0.245, 0.733, 0.453]
+    tv 0.488 box [-0.003, 0.355, 0.152, 0.657]
+    clock 0.488 box [0.542, 0.48, 0.61, 0.538]
+
+frame_dog_puppies_10.jpg -> NO dog >= 0.5
+    cup 0.598 box [0.401, 0.657, 0.609, 0.749]
+    vase 0.477 box [0.37, 0.876, 0.626, 0.961]
+    cat 0.453 box [0.444, 0.31, 0.635, 0.444]
+    book 0.414 box [0.91, -0.004, 0.953, 0.086]
+    remote 0.359 box [0.544, 0.793, 0.605, 0.87]
+    book 0.359 box [0.654, 0.405, 0.768, 0.541]
+
+frame_dog_puppies_5.jpg -> NO dog >= 0.5
+    vase 0.609 box [0.411, 0.763, 0.66, 0.842]
+    cup 0.559 box [0.427, 0.546, 0.639, 0.636]
+    microwave 0.535 box [0.38, -0.008, 0.682, 0.226]
+    potted plant 0.465 box [0.104, 0.629, 0.608, 0.973]
+    tv 0.441 box [-0.0, 0.569, 0.174, 0.893]
+    cat 0.414 box [0.455, 0.25, 0.648, 0.396]
+
+frame_person_15.jpg -> NO person >= 0.5
+    boat 0.707 box [0.632, 0.099, 0.997, 0.375]
+    bird 0.293 box [0.88, 0.898, 0.894, 0.912]
+    airplane 0.273 box [0.008, 0.204, 0.602, 0.989]
+    bird 0.246 box [0.954, 0.685, 1.0, 0.755]
+    airplane 0.23 box [-0.003, 0.058, 0.4, 0.985]
+    airplane 0.211 box [0.022, 0.029, 0.993, 0.986]
+
+frame_person_3.jpg -> PERSON ABOVE 0.5
+    person 0.547 box [0.585, 0.71, 0.823, 0.778]
+    snowboard 0.336 box [0.732, 0.711, 0.815, 0.75]
+    bird 0.211 box [0.881, 0.896, 0.896, 0.907]
+    surfboard 0.211 box [0.949, 0.679, 0.999, 0.758]
+    person 0.195 box [0.63, 0.707, 0.807, 0.763]
+    person 0.18 box [0.636, 0.745, 0.714, 0.779]
+
+frame_person_8.jpg -> NO person >= 0.5
+    airplane 0.477 box [-0.001, 0.099, 0.451, 0.989]
+    airplane 0.465 box [0.015, 0.037, 0.936, 0.985]
+    boat 0.285 box [0.95, 0.682, 0.999, 0.758]
+    airplane 0.23 box [-0.006, 0.019, 0.642, 0.792]
+    kite 0.195 box [0.097, 0.221, 0.134, 0.26]
+    bird 0.188 box [0.876, 0.893, 0.892, 0.908]
+
+wrote 9 frame results to /config/m09_model_frames.json

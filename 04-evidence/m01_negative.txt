@@ -1,0 +1,13 @@
+== NEG1: probe missing file
+media/does_not_exist.mp4: No such file or directory
+rc=1
+== NEG2: corrupt file
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0xbef2dc0] moov atom not found
+media/corrupt.mp4: Invalid data found when processing input
+rc=1
+== NEG3: assert 360p is 1280 wide (must fail)
+assert failed as expected: width=640
+== storage math for 4 Mbps
+MB/s 0.5
+GB/h 1.8
+GB/day 43.2

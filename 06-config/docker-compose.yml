@@ -1,0 +1,39 @@
+# VisionGuard lab stack - official Frigate bring-up shape (handbook Lab 20).
+services:
+  mosquitto:
+    container_name: mosquitto
+    image: eclipse-mosquitto:2.0
+    command: mosquitto -c /mosquitto-no-auth.conf # lab broker, no auth
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+
+  frigate:
+    container_name: frigate
+    image: frigate:latest
+    restart: unless-stopped
+    shm_size: "512mb" # docs rule: ~210MB per 2 cams at 720p
+    volumes:
+      - ./docker-config:/config
+      - ./docker-media:/media/frigate
+      - /etc/localtime:/etc/localtime:ro
+      - type: tmpfs
+        target: /tmp/cache
+        tmpfs:
+          size: 1000000000
+    ports:
+      - "8971:8971" # authenticated UI/API (TLS)
+      - "5000:5000" # internal, unauthenticated - lab only
+      - "8554:8554" # RTSP restream
+      - "8555:8555/tcp" # WebRTC tcp
+      - "8555:8555/udp" # WebRTC udp
+    environment:
+      FRIGATE_RTSP_PASSWORD: "labpassword"
+    security_opt:
+      - no-new-privileges:true
+    # cap_drop: [ALL] is in the handbook, but this image's s6 init needs chown on
+    # /dev/shm logs and /tmp/cache, so ALL cannot be dropped here. See SETUP.md.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - mosquitto

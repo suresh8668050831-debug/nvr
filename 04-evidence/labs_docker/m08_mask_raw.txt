@@ -1,0 +1,6 @@
+camera=warehouse_cam window_s=120 segments=11
+segments_with_motion=11 motion_pct=100%
+motion_boxes mean=402.0 max=562
+motion_area    mean=6572.6 max=9300
+first_segment=1797078189.68 last_segment=1797078297.50
+detect_fps 15.0

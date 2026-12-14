@@ -1,0 +1,7 @@
+camera=warehouse_cam window_s=120 segments=11
+segments_with_motion=11 motion_pct=100%
+motion_boxes mean=726.1 max=1364
+motion_area    mean=9382.2 max=13858
+first_segment=1797078342.00 last_segment=1797078455.16
+events in last 180s: 5
+labels: ['car', 'person']

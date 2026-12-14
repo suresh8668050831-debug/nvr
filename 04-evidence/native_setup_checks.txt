@@ -1,0 +1,11 @@
+native stack checks 2026-12-12T16:21:41+05:30
+python: Python 3.12.3
+ffmpeg: ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+go2rtc: go2rtc version 1.10.0 (e220416) linux/amd64
+mosquitto: mosquitto version 2.0.18
+GET /api/version  -> 200
+GET /api/config   -> 200
+GET /api/stats    -> 200
+GET /api/events   -> 200
+detection: fps 5.0 detect_fps 19.9
+events: 5 events, labels: ['bicycle', 'person']

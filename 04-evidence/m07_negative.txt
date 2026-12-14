@@ -1,0 +1,12 @@
+== NEG: wrong path
+[rtsp @ 0x441e9000] method DESCRIBE failed: 404 Not Found
+rtsp://127.0.0.1:8554/no_such_cam: Server returned 404 Not Found
+rc=1
+== NEG: no publisher on unused path (all_others auto-path has no source)
+[rtsp @ 0x10205000] method DESCRIBE failed: 404 Not Found
+rtsp://127.0.0.1:8554/empty_cam: Server returned 404 Not Found
+rc=1
+== NEG: wrong port
+[tcp @ 0x17689c40] Connection to tcp://127.0.0.1:8555?timeout=0 failed: Connection refused
+rtsp://127.0.0.1:8555/warehouse_cam: Connection refused
+rc=1

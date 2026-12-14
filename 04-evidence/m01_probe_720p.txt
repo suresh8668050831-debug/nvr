@@ -1,0 +1,21 @@
+== test_720p.mp4
+codec_name=h264
+width=1280
+height=720
+avg_frame_rate=25/1
+bit_rate=78707
+file_bytes=102259
+== test_360p.mp4
+codec_name=h264
+width=640
+height=360
+avg_frame_rate=25/1
+bit_rate=42443
+file_bytes=56930
+== test_720p_h265.mp4
+codec_name=hevc
+width=1280
+height=720
+avg_frame_rate=25/1
+bit_rate=53217
+file_bytes=72893

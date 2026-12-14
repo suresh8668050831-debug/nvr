@@ -1,0 +1,318 @@
+[PASS] LAB02 pos: commit is 5cbfe3be
+  $ git rev-parse --short HEAD
+  rc=0
+  5cbfe3be
+
+[PASS] LAB02 pos: LICENSE is MIT
+  $ head -4 LICENSE
+  rc=0
+  The MIT License
+  
+  Copyright (c) 2026 Frigate, Inc. (Frigate™)
+
+[PASS] LAB02 pos: 14 detector backends
+  $ ls frigate/detectors/plugins/ | grep -v __init__ | wc -l
+  rc=0
+  14
+
+[PASS] LAB02 pos: comms has mqtt/ws/webpush/dispatcher
+  $ ls frigate/comms/
+  rc=0
+  base_communicator.py
+  config_updater.py
+  detections_updater.py
+  dispatcher.py
+  embeddings_updater.py
+  event_metadata_updater.py
+  events_updater.py
+  inter_process.py
+  mqtt.py
+  object_detector_signaler.py
+  recordings_updater.py
+  review_updater.py
+  runtime_state.py
+  webpush.py
+  ws.py
+  zmq_proxy.py
+
+[PASS] LAB02 pos: authenticated port 8971 documented
+  $ grep -c 8971 docs/docs/frigate/installation.md
+  rc=0
+  6
+
+[PASS] LAB02 pos: web UI is React/TS entry
+  $ ls web/src/App.tsx
+  rc=0
+  web/src/App.tsx
+
+[FAIL] LAB02 neg: handbook command grep VERSION pyproject.toml should hit
+  $ grep -n '^VERSION' pyproject.toml
+  rc=1
+  
+
+[PASS] LAB02 neg: port 8978 must not exist in repo
+  $ grep -rq 8978 docs frigate config
+  rc=1
+  
+
+[PASS] LAB03 pos: required_zones exists for snapshots
+  $ grep -rn required_zones frigate/config/camera/snapshots.py | head -2
+  rc=0
+  42:    required_zones: list[str] = Field(
+
+[PASS] LAB03 pos: pre_capture/post_capture in recording config
+  $ grep -n 'pre_capture\|post_capture' frigate/config/camera/record.py | head -4
+  rc=0
+  54:    pre_capture: int = Field(
+  61:    post_capture: int = Field(
+  221:    def event_pre_capture(self) -> int:
+  223:            self.alerts.pre_capture,
+
+[PASS] LAB03 pos: review package exists
+  $ ls frigate/review/ | head
+  rc=0
+  __init__.py
+  maintainer.py
+  review.py
+  severity.py
+  types.py
+
+[PASS] LAB03 neg: requirement anchor that does not exist must fail
+  $ grep -rq 'guard_case_management' frigate/
+  rc=1
+  
+
+[PASS] LAB04 pos: worker start_* inventory present
+  $ grep -c 'def start_' frigate/app.py
+  rc=0
+  14
+
+[FAIL] LAB04 neg: handbook says exactly 12 start_* methods
+  $ grep -c 'def start_' frigate/app.py
+  rc=0
+  14
+
+[PASS] LAB04 pos: workers spawned as OS processes
+  $ grep -c 'multiprocessing\|Process(' frigate/app.py
+  rc=0
+  13
+
+[PASS] LAB04 pos: shared memory frame bus
+  $ grep -rl shm frigate/video/ | head -3
+  rc=0
+  frigate/video/ffmpeg.py
+
+[PASS] LAB04 pos: single publish primitive
+  $ grep -n 'def publish' frigate/comms/base_communicator.py
+  rc=0
+  26:    def publish(self, topic: str, payload: Any, retain: bool = False) -> None:
+
+[PASS] LAB05 pos: FrigateApp class location
+  $ grep -ln 'class FrigateApp' frigate/app.py
+  rc=0
+  frigate/app.py
+
+[PASS] LAB05 pos: webpush/vapid present
+  $ grep -rln 'webpush\|vapid' frigate/ | head -4
+  rc=0
+  frigate/data_processing/post/semantic_trigger.py
+  frigate/comms/webpush.py
+  frigate/comms/dispatcher.py
+  frigate/api/notification.py
+
+[PASS] LAB05 pos: nginx security headers are active add_header lines
+  $ grep '^add_header' docker/main/rootfs/usr/local/nginx/conf/security_headers.conf
+  rc=0
+  add_header X-Content-Type-Options "nosniff" always;
+  add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+[FAIL] LAB05 neg: nginx hardening includes active CSP/frame headers (handbook implies hardening)
+  $ grep '^add_header.*Content-Security-Policy\|^add_header.*X-Frame-Options' docker/main/rootfs/usr/local/nginx/conf/security_headers.conf
+  rc=1
+  
+
+[FAIL] LAB05 neg: handbook says ~35 frigate packages; this commit differs
+  $ ls frigate/ | wc -l
+  rc=0
+  40
+
+[PASS] LAB09 pos: detect.fps is configurable
+  $ grep -n 'fps: int' frigate/config/camera/detect.py
+  rc=0
+  71:    fps: int = Field(
+
+[PASS] LAB09 pos: max_disappeared config present
+  $ grep -n 'max_disappeared' frigate/config/camera/detect.py
+  rc=0
+  82:    max_disappeared: int | None = Field(
+
+[PASS] LAB09 neg: no runtime stats without a running Frigate
+  $ python3 -c "import urllib.request;urllib.request.urlopen('http://localhost:5000/api/stats',timeout=2)"
+  rc=1
+  Traceback (most recent call last):
+    File "/usr/lib/python3.12/urllib/request.py", line 1344, in do_open
+      h.request(req.get_method(), req.selector, req.data, headers,
+    File "/usr/lib/python3.12/http/client.py", line 1336, in request
+      self._send_request(method, url, body, headers, encode_chunked)
+    File "/usr/lib/python3.12/http/client.py", line 1382, in _send_request
+      self.endheaders(body, encode_chunked=encode_chunked)
+    File "/usr/lib/python3.12/http/client.py", line 1331, in endheaders
+      self._send_output(message_body, encode_chunked=encode_chunked)
+    File "/usr/lib/python3.12/http/client.py", line 1091, in _send_output
+      self.send(msg)
+    File "/usr/lib/python3.12/http/client.py", line 1035, in send
+      self.connect()
+    File "/usr/lib/python3.12/h
+
+[PASS] LAB13 pos: models.py defines Event table with zones
+  $ grep -n 'class Event\|zones =' frigate/models.py | head -3
+  rc=0
+  16:class Event(Model):
+  30:    zones = JSONField()
+
+[PASS] LAB13 pos: 14 model classes == 14 tables
+  $ grep -c '^class .*(Model)' frigate/models.py
+  rc=0
+  14
+
+[PASS] LAB13 pos: migrations present
+  $ ls migrations/*.py | wc -l
+  rc=0
+  41
+
+[PASS] LAB13 neg: table that models.py does not define
+  $ grep -c 'class Incident' frigate/models.py
+  rc=1
+  0
+
+[PASS] LAB14 pos: /api/stats route registered
+  $ grep -n 'router.get("/stats"' frigate/api/app.py
+  rc=0
+  129:@router.get("/stats", dependencies=[Depends(allow_any_authenticated())])
+
+[PASS] LAB14 pos: /api/events route registered
+  $ grep -rn 'api/events' frigate/api/defs/*.py frigate/api/*.py | head -2
+  rc=0
+  frigate/api/media_auth.py:43:    # Not a media URI at all (e.g. /api/events, /login).
+
+[PASS] LAB14 pos: export API module exists
+  $ ls frigate/api/export.py
+  rc=0
+  frigate/api/export.py
+
+[PASS] LAB14 neg: 8971 must require auth (auth deps exist)
+  $ grep -c 'require_role\|allow_any_authenticated' frigate/api/auth.py
+  rc=0
+  13
+
+[PASS] LAB16 pos: Review type defined
+  $ grep -n 'interface Review' web/src/types/review.ts
+  rc=0
+  1:export interface ReviewSegment {
+
+[PASS] LAB16 pos: review view files exist
+  $ grep -rln -i review web/src/views | head -5
+  rc=0
+  web/src/views/live/LiveCameraView.tsx
+  web/src/views/live/LiveDashboardView.tsx
+  web/src/views/motion-search/MotionSearchView.tsx
+  web/src/views/motion-search/MotionSearchDialog.tsx
+  web/src/views/settings/MediaSyncSettingsView.tsx
+
+[PASS] LAB16 pos: views call API hooks
+  $ grep -rln 'useApi\|fetch(' web/src/views | head -3
+  rc=0
+  web/src/views/classification/ModelTrainingView.tsx
+  web/src/views/motion-search/MotionSearchDialog.tsx
+  web/src/views/explore/ExploreView.tsx
+
+[PASS] LAB16 neg: invented file web/src/views/Review.tsx must not exist
+  $ ls web/src/views/Review.tsx
+  rc=2
+  ls: cannot access 'web/src/views/Review.tsx': No such file or directory
+
+[PASS] LAB18 pos: detector contract exists
+  $ sed -n '1,80p' frigate/object_detection/base.py | grep -n 'class \|def detect_raw' | head -5
+  rc=0
+  35:class ObjectDetector(ABC):
+  41:class BaseLocalDetector(ObjectDetector):
+
+[PASS] LAB18 pos: genai plugin list
+  $ ls frigate/genai/plugins/
+  rc=0
+  azure-openai.py
+  gemini.py
+  __init__.py
+  llama_cpp.py
+  ollama.py
+  openai.py
+
+[PASS] LAB18 pos: third-party extension doc exists
+  $ ls docs/docs/integrations/third_party_extensions.md
+  rc=0
+  docs/docs/integrations/third_party_extensions.md
+
+[PASS] LAB18 neg: no unofficial SMS plugin in genai plugins
+  $ ls frigate/genai/plugins/
+  rc=0
+  azure-openai.py
+  gemini.py
+  __init__.py
+  llama_cpp.py
+  ollama.py
+  openai.py
+
+[PASS] LAB23 pos: nginx sets nosniff + referrer policy
+  $ grep '^add_header' docker/main/rootfs/usr/local/nginx/conf/security_headers.conf
+  rc=0
+  add_header X-Content-Type-Options "nosniff" always;
+  add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+[PASS] LAB23 neg: no active CSP header (documented as deliberate)
+  $ grep '^add_header.*Content-Security-Policy' docker/main/rootfs/usr/local/nginx/conf/security_headers.conf
+  rc=1
+  
+
+[PASS] LAB23 neg: example config has no real password value
+  $ grep -c 'password:' config/config.yml.example
+  rc=1
+  0
+
+[PASS] LAB23 neg: no committed private key material
+  $ grep -rl 'BEGIN RSA PRIVATE KEY\|BEGIN OPENSSH PRIVATE KEY' config/ docs/ | head -3
+  rc=0
+  
+
+[PASS] LAB20 pos: compose defines mqtt broker service
+  $ grep -n 'mqtt:' docker-compose.yml | head -2
+  rc=0
+  39:  mqtt:
+
+[PASS] LAB20 pos: install docs publish 8971, 8554, 8555
+  $ grep -n '8971\|8554\|8555' docs/docs/frigate/installation.md | head -8
+  rc=0
+  48:| `8971` | Authenticated UI and API access without TLS. Reverse proxies should use this port.                                                                                         |
+  50:| `8554` | RTSP restreaming. By default, these streams are unauthenticated. Authentication can be configured in go2rtc section of config.                                             |
+  51:| `8555` | WebRTC connections for cameras with two-way talk support.                                                                                                                  |
+  371:    -p 8971:8971 \
+  372:    -p 8554:8554 \
+  374:    -p 8555:8555/tcp \
+  375:    -p 8555:8555/udp \
+  714:      - "8971:8971"
+
+[PASS] LAB20 pos: config example has cameras + mqtt
+  $ grep -n '^cameras:\|^mqtt:' config/config.yml.example
+  rc=0
+  1:mqtt:
+  4:cameras:
+
+[PASS] LAB20 pos: main Dockerfile exists for image build
+  $ ls docker/main/Dockerfile
+  rc=0
+  docker/main/Dockerfile
+
+[PASS] LAB20 neg: docker binary is absent on this host
+  $ command -v docker
+  rc=127
+  
+

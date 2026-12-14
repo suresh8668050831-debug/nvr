@@ -1,0 +1,102 @@
+# Lab 14 - API verification suite (live stack)
+Date: 2026-12-14T09:02:47+0530
+Frigate 0.19.0-5cbfe3be on 127.0.0.1:5000 (internal), 8971 (TLS + auth)
+
+Cases: 79   Pass: 79   Fail: 0
+HTTP status distribution: {"200": 59, "400": 2, "401": 4, "404": 9, "405": 2, "422": 2, "500": 1}
+
+## Results
+
+| # | Check | Method | Path | Expected | Status | Latency ms | Result |
+|---|-------|--------|------|----------|--------|------------|--------|
+| 1 | version | GET | `/api/version` | [200] | 200 | 8 | PASS |
+| 2 | config | GET | `/api/config` | [200] | 200 | 12 | PASS |
+| 3 | config raw | GET | `/api/config/raw` | [200] | 200 | 10 | PASS |
+| 4 | config raw paths | GET | `/api/config/raw_paths` | [200] | 200 | 9 | PASS |
+| 5 | config schema | GET | `/api/config/schema.json` | [200] | 200 | 111 | PASS |
+| 6 | stats | GET | `/api/stats` | [200] | 200 | 10 | PASS |
+| 7 | stats history | GET | `/api/stats/history` | [200] | 200 | 15 | PASS |
+| 8 | auth headers (no cookie) | GET | `/api/auth` | [401] | 401 | 9 | PASS |
+| 9 | events default | GET | `/api/events?limit=5` | [200] | 200 | 18 | PASS |
+| 10 | events by camera | GET | `/api/events?limit=3&camera=warehouse_cam` | [200] | 200 | 15 | PASS |
+| 11 | events summary | GET | `/api/events/summary?timezone=UTC` | [200] | 200 | 51 | PASS |
+| 12 | events explore | GET | `/api/events/explore?limit=3` | [200, 422] | 200 | 17 | PASS |
+| 13 | events search (semantic search off) | GET | `/api/events/search?query=person&limit=3` | [400] | 400 | 12 | PASS |
+| 14 | event detail | GET | `/api/events/1797219145.505005-qn7qtj` | [200] | 200 | 11 | PASS |
+| 15 | event snapshot | GET | `/api/events/1797219145.505005-qn7qtj/snapshot.jpg` | [200] | 200 | 22 | PASS |
+| 16 | event thumbnail | GET | `/api/events/1797219145.505005-qn7qtj/thumbnail.jpg` | [200] | 200 | 18 | PASS |
+| 17 | event snapshot clean | GET | `/api/events/1797219145.505005-qn7qtj/snapshot-clean.webp` | [200] | 200 | 16 | PASS |
+| 18 | event preview gif | GET | `/api/events/1797219145.505005-qn7qtj/preview.gif` | [200] | 200 | 91 | PASS |
+| 19 | event clip (first 64 KB) | GET | `/api/events/1797219145.505005-qn7qtj/clip.mp4` | [200, 206] | 200 | 108 | PASS |
+| 20 | review list | GET | `/api/review?limit=5` | [200] | 200 | 16 | PASS |
+| 21 | review summary | GET | `/api/review/summary` | [200] | 200 | 17 | PASS |
+| 22 | review motion activity | GET | `/api/review/activity/motion` | [200] | 200 | 46 | PASS |
+| 23 | review by event | GET | `/api/review/event/1797219145.505005-qn7qtj` | [200, 404] | 404 | 11 | PASS |
+| 24 | review segment | GET | `/api/review/1797218704.751101-vijtac` | [200] | 200 | 9 | PASS |
+| 25 | review clip (first 64 KB) | GET | `/api/review/1797218704.751101-vijtac/clip.mp4` | [200, 206] | 200 | 114 | PASS |
+| 26 | labels | GET | `/api/labels` | [200] | 200 | 22 | PASS |
+| 27 | audio_labels | GET | `/api/audio_labels` | [200] | 200 | 12 | PASS |
+| 28 | sub_labels | GET | `/api/sub_labels` | [200] | 200 | 13 | PASS |
+| 29 | categorized_object_names | GET | `/api/categorized_object_names` | [200] | 200 | 10 | PASS |
+| 30 | profile | GET | `/api/profile` | [200] | 200 | 9 | PASS |
+| 31 | active | GET | `/api/profile/active` | [200] | 200 | 9 | PASS |
+| 32 | profiles | GET | `/api/profiles` | [200] | 200 | 15 | PASS |
+| 33 | presets | GET | `/api/ffmpeg/presets` | [200] | 200 | 12 | PASS |
+| 34 | recordings/summary | GET | `/api/recordings/summary` | [200] | 200 | 13 | PASS |
+| 35 | recordings/storage | GET | `/api/recordings/storage` | [200] | 200 | 12 | PASS |
+| 36 | recordings/unavailable | GET | `/api/recordings/unavailable?cameras=warehouse_cam&after=1797215563&before=1797219163&scale=1` | [200] | 200 | 14 | PASS |
+| 37 | warehouse_cam | GET | `/api/warehouse_cam` | [200] | 200 | 2376 | PASS |
+| 38 | warehouse_cam/latest.jpg | GET | `/api/warehouse_cam/latest.jpg` | [200] | 200 | 19 | PASS |
+| 39 | warehouse_cam/grid.jpg | GET | `/api/warehouse_cam/grid.jpg` | [200] | 200 | 21 | PASS |
+| 40 | warehouse_cam/recordings | GET | `/api/warehouse_cam/recordings` | [200] | 200 | 56 | PASS |
+| 41 | warehouse_cam/recordings/summary | GET | `/api/warehouse_cam/recordings/summary` | [200] | 200 | 16 | PASS |
+| 42 | warehouse_cam/recordings/coverage | GET | `/api/warehouse_cam/recordings/coverage?after=1797215563&before=1797219163` | [200] | 200 | 16 | PASS |
+| 43 | warehouse_cam/person/best.jpg | GET | `/api/warehouse_cam/person/best.jpg` | [200] | 200 | 11 | PASS |
+| 44 | warehouse_cam/person/snapshot.jpg | GET | `/api/warehouse_cam/person/snapshot.jpg` | [200] | 200 | 28 | PASS |
+| 45 | warehouse_cam/person/thumbnail.jpg | GET | `/api/warehouse_cam/person/thumbnail.jpg` | [200] | 200 | 13 | PASS |
+| 46 | ptz info (no ptz configured) | GET | `/api/warehouse_cam/ptz/info` | [200, 400, 404] | 200 | 12 | PASS |
+| 47 | go2rtc/streams | GET | `/api/go2rtc/streams` | [200] | 200 | 12 | PASS |
+| 48 | go2rtc/streams/warehouse_cam | GET | `/api/go2rtc/streams/warehouse_cam` | [500] | 500 | 14 | PASS |
+| 49 | go2rtc/streams/warehouse_cam/bitrate | GET | `/api/go2rtc/streams/warehouse_cam/bitrate` | [404] | 404 | 7 | PASS |
+| 50 | hardware/hwaccel | GET | `/api/hardware/hwaccel` | [200] | 200 | 9 | PASS |
+| 51 | hardware/probe | GET | `/api/hardware/probe` | [200, 500] | 200 | 12 | PASS |
+| 52 | vainfo | GET | `/api/vainfo` | [200, 400, 500] | 200 | 11 | PASS |
+| 53 | nvinfo | GET | `/api/nvinfo` | [200, 400, 500] | 200 | 7 | PASS |
+| 54 | metrics | GET | `/api/metrics` | [200, 403] | 200 | 11 | PASS |
+| 55 | timeline | GET | `/api/timeline` | [200] | 200 | 7 | PASS |
+| 56 | timeline/hourly | GET | `/api/timeline/hourly` | [200] | 200 | 10 | PASS |
+| 57 | triggers/status/warehouse_cam | GET | `/api/triggers/status/warehouse_cam` | [404] | 404 | 11 | PASS |
+| 58 | exports | GET | `/api/exports` | [200] | 200 | 13 | PASS |
+| 59 | jobs/export | GET | `/api/jobs/export` | [200] | 200 | 9 | PASS |
+| 60 | notices | GET | `/api/notices` | [200] | 200 | 11 | PASS |
+| 61 | notices/stats | GET | `/api/notices/stats` | [200] | 200 | 9 | PASS |
+| 62 | notices/muted_checks | GET | `/api/notices/muted_checks` | [200] | 200 | 13 | PASS |
+| 63 | notifications/pubkey | GET | `/api/notifications/pubkey` | [400] | 400 | 13 | PASS |
+| 64 | logs/frigate | GET | `/api/logs/frigate` | [200] | 200 | 13 | PASS |
+| 65 | unknown endpoint | GET | `/api/nope` | [404] | 404 | 12 | PASS |
+| 66 | bad event id | GET | `/api/events/not-an-id` | [404] | 404 | 13 | PASS |
+| 67 | bad review id | GET | `/api/review/not-an-id` | [404] | 404 | 11 | PASS |
+| 68 | bad limit type | GET | `/api/events?limit=abc` | [422] | 422 | 10 | PASS |
+| 69 | bad label | GET | `/api/warehouse_cam/unicorn/best.jpg` | [404] | 404 | 12 | PASS |
+| 70 | unknown camera | GET | `/api/nope_cam/latest.jpg` | [404] | 404 | 10 | PASS |
+| 71 | bad image extension | GET | `/api/warehouse_cam/latest.bmp` | [400, 404, 422] | 422 | 10 | PASS |
+| 72 | wrong method on version | DELETE | `/api/version` | [405] | 405 | 9 | PASS |
+| 73 | wrong method on events | PUT | `/api/events` | [405] | 405 | 10 | PASS |
+| 74 | export without camera | GET | `/api/export` | [404] | 404 | 11 | PASS |
+| 75 | login endpoint on GET | GET | `/api/login` | [401] | 401 | 6 | PASS |
+| 76 | TLS version without cookie | GET | `/api/version` | [401] | 401 | 23 | PASS |
+| 77 | TLS stats without cookie | GET | `/api/stats` | [401] | 401 | 27 | PASS |
+| 78 | TLS login | POST | `/api/login` | [200] | 200 | 406 | PASS |
+| 79 | TLS profile with cookie | GET | `/api/profile` | 200 | 200 | 0 | PASS |
+
+## Response samples
+
+`GET /api/version` -> 200: 0.19.0-5cbfe3be
+
+`GET /api/events/not-an-id` -> 404: "Event not found"
+
+`GET /api/events?limit=abc` -> 422: {"detail":[{"type":"int_parsing","loc":["query","limit"],"msg":"Input should be a valid integer, unable to parse string as an integer","input":"abc"}]}
+
+`GET /api/export` -> 404: {"success":false,"message":"Camera not found"}
+
+`GET /api/version` -> 401: <html> <head><title>401 Authorization Required</title></head> <body> <center><h1>401 Authorization Required</h1></center> <hr><center>nginx</center> </body> </html> 

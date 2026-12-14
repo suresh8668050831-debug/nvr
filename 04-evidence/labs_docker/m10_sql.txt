@@ -1,0 +1,32 @@
+SQLite row for event 1797079201.174426-6n2non
+{
+ "id": "1797079201.174426-6n2non",
+ "label": "person",
+ "camera": "warehouse_cam",
+ "start_time": 1797079201.174426,
+ "end_time": 1797079211.174554,
+ "top_score": null,
+ "false_positive": null,
+ "zones": "[\"dock_person\"]",
+ "thumbnail": null,
+ "has_clip": 1,
+ "has_snapshot": 1,
+ "region": null,
+ "box": null,
+ "area": null,
+ "sub_label": null,
+ "ratio": 1.0,
+ "plus_id": null,
+ "score": null,
+ "model_hash": "115eb60dc73b76e183b6a16b66aa3291",
+ "detector_type": "cpu",
+ "model_type": "ssd",
+ "data": "{\"box\":[0.6765625,0.7194444444444444,0.0765625,0.2611111111111111],\"region\":[0.4625,0.1111111111111111,0.5,0.8888888888888888],\"score\":0.76953125,\"top_score\":0.76953125,\"attributes\":[],\"snapshot_clean\":true,\"snapshot_frame_time\":1797079201.587308,\"snapshot_area\":4606,\"snapshot_estimated_speed\":0,\"average_estimated_speed\":0,\"velocity_angle\":0,\"type\":\"object\",\"max_severity\":\"alert\",\"path_data\":[[[0.7141,0.9806],1797079201.587308],[[0.7234,0.8972],1797079201.760778],[[0.7328,0.8361],1797079202.180821],[[0.7547,0.7389],1797079202.756241],[[0.7984,0.6861],1797079203.339587],[[0.8328,0.6194],1797079203.923403],[[0.8812,0.575],1797079204.5068],[[0.9219,0.5167],1797079205.175622],[[0.9578,0.4694],1797079205.758064]]}"
+}
+
+latest 5 events:
+{'id': '1797079254.918755-3owk16', 'label': 'person', 'camera': 'warehouse_cam', 'start_time': 1797079254.918755, 'end_time': 1797079265.174118, 'zones': '["dock_person","fence_line"]'}
+{'id': '1797079244.341011-8zgeob', 'label': 'car', 'camera': 'warehouse_cam', 'start_time': 1797079244.341011, 'end_time': 1797079253.75257, 'zones': '["fence_line"]'}
+{'id': '1797079240.340578-bekwvw', 'label': 'person', 'camera': 'warehouse_cam', 'start_time': 1797079240.340578, 'end_time': 1797079249.757313, 'zones': '[]'}
+{'id': '1797079201.174426-6n2non', 'label': 'person', 'camera': 'warehouse_cam', 'start_time': 1797079201.174426, 'end_time': 1797079211.174554, 'zones': '["dock_person"]'}
+{'id': '1797079189.923527-db3wjc', 'label': 'car', 'camera': 'warehouse_cam', 'start_time': 1797079189.923527, 'end_time': 1797079200.172332, 'zones': '["fence_line"]'}

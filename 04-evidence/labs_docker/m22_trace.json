@@ -1,0 +1,28 @@
+{
+  "correlation_id": "1797219400.500858-4tvrv4",
+  "found": true,
+  "status": 200,
+  "stages": [
+    {
+      "stage": "event",
+      "status": "found",
+      "camera": "warehouse_cam",
+      "label": "person",
+      "score": 0.720703125,
+      "time": 1797219400.500858
+    },
+    {
+      "stage": "review",
+      "status": "linked",
+      "review_id": "1797219401.086849-nalsi4",
+      "severity": "alert",
+      "reviewed": false
+    },
+    {
+      "stage": "evidence",
+      "snapshot_http": 404,
+      "thumbnail_http": 200,
+      "clip_http": 200
+    }
+  ]
+}

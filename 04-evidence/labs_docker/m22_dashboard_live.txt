@@ -1,0 +1,43 @@
+# Lab 22 - operations dashboard, live against the running stack
+Date: 2026-12-14T09:16:16+05:30
+Dashboard: http://127.0.0.1:8099 (pid 121533)
+
+== 1. Health ==
+{"status": "ok", "frigate": "up", "dashboard_s": 0.002}
+HTTP 200 in 0.003130s
+
+== 2. Dashboard page (server-rendered from live API) ==
+GET / -> HTTP 200, 5410 bytes, 0.018803s
+page contains camera rows: 8
+page title: VisionGuard ops dashboard
+
+== 3. JSON endpoints ==
+GET /api/summary.json -> HTTP 200, 14892 bytes
+GET /api/incidents.json -> HTTP 200, 9472 bytes
+version: 0.19.0-5cbfe3be
+cameras: {'warehouse_cam': (5.0, 'excellent'), 'warehouse_cam_hq': (5.0, 'excellent')}
+events sampled: 40 labels: {'person': 26, 'car': 14}
+review rows: 6 incidents: 29
+newest event: {'id': '1797219954.33902-ax94ny', 'camera': 'warehouse_cam', 'label': 'person', 'score': 0.76171875, 'zones': ['dock_person', 'fence_line'], 'start_time': 1797219954.33902}
+
+== 4. Correlation trace for live event 1797219400.500858-4tvrv4 ==
+HTTP 200, 564 bytes
+found: True status: 200
+  {'stage': 'event', 'status': 'found', 'camera': 'warehouse_cam', 'label': 'person', 'score': 0.720703125, 'time': 1797219400.500858}
+  {'stage': 'review', 'status': 'linked', 'review_id': '1797219401.086849-nalsi4', 'severity': 'alert', 'reviewed': False}
+  {'stage': 'evidence', 'snapshot_http': 404, 'thumbnail_http': 200, 'clip_http': 200}
+
+== 5. Negative cases ==
+GET /api/trace/not-a-real-id -> HTTP 404
+GET /nope -> HTTP 404
+
+== 6. Live refresh: two reads 12 s apart ==
+t0: 1797219977.1335535 1797219954.33902-ax94ny 40
+t1: 1797219989.1612844 1797219954.33902-ax94ny 40
+generated_at changed: yes (page re-reads the live API)
+newest event id changed: no (no new event in the 12 s window)
+
+Files: m22_dashboard_live.txt, m22_dashboard.html, m22_summary.json,
+m22_incidents.json, m22_trace.json
+Limit: no browser on this host, so the page was checked as HTML and HTTP,
+not by eye in a browser.

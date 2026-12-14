@@ -1,0 +1,268 @@
+[
+  {
+    "check": "no cookie: GET /api/version",
+    "sent": "no Cookie header",
+    "observed": "HTTP 401",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "no cookie: GET /api/events?limit=1",
+    "sent": "no Cookie header",
+    "observed": "HTTP 401",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "no cookie: GET /api/config",
+    "sent": "no Cookie header",
+    "observed": "HTTP 401",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "no cookie: GET /api/logs/frigate",
+    "sent": "no Cookie header",
+    "observed": "HTTP 401",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "garbage JWT cookie",
+    "sent": "frigate_token=abc.def.ghi",
+    "observed": "HTTP 401",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "valid admin login",
+    "sent": "admin + correct password",
+    "observed": "HTTP 200, cookie=True",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "JWT claims",
+    "sent": "decode login token",
+    "observed": "sub=admin role=admin ttl=86400s",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "tampered JWT payload",
+    "sent": "role=admin, sub=attacker, old signature",
+    "observed": "HTTP 401",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "spoof internal port header",
+    "sent": "x-server-port: 5000 on 8971",
+    "observed": "HTTP 401",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "path traversal",
+    "sent": "/api/../../etc/passwd",
+    "observed": "HTTP 400",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "CORS preflight from evil origin",
+    "sent": "Origin: https://evil.example",
+    "observed": "HTTP 401, ACAO=<none>",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "wrong password",
+    "sent": "admin / wrong-password",
+    "observed": "HTTP 401",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "SQL injection in password",
+    "sent": "admin / \"' OR 1=1 --\"",
+    "observed": "HTTP 401",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "SQL injection in username",
+    "sent": "admin'; DROP TABLE users; --",
+    "observed": "HTTP 401",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "empty login body",
+    "sent": "{}",
+    "observed": "HTTP 422",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "missing password field",
+    "sent": "{\"user\":\"admin\"}",
+    "observed": "HTTP 422",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "5 rapid wrong passwords",
+    "sent": "attempts 1-5",
+    "observed": "statuses 401, latency ms [291, 427, 252, 485, 109]",
+    "verdict": "FINDING",
+    "note": "no 429 or lockout: wrong password is only slowed by a fixed delay"
+  },
+  {
+    "check": "logout clears cookie",
+    "sent": "GET /api/logout with valid cookie",
+    "observed": "HTTP 303, clear=True",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "reuse token after logout",
+    "sent": "same JWT after logout",
+    "observed": "HTTP 200",
+    "verdict": "FINDING",
+    "note": "JWT is stateless; logout clears the browser cookie only"
+  },
+  {
+    "check": "admin creates viewer user",
+    "sent": "POST /api/users role=viewer",
+    "observed": "HTTP 200",
+    "verdict": "OK",
+    "note": "{\"username\":\"lab23_viewer\"}"
+  },
+  {
+    "check": "viewer login",
+    "sent": "lab23_viewer / Lab23!viewer",
+    "observed": "HTTP 200",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "viewer reads events",
+    "sent": "viewer GET /api/events",
+    "observed": "HTTP 200",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "viewer lists users",
+    "sent": "viewer GET /api/users",
+    "observed": "HTTP 403",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "viewer creates admin user",
+    "sent": "viewer POST /api/users role=admin",
+    "observed": "HTTP 403",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "cleanup temporary viewer",
+    "sent": "admin DELETE /api/users/lab23_viewer",
+    "observed": "HTTP 200",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "deleted viewer cannot log in",
+    "sent": "lab23_viewer after delete",
+    "observed": "HTTP 401",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "header X-Content-Type-Options",
+    "sent": "GET /api/version on 8971",
+    "observed": "nosniff",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "header Referrer-Policy",
+    "sent": "GET /api/version on 8971",
+    "observed": "strict-origin-when-cross-origin",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "header Content-Security-Policy",
+    "sent": "GET /api/version on 8971",
+    "observed": "<absent>",
+    "verdict": "FINDING",
+    "note": "absent by design in security_headers.conf"
+  },
+  {
+    "check": "header X-Frame-Options",
+    "sent": "GET /api/version on 8971",
+    "observed": "<absent>",
+    "verdict": "FINDING",
+    "note": "absent by design in security_headers.conf"
+  },
+  {
+    "check": "header Strict-Transport-Security",
+    "sent": "GET /api/version on 8971",
+    "observed": "<absent>",
+    "verdict": "FINDING",
+    "note": "absent by design in security_headers.conf"
+  },
+  {
+    "check": "cookie flags",
+    "sent": "Set-Cookie from login",
+    "observed": "{\"HttpOnly\": true, \"Secure\": true, \"SameSite\": true}",
+    "verdict": "OK",
+    "note": ""
+  },
+  {
+    "check": "TLS certificate",
+    "sent": "openssl s_client 127.0.0.1:8971",
+    "observed": "subject=O = FRIGATE DEFAULT CERT, CN = *; issuer=O = FRIGATE DEFAULT CERT, CN = *; notBefore=Dec 12 11:42:29 2026 GMT; notAfter=Dec 12 11:42:29 2027 GMT; sha256 Fingerprint=D3:EE:69:4E:E7:63:78:ED:AA:DF:94:24:A1:F2:8C:DC:EA:BB:5D:24:B2:C4:BB:3E:42:61:F3:89:1A:FB:05:0C",
+    "verdict": "FINDING",
+    "note": "self-signed cert generated at first boot"
+  },
+  {
+    "check": "internal port 5000 unauthenticated",
+    "sent": "GET http://192.168.1.3:5000/api/events",
+    "observed": "HTTP 200",
+    "verdict": "FINDING",
+    "note": "5000 is documented internal-only but is published to all interfaces in docker-compose.yml"
+  },
+  {
+    "check": "published ports",
+    "sent": "ss -ltn",
+    "observed": "0.0.0.0:8555 | 0.0.0.0:8554 | 0.0.0.0:8971 | 0.0.0.0:1883 | 0.0.0.0:5000 | [::]:8555 | [::]:8554 | [::]:8971 | [::]:1883 | [::]:5000",
+    "verdict": "FINDING",
+    "note": "0.0.0.0 means reachable from the LAN, not just localhost"
+  },
+  {
+    "check": "anonymous MQTT subscribe",
+    "sent": "mosquitto_sub with no credentials",
+    "observed": "rc=0, retained='online'",
+    "verdict": "FINDING",
+    "note": "lab broker has no auth or ACL (mosquitto-no-auth.conf)"
+  },
+  {
+    "check": "anonymous MQTT publish",
+    "sent": "mosquitto_pub with no credentials",
+    "observed": "rc=0 ",
+    "verdict": "FINDING",
+    "note": "any client on the LAN can inject frigate/* messages"
+  },
+  {
+    "check": "secret file permissions",
+    "sent": "stat .jwt_secret and TLS key",
+    "observed": "600 docker-config/.jwt_secret; 600 docker-config/tls/privkey.pem; 644 docker-config/tls/fullchain.pem",
+    "verdict": "OK",
+    "note": "fullchain.pem is the public certificate"
+  }
+]

@@ -1,0 +1,96 @@
+# VisionGuard lab config - container paths (/config, /media/frigate).
+mqtt:
+  enabled: true
+  host: mosquitto
+  port: 1883
+
+auth:
+  enabled: true
+  reset_admin_password: false
+
+models:
+  - devices: [cpu]
+    path: /config/model_cache/cpu_model.tflite
+    labelmap_path: /config/labelmap.txt
+    width: 320
+    height: 320
+    input_tensor: nhwc
+    input_pixel_format: rgb
+    input_dtype: int
+    model_type: ssd
+
+objects:
+  track:
+    - person
+    - car
+    - bicycle
+
+record:
+  enabled: true
+  continuous:
+    days: 1
+  motion:
+    days: 1
+
+snapshots:
+  enabled: true
+
+cameras:
+  warehouse_cam:
+    ffmpeg:
+      inputs:
+        - path: rtsp://host.docker.internal:8654/warehouse_cam_sub
+          roles:
+            - detect
+        - path: rtsp://host.docker.internal:8654/warehouse_cam_hq
+          roles:
+            - record
+    detect:
+      width: 640
+      height: 360
+      fps: 5
+    motion:
+      threshold: 25
+    zones:
+      dock_person:
+        friendly_name: Dock (person)
+        coordinates: "0.5,0,1,0,1,1,0.5,1"
+        objects:
+          - person
+      fence_line:
+        friendly_name: Fence line
+        coordinates: "0,0.9,1,0.9,1,1,0,1"
+        objects:
+          - person
+          - car
+
+    record:
+      enabled: true
+      continuous:
+        days: 0
+      alerts:
+        retain:
+          days: 1
+      detections:
+        retain:
+          days: 1
+    snapshots:
+      enabled: true
+      required_zones:
+        - dock_person
+
+  warehouse_cam_hq:
+    ffmpeg:
+      inputs:
+        - path: rtsp://host.docker.internal:8654/warehouse_cam_hq
+          roles:
+            - record
+    detect:
+      enabled: false
+    record:
+      enabled: true
+      continuous:
+        days: 1
+version: 0.19-0
+detect:
+  enabled: true

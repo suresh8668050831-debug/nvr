@@ -1,0 +1,48 @@
+# Lab 23 - live security check: auth attack cases
+Date: 2026-12-14T09:09:10+0530
+Target: Frigate 0.19.0-5cbfe3be, TLS 8971 (auth), internal 5000, MQTT 1883
+
+Controls that held: 28. Findings: 10.
+A finding is either a real weakness or a lab-mode configuration that must not
+ship to production (no broker auth, port 5000 exposed, no CSP by design).
+
+| # | Check | Sent | Observed | Verdict | Note |
+|---|-------|------|----------|---------|------|
+| 1 | no cookie: GET /api/version | no Cookie header | HTTP 401 | OK |  |
+| 2 | no cookie: GET /api/events?limit=1 | no Cookie header | HTTP 401 | OK |  |
+| 3 | no cookie: GET /api/config | no Cookie header | HTTP 401 | OK |  |
+| 4 | no cookie: GET /api/logs/frigate | no Cookie header | HTTP 401 | OK |  |
+| 5 | garbage JWT cookie | frigate_token=abc.def.ghi | HTTP 401 | OK |  |
+| 6 | valid admin login | admin + correct password | HTTP 200, cookie=True | OK |  |
+| 7 | JWT claims | decode login token | sub=admin role=admin ttl=86400s | OK |  |
+| 8 | tampered JWT payload | role=admin, sub=attacker, old signature | HTTP 401 | OK |  |
+| 9 | spoof internal port header | x-server-port: 5000 on 8971 | HTTP 401 | OK |  |
+| 10 | path traversal | /api/../../etc/passwd | HTTP 400 | OK |  |
+| 11 | CORS preflight from evil origin | Origin: https://evil.example | HTTP 401, ACAO=<none> | OK |  |
+| 12 | wrong password | admin / wrong-password | HTTP 401 | OK |  |
+| 13 | SQL injection in password | admin / "' OR 1=1 --" | HTTP 401 | OK |  |
+| 14 | SQL injection in username | admin'; DROP TABLE users; -- | HTTP 401 | OK |  |
+| 15 | empty login body | {} | HTTP 422 | OK |  |
+| 16 | missing password field | {"user":"admin"} | HTTP 422 | OK |  |
+| 17 | 5 rapid wrong passwords | attempts 1-5 | statuses 401, latency ms [291, 427, 252, 485, 109] | FINDING | no 429 or lockout: wrong password is only slowed by a fixed delay |
+| 18 | logout clears cookie | GET /api/logout with valid cookie | HTTP 303, clear=True | OK |  |
+| 19 | reuse token after logout | same JWT after logout | HTTP 200 | FINDING | JWT is stateless; logout clears the browser cookie only |
+| 20 | admin creates viewer user | POST /api/users role=viewer | HTTP 200 | OK | {"username":"lab23_viewer"} |
+| 21 | viewer login | lab23_viewer / Lab23!viewer | HTTP 200 | OK |  |
+| 22 | viewer reads events | viewer GET /api/events | HTTP 200 | OK |  |
+| 23 | viewer lists users | viewer GET /api/users | HTTP 403 | OK |  |
+| 24 | viewer creates admin user | viewer POST /api/users role=admin | HTTP 403 | OK |  |
+| 25 | cleanup temporary viewer | admin DELETE /api/users/lab23_viewer | HTTP 200 | OK |  |
+| 26 | deleted viewer cannot log in | lab23_viewer after delete | HTTP 401 | OK |  |
+| 27 | header X-Content-Type-Options | GET /api/version on 8971 | nosniff | OK |  |
+| 28 | header Referrer-Policy | GET /api/version on 8971 | strict-origin-when-cross-origin | OK |  |
+| 29 | header Content-Security-Policy | GET /api/version on 8971 | <absent> | FINDING | absent by design in security_headers.conf |
+| 30 | header X-Frame-Options | GET /api/version on 8971 | <absent> | FINDING | absent by design in security_headers.conf |
+| 31 | header Strict-Transport-Security | GET /api/version on 8971 | <absent> | FINDING | absent by design in security_headers.conf |
+| 32 | cookie flags | Set-Cookie from login | {"HttpOnly": true, "Secure": true, "SameSite": true} | OK |  |
+| 33 | TLS certificate | openssl s_client 127.0.0.1:8971 | subject=O = FRIGATE DEFAULT CERT, CN = *; issuer=O = FRIGATE DEFAULT CERT, CN = *; notBefore=Dec 12 11:42:29 2026 GMT; notAfter=Dec 12 11:42:29 2027 GMT; sha256 Fingerprint=D3:EE:69:4E:E7:63:78:ED:AA:DF:94:24:A1:F2:8C:DC:EA:BB:5D:24:B2:C4:BB:3E:42:61:F3:89:1A:FB:05:0C | FINDING | self-signed cert generated at first boot |
+| 34 | internal port 5000 unauthenticated | GET http://192.168.1.3:5000/api/events | HTTP 200 | FINDING | 5000 is documented internal-only but is published to all interfaces in docker-compose.yml |
+| 35 | published ports | ss -ltn | 0.0.0.0:8555 | 0.0.0.0:8554 | 0.0.0.0:8971 | 0.0.0.0:1883 | 0.0.0.0:5000 | [::]:8555 | [::]:8554 | [::]:8971 | [::]:1883 | [::]:5000 | FINDING | 0.0.0.0 means reachable from the LAN, not just localhost |
+| 36 | anonymous MQTT subscribe | mosquitto_sub with no credentials | rc=0, retained='online' | FINDING | lab broker has no auth or ACL (mosquitto-no-auth.conf) |
+| 37 | anonymous MQTT publish | mosquitto_pub with no credentials | rc=0  | FINDING | any client on the LAN can inject frigate/* messages |
+| 38 | secret file permissions | stat .jwt_secret and TLS key | 600 docker-config/.jwt_secret; 600 docker-config/tls/privkey.pem; 644 docker-config/tls/fullchain.pem | OK | fullchain.pem is the public certificate |

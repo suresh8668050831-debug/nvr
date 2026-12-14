@@ -1,0 +1,1243 @@
+/package/admin/s6-overlay/libexec/preinit: info: read-only root
+/package/admin/s6-overlay/libexec/preinit: info: writable /run. Checking for executability.
+/package/admin/s6-overlay/libexec/preinit: warning: unable to find /run in /proc/mounts, check that your container manager pre-mounts /proc, and that /run is a tmpfs. The container is likely to crash soon, if /run is (incorrectly) mounted noexec.
+s6-rc: info: service s6rc-fdholder: starting
+s6-rc: info: service s6rc-oneshot-runner: starting
+s6-rc: info: service s6rc-oneshot-runner successfully started
+s6-rc: info: service fix-attrs: starting
+s6-rc: info: service s6rc-fdholder successfully started
+s6-rc: info: service fix-attrs successfully started
+s6-rc: info: service legacy-cont-init: starting
+s6-rc: info: service legacy-cont-init successfully started
+s6-rc: info: service log-prepare: starting
+s6-rc: info: service init-usermod: starting
+s6-rc: info: service log-prepare successfully started
+s6-rc: info: service nginx-log: starting
+s6-rc: info: service go2rtc-log: starting
+s6-rc: info: service frigate-log: starting
+s6-rc: info: service certsync-log: starting
+s6-rc: info: service go2rtc-log successfully started
+s6-rc: info: service nginx-log successfully started
+s6-rc: info: service frigate-log successfully started
+s6-rc: info: service certsync-log successfully started
+s6-rc: info: service init-usermod successfully started
+s6-rc: info: service init-devices: starting
+s6-rc: info: service init-devices successfully started
+s6-rc: info: service prepare: starting
+[INFO] fix-ownership: scanning /config for ownership mismatches; this may take a while on large filesystems
+[INFO] fix-ownership: /config already owned by 1000:1000, nothing to do
+[INFO] fix-ownership: scanning /media/frigate for ownership mismatches; this may take a while on large filesystems
+[INFO] fix-ownership: /media/frigate already owned by 1000:1000, nothing to do
+s6-rc: info: service prepare successfully started
+s6-rc: info: service go2rtc: starting
+s6-rc: info: service go2rtc successfully started
+s6-rc: info: service go2rtc-healthcheck: starting
+s6-rc: info: service frigate: starting
+s6-rc: info: service go2rtc-healthcheck successfully started
+s6-rc: info: service frigate successfully started
+s6-rc: info: service nginx: starting
+[INFO] Preparing Frigate...
+[INFO] Starting NGINX...
+[INFO] No TLS certificate found. Generating a self signed certificate...
+[INFO] Preparing new go2rtc config...
+[INFO] Starting go2rtc...
+17:12:26.832 INF go2rtc platform=linux/amd64 revision=e220416 version=1.10.0
+17:12:26.832 INF config path=/config/go2rtc_homekit.yml
+17:12:26.833 INF [rtsp] listen addr=:8554
+17:12:26.833 INF [webrtc] listen tcp addr=[::]:8555
+17:12:26.833 INF [api] listen addr=:1984
+17:12:26.833 INF [webrtc] listen udp addr=172.18.0.3:8555
+[INFO] Starting Frigate...
+[2026-12-12 17:12:30] frigate.util.config            INFO    : Checking if frigate config needs migration...
+[2026-12-12 17:12:30] frigate.util.config            INFO    : copying config as backup...
+[2026-12-12 17:12:30] frigate.util.config            INFO    : Migrating frigate config from 0.13 to 0.14...
+[2026-12-12 17:12:30] frigate.util.config            INFO    : Migrating export file names...
+[2026-12-12 17:12:30] frigate.util.config            INFO    : Migrating frigate config from 0.14 to 0.15-0...
+[2026-12-12 17:12:30] frigate.util.config            INFO    : Migrating frigate config from 0.15-0 to 0.15-1...
+[2026-12-12 17:12:30] frigate.util.config            INFO    : Migrating frigate config from 0.15-1 to 0.16-0...
+[2026-12-12 17:12:30] frigate.util.config            INFO    : Migrating frigate config from 0.16-0 to 0.17-0...
+*************************************************************
+*************************************************************
+***    Your config file is not valid!                     ***
+***    Please check the docs at                           ***
+***    https://docs.frigate.video/configuration/          ***
+*************************************************************
+*************************************************************
+***    Config Validation Errors                           ***
+*************************************************************
+
+Line #  : 45
+[2026-12-12 17:12:30] frigate.util.config            INFO    : Migrating frigate config from 0.17-0 to 0.18-0...
+Key     : cameras -> warehouse_cam -> ffmpeg -> inputs -> 1 -> roles -> 0
+Value   : live
+Message : Input should be 'audio', 'record', 'record_sub' or 'detect'
+
+*************************************************************
+***    End Config Validation Errors                       ***
+*************************************************************
+[2026-12-12 17:12:30] frigate.util.config            INFO    : Migrating frigate config from 0.18-0 to 0.19-0...
+[2026-12-12 17:12:30] frigate.util.config            INFO    : Finished frigate config migration...
+[2026-12-12 17:12:30] frigate.util.config            INFO    : Checking if frigate config needs migration...
+[2026-12-12 17:12:30] frigate.util.config            INFO    : frigate config does not need migration...
+s6-rc: info: service nginx successfully started
+s6-rc: info: service certsync: starting
+s6-rc: info: service certsync successfully started
+s6-rc: info: service legacy-services: starting
+[INFO] Starting certsync...
+s6-rc: info: service legacy-services successfully started
+Starting Frigate in safe mode.
+[2026-12-12 17:12:30] frigate.util.services          WARNING : Did not detect hwaccel, using a GPU for accelerated video decoding is highly recommended
+[2026-12-12 17:12:30] frigate.app                    INFO    : Starting Frigate (0.19.0-5cbfe3be)
+[2026-12-12 17:12:30] frigate.app                    INFO    : Creating directory: /media/frigate/clips/thumbs
+[2026-12-12 17:12:30] frigate.app                    INFO    : Creating directory: /media/frigate/clips/cache
+[2026-12-12 17:12:30] frigate.app                    INFO    : Making backup of DB before migrations...
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : Starting migrations
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : Migrate "001_create_events_table"
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : sql ('CREATE TABLE IF NOT EXISTS "event" ("id" VARCHAR(30) NOT NULL PRIMARY KEY, "label" VARCHAR(20) NOT NULL, "camera" VARCHAR(20) NOT NULL, "start_time" DATETIME NOT NULL, "end_time" DATETIME NOT NULL, "top_score" REAL NOT NULL, "false_positive" INTEGER NOT NULL, "zones" JSON NOT NULL, "thumbnail" TEXT NOT NULL)', None)
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "event_label" ON "event" ("label")', None)
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "event_camera" ON "event" ("camera")', None)
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : Done 001_create_events_table
+2026/12/12 17:12:30 [error] 406#406: *1 connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: , request: "GET /api/version HTTP/1.1", subrequest: "/auth", upstream: "http://127.0.0.1:5001/auth", host: "127.0.0.1:5000"
+2026/12/12 17:12:30 [error] 406#406: *1 auth request unexpected status: 502 while sending to client, client: 127.0.0.1, server: , request: "GET /api/version HTTP/1.1", host: "127.0.0.1:5000"
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : Migrate "002_add_clip_snapshot"
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : add_column ('event', 'has_clip', <BooleanField: Event.has_clip>)
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : add_column ('event', 'has_snapshot', <BooleanField: Event.has_snapshot>)
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : Done 002_add_clip_snapshot
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : Migrate "003_create_recordings_table"
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : sql ('CREATE TABLE IF NOT EXISTS "recordings" ("id" VARCHAR(30) NOT NULL PRIMARY KEY, "camera" VARCHAR(20) NOT NULL, "path" VARCHAR(255) NOT NULL, "start_time" DATETIME NOT NULL, "end_time" DATETIME NOT NULL, "duration" REAL NOT NULL)', None)
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "recordings_camera" ON "recordings" ("camera")', None)
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : sql ('CREATE UNIQUE INDEX IF NOT EXISTS "recordings_path" ON "recordings" ("path")', None)
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "recordings_start_time_end_time" ON "recordings" (start_time, end_time)', None)
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : Done 003_create_recordings_table
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : Migrate "004_add_bbox_region_area"
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : add_column ('event', 'region', <JSONField: Event.region>)
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : add_column ('event', 'box', <JSONField: Event.box>)
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : add_column ('event', 'area', <IntegerField: Event.area>)
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : Done 004_add_bbox_region_area
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : Migrate "005_make_end_time_nullable"
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : drop_not_null ('event', 'end_time')
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : Done 005_make_end_time_nullable
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : Migrate "006_add_motion_active_objects"
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : add_column ('recordings', 'objects', <IntegerField: Recordings.objects>)
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : add_column ('recordings', 'motion', <IntegerField: Recordings.motion>)
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : sql ('CREATE INDEX "recordings_activity" ON "recordings" ("camera", "start_time" DESC, "regions")', None)
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : Done 006_add_motion_active_objects
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : Migrate "007_add_retain_indefinitely"
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : sql ('ALTER TABLE "event" ADD COLUMN "retain_indefinitely" INTEGER NOT NULL DEFAULT 0', None)
+[2026-12-12 17:12:30] peewee_migrate.logs            INFO    : Done 007_add_retain_indefinitely
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Migrate "008_add_sub_label"
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : add_column ('event', 'sub_label', <CharField: Event.sub_label>)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Done 008_add_sub_label
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Migrate "009_add_object_filter_ratio"
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : add_column ('event', 'ratio', <FloatField: Event.ratio>)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Done 009_add_object_filter_ratio
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Migrate "010_add_plus_image_id"
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : add_column ('event', 'plus_id', <CharField: Event.plus_id>)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Done 010_add_plus_image_id
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Migrate "011_update_indexes"
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : sql ('CREATE INDEX "event_start_time_end_time" ON "event" ("start_time" DESC, "end_time" DESC)', None)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : sql ('DROP INDEX recordings_start_time_end_time', None)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : sql ('CREATE INDEX "recordings_end_time_start_time" ON "recordings" ("end_time" DESC, "start_time" DESC)', None)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Done 011_update_indexes
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Migrate "012_add_segment_size"
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : add_column ('recordings', 'segment_size', <FloatField: Recordings.segment_size>)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Done 012_add_segment_size
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Migrate "013_create_timeline_table"
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : sql ('CREATE TABLE IF NOT EXISTS "timeline" ("timestamp" DATETIME NOT NULL, "camera" VARCHAR(20) NOT NULL, "source" VARCHAR(20) NOT NULL, "source_id" VARCHAR(30), "class_type" VARCHAR(50) NOT NULL, "data" JSON)', None)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "timeline_camera" ON "timeline" ("camera")', None)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "timeline_source" ON "timeline" ("source")', None)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "timeline_source_id" ON "timeline" ("source_id")', None)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Done 013_create_timeline_table
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Migrate "014_event_updates_for_fp"
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : add_column ('event', 'score', <FloatField: Event.score>)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : add_column ('event', 'model_hash', <CharField: Event.model_hash>)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : add_column ('event', 'detector_type', <CharField: Event.detector_type>)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : add_column ('event', 'model_type', <CharField: Event.model_type>)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : drop_not_null ('event', 'area')
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : drop_not_null ('event', 'false_positive')
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : apply_default ('event', 'false_positive', <BooleanField: Event.false_positive>)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Done 014_event_updates_for_fp
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Migrate "015_event_refactor"
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : drop_not_null ('event', 'top_score')
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : drop_not_null ('event', 'score')
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : drop_not_null ('event', 'region')
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : drop_not_null ('event', 'box')
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : drop_not_null ('event', 'area')
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : drop_not_null ('event', 'ratio')
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : add_column ('event', 'data', <JSONField: Event.data>)
+2026/12/12 17:12:31 [error] 407#407: *4 connect() failed (111: Connection refused) while connecting to upstream, client: 172.18.0.1, server: , request: "GET /api/version HTTP/1.1", subrequest: "/auth", upstream: "http://127.0.0.1:5001/auth", host: "127.0.0.1:5000"
+2026/12/12 17:12:31 [error] 407#407: *4 auth request unexpected status: 502 while sending to client, client: 172.18.0.1, server: , request: "GET /api/version HTTP/1.1", host: "127.0.0.1:5000"
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Done 015_event_refactor
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Migrate "016_sublabel_increase"
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : change_column ('event', 'sub_label', <CharField: Event.sub_label>)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Done 016_sublabel_increase
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Migrate "017_update_indexes"
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : sql ('CREATE INDEX "recordings_camera_segment_size" ON "recordings" ("camera", "segment_size")', None)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Done 017_update_indexes
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Migrate "018_add_dbfs"
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : add_column ('recordings', 'dBFS', <IntegerField: Recordings.dBFS>)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Done 018_add_dbfs
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Migrate "019_create_regions_table"
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : sql ('CREATE TABLE IF NOT EXISTS "regions" ("camera" VARCHAR(20) NOT NULL PRIMARY KEY, "last_update" DATETIME NOT NULL, "grid" JSON)', None)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Done 019_create_regions_table
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Migrate "020_update_index_recordings"
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : sql ('DROP INDEX recordings_end_time_start_time', None)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : sql ('CREATE INDEX "recordings_camera_start_time_end_time" ON "recordings" ("camera", "start_time" DESC, "end_time" DESC)', None)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : sql ('CREATE INDEX "recordings_api_recordings_summary" ON "recordings" ("camera", "start_time" DESC, "duration", "motion", "objects")', None)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : sql ('CREATE INDEX "recordings_start_time" ON "recordings" ("start_time")', None)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Done 020_update_index_recordings
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Migrate "021_create_previews_table"
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : sql ('CREATE TABLE IF NOT EXISTS "previews" ("id" VARCHAR(30) NOT NULL PRIMARY KEY, "camera" VARCHAR(20) NOT NULL, "path" VARCHAR(255) NOT NULL, "start_time" DATETIME NOT NULL, "end_time" DATETIME NOT NULL, "duration" REAL NOT NULL)', None)
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Done 021_create_previews_table
+[2026-12-12 17:12:31] peewee_migrate.logs            INFO    : Migrate "022_create_review_segment_table"
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('CREATE TABLE IF NOT EXISTS "reviewsegment" ("id" VARCHAR(30) NOT NULL PRIMARY KEY, "camera" VARCHAR(20) NOT NULL, "start_time" DATETIME NOT NULL, "end_time" DATETIME, "has_been_reviewed" INTEGER NOT NULL, "severity" VARCHAR(30) NOT NULL, "thumb_path" VARCHAR(255) NOT NULL, "data" JSON NOT NULL)', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "review_segment_camera" ON "reviewsegment" ("camera")', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('CREATE INDEX "review_segment_start_time_end_time" ON "reviewsegment" ("start_time" DESC, "end_time" DESC)', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Done 022_create_review_segment_table
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Migrate "023_add_regions"
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : add_column ('recordings', 'regions', <IntegerField: Recordings.regions>)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Done 023_add_regions
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Migrate "024_create_export_table"
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('CREATE TABLE IF NOT EXISTS "export" ("id" VARCHAR(30) NOT NULL PRIMARY KEY, "camera" VARCHAR(20) NOT NULL, "name" VARCHAR(100) NOT NULL, "date" DATETIME NOT NULL, "video_path" VARCHAR(255) NOT NULL, "thumb_path" VARCHAR(255) NOT NULL, "in_progress" INTEGER NOT NULL)', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "export_camera" ON "export" ("camera")', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Done 024_create_export_table
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Migrate "025_create_user_table"
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('CREATE TABLE IF NOT EXISTS "user" ("username" VARCHAR(30) NOT NULL PRIMARY KEY, "password_hash" VARCHAR(120) NOT NULL)', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Done 025_create_user_table
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Migrate "026_add_notification_tokens"
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : add_column ('user', 'notification_tokens', <JSONField: User.notification_tokens>)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Done 026_add_notification_tokens
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Migrate "027_create_explore_index"
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "event_label_start_time" ON "event" ("label", "start_time" DESC)', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Done 027_create_explore_index
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Migrate "028_optional_event_thumbnail"
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : drop_not_null ('event', 'thumbnail')
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Done 028_optional_event_thumbnail
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Migrate "029_add_user_role"
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('ALTER TABLE "user" ADD COLUMN "role" VARCHAR(20) NOT NULL DEFAULT \'admin\'', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('UPDATE "user" SET "role" = \'admin\' WHERE "role" IS NULL', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Done 029_add_user_role
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Migrate "030_create_user_review_status"
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('\n        CREATE TABLE IF NOT EXISTS "userreviewstatus" (\n            "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,\n            "user_id" VARCHAR(30) NOT NULL,\n            "review_segment_id" VARCHAR(30) NOT NULL,\n            "has_been_reviewed" INTEGER NOT NULL DEFAULT 0,\n            FOREIGN KEY ("review_segment_id") REFERENCES "reviewsegment" ("id") ON DELETE CASCADE\n        )\n        ', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('CREATE UNIQUE INDEX IF NOT EXISTS "userreviewstatus_user_segment" ON "userreviewstatus" ("user_id", "review_segment_id")', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Run <lambda>
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('ALTER TABLE "reviewsegment" DROP COLUMN "has_been_reviewed"', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Done 030_create_user_review_status
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Migrate "031_create_trigger_table"
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('\n        CREATE TABLE IF NOT EXISTS trigger (\n            camera VARCHAR(20) NOT NULL,\n            name VARCHAR NOT NULL,\n            type VARCHAR(10) NOT NULL,\n            model VARCHAR(30) NOT NULL,\n            data TEXT NOT NULL,\n            threshold REAL,\n            embedding BLOB,\n            triggering_event_id VARCHAR(30),\n            last_triggered DATETIME,\n            PRIMARY KEY (camera, name)\n        )\n        ', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Done 031_create_trigger_table
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Migrate "032_add_password_changed_at"
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('\n        ALTER TABLE user ADD COLUMN password_changed_at DATETIME NULL\n        ', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Done 032_add_password_changed_at
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Migrate "033_create_export_case_table"
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('\n        CREATE TABLE IF NOT EXISTS "exportcase" (\n            "id" VARCHAR(30) NOT NULL PRIMARY KEY,\n            "name" VARCHAR(100) NOT NULL,\n            "description" TEXT NULL,\n            "created_at" DATETIME NOT NULL,\n            "updated_at" DATETIME NOT NULL\n        )\n        ', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "exportcase_name" ON "exportcase" ("name")', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "exportcase_created_at" ON "exportcase" ("created_at")', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Done 033_create_export_case_table
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Migrate "034_add_export_case_to_exports"
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('ALTER TABLE "export" ADD COLUMN "export_case_id" VARCHAR(30) NULL', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "export_export_case_id" ON "export" ("export_case_id")', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Done 034_add_export_case_to_exports
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Migrate "035_add_motion_heatmap"
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('ALTER TABLE "recordings" ADD COLUMN "motion_heatmap" TEXT NULL', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Done 035_add_motion_heatmap
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Migrate "036_add_recordings_stream_metadata"
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('ALTER TABLE "recordings" ADD COLUMN "stream_type" VARCHAR(8) NOT NULL DEFAULT \'main\'', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "recordings_camera_stream_type" ON "recordings" ("camera", "stream_type")', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('ALTER TABLE "recordings" ADD COLUMN "has_audio" INTEGER', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('ALTER TABLE "recordings" ADD COLUMN "audio_rate" INTEGER', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('ALTER TABLE "recordings" ADD COLUMN "audio_codec" TEXT', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('ALTER TABLE "recordings" ADD COLUMN "video_codec" TEXT', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : sql ('ALTER TABLE "recordings" ADD COLUMN "keyframes" TEXT', None)
+[2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Done 036_add_recordings_stream_metadata
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : Migrate "037_add_recordings_stream_index"
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "recordings_camera_stream_type_start_time" ON "recordings" ("camera", "stream_type", "start_time" DESC)', None)
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : sql ('DROP INDEX IF EXISTS "recordings_camera_stream_type"', None)
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : Done 037_add_recordings_stream_index
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : Migrate "038_create_notices"
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : sql ('CREATE TABLE IF NOT EXISTS "notice" ("id" VARCHAR(150) NOT NULL PRIMARY KEY, "kind" VARCHAR(50) NOT NULL, "scope" VARCHAR(100), "params" TEXT NOT NULL, "first_seen" DATETIME NOT NULL, "last_seen" DATETIME NOT NULL, "count" INTEGER NOT NULL, "acknowledged_at" DATETIME, "muted_at" DATETIME)', None)
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "notice_kind" ON "notice" ("kind")', None)
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : sql ('CREATE TABLE IF NOT EXISTS "noticestats" ("kind" VARCHAR(50) NOT NULL PRIMARY KEY, "occurrences" INTEGER NOT NULL, "acknowledgements" INTEGER NOT NULL, "mutes" INTEGER NOT NULL, "first_seen" DATETIME NOT NULL, "last_seen" DATETIME NOT NULL, "reported_occurrences" INTEGER NOT NULL DEFAULT 0, "reported_acknowledgements" INTEGER NOT NULL DEFAULT 0, "reported_mutes" INTEGER NOT NULL DEFAULT 0)', None)
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : Done 038_create_notices
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : Migrate "039_add_perf_indexes"
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "event_camera_start_time" ON "event" ("camera", "start_time")', None)
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : Done 039_add_perf_indexes
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : Migrate "040_add_recordings_audio_duration"
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : sql ('ALTER TABLE "recordings" ADD COLUMN "audio_duration" REAL', None)
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : Done 040_add_recordings_audio_duration
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : Migrate "041_remove_retain_indefinitely"
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : sql ('ALTER TABLE "event" DROP COLUMN "retain_indefinitely"', None)
+[2026-12-12 17:12:33] peewee_migrate.logs            INFO    : Done 041_remove_retain_indefinitely
+[2026-12-12 17:12:33] frigate.app                    INFO    : Running database vacuum
+2026/12/12 17:12:33 [error] 436#436: *6 connect() failed (111: Connection refused) while connecting to upstream, client: 172.18.0.1, server: , request: "GET /api/version HTTP/1.1", subrequest: "/auth", upstream: "http://127.0.0.1:5001/auth", host: "127.0.0.1:5000"
+2026/12/12 17:12:33 [error] 436#436: *6 auth request unexpected status: 502 while sending to client, client: 172.18.0.1, server: , request: "GET /api/version HTTP/1.1", host: "127.0.0.1:5000"
+[2026-12-12 17:12:35] frigate.app                    INFO    : Recording process started: 739
+[2026-12-12 17:12:35] frigate.app                    INFO    : Review process started: 740
+[2026-12-12 17:12:35] frigate.app                    INFO    : go2rtc process pid: 170
+2026/12/12 17:12:35 [error] 447#447: *8 connect() failed (111: Connection refused) while connecting to upstream, client: 172.18.0.1, server: , request: "GET /api/version HTTP/1.1", subrequest: "/auth", upstream: "http://127.0.0.1:5001/auth", host: "127.0.0.1:5000"
+2026/12/12 17:12:35 [error] 447#447: *8 auth request unexpected status: 502 while sending to client, client: 172.18.0.1, server: , request: "GET /api/version HTTP/1.1", host: "127.0.0.1:5000"
+[2026-12-12 17:12:35] frigate.app                    INFO    : Embedding process started: 743
+2026/12/12 17:12:35 [error] 406#406: *10 connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: , request: "GET /api/version HTTP/1.1", subrequest: "/auth", upstream: "http://127.0.0.1:5001/auth", host: "127.0.0.1:5000"
+2026/12/12 17:12:35 [error] 406#406: *10 auth request unexpected status: 502 while sending to client, client: 127.0.0.1, server: , request: "GET /api/version HTTP/1.1", host: "127.0.0.1:5000"
+[2026-12-12 17:12:36] frigate.detectors              WARNING : CPU detectors are not recommended and should only be used for testing or for trial purposes.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+[2026-12-12 17:12:36] frigate.app                    INFO    : Output process started: 807
+[2026-12-12 17:12:36] frigate.storage                INFO    : Safe mode enabled, skipping storage maintenance
+[2026-12-12 17:12:36] frigate.audio_manager          INFO    : Audio processor started (pid: 829)
+[INFO] Starting go2rtc healthcheck service...
+[2026-12-12 17:12:36] frigate.events.cleanup         INFO    : Safe mode enabled, skipping event cleanup
+[2026-12-12 17:12:36] frigate.record.cleanup         INFO    : Safe mode enabled, skipping recording cleanup
+[2026-12-12 17:12:36] frigate.app                    INFO    : ********************************************************
+[2026-12-12 17:12:36] frigate.app                    INFO    : ********************************************************
+[2026-12-12 17:12:36] frigate.app                    INFO    : ***    Auth is enabled, but no users exist.          ***
+[2026-12-12 17:12:36] frigate.app                    INFO    : ***    Created a default user:                       ***
+[2026-12-12 17:12:36] frigate.app                    INFO    : ***    User: admin                                   ***
+[2026-12-12 17:12:36] frigate.app                    INFO    : ***    Password: eab4c09dd8e25f60710659cc22836fde   ***
+[2026-12-12 17:12:36] frigate.app                    INFO    : ********************************************************
+[2026-12-12 17:12:36] frigate.app                    INFO    : ********************************************************
+[2026-12-12 17:12:36] frigate.api.fastapi_app        INFO    : Starting FastAPI app
+[2026-12-12 17:12:37] frigate.api.fastapi_app        INFO    : FastAPI started
+s6-rc: info: service legacy-services: stopping
+s6-rc: info: service legacy-services successfully stopped
+s6-rc: info: service go2rtc-healthcheck: stopping
+s6-rc: info: service certsync: stopping
+[INFO] The go2rtc-healthcheck service exited with code 256 (by signal 15)
+s6-rc: info: service go2rtc-healthcheck successfully stopped
+[INFO] Service CERTSYNC exited with code 256 (by signal 15)
+s6-rc: info: service certsync successfully stopped
+s6-rc: info: service nginx: stopping
+s6-rc: info: service certsync-log: stopping
+s6-rc: info: service certsync-log successfully stopped
+[INFO] Service NGINX exited with code 0 (by signal 0)
+s6-rc: info: service nginx successfully stopped
+s6-rc: info: service nginx-log: stopping
+s6-rc: info: service frigate: stopping
+s6-rc: info: service nginx-log successfully stopped
+[2026-12-12 17:14:08] frigate.app                    INFO    : Stopping...
+[2026-12-12 17:14:08] frigate.watchdog               INFO    : Exiting watchdog...
+[2026-12-12 17:14:08] frigate.stats.emitter          INFO    : Exiting stats emitter...
+[2026-12-12 17:14:08] frigate.ptz.autotrack          INFO    : Exiting autotracker...
+[2026-12-12 17:14:08] frigate.ptz.onvif              INFO    : Exiting ONVIF controller...
+[2026-12-12 17:14:08] root                           INFO    : Waiting for detection process to exit gracefully...
+[2026-12-12 17:14:08] frigate.embeddings.maintainer  INFO    : Exiting embeddings maintenance...
+[2026-12-12 17:14:08] frigate.review.maintainer      INFO    : Exiting review maintainer...
+[2026-12-12 17:14:08] frigate.events.maintainer      INFO    : Exiting event processor...
+[2026-12-12 17:14:09] frigate.output.output          INFO    : exiting output process...
+[2026-12-12 17:14:09] frigate.track.object_processing INFO    : Exiting object processor...
+[2026-12-12 17:14:09] frigate.object_detection.base  INFO    : Exited detection process...
+[2026-12-12 17:14:09] root                           INFO    : Detection process has exited...
+[2026-12-12 17:14:09] frigate.app                    INFO    : Detection queues closed
+[2026-12-12 17:14:10] frigate.app                    INFO    : Detected frames queue closed
+[2026-12-12 17:14:10] frigate.record.maintainer      INFO    : Exiting recording maintenance...
+[2026-12-12 17:14:10] frigate.app                    INFO    : Timeline queue closed
+[2026-12-12 17:14:11] frigate.comms.ws               INFO    : Exiting websocket client...
+[2026-12-12 17:14:11] peewee.sqliteq                 INFO    : writer received shutdown request, exiting.
+[INFO] Service Frigate exited with code 0 (by signal 0)
+s6-rc: info: service frigate successfully stopped
+s6-rc: info: service go2rtc: stopping
+s6-rc: info: service frigate-log: stopping
+exit with signal: terminated
+s6-rc: info: service frigate-log successfully stopped
+[INFO] The go2rtc service exited with code 0 (by signal 0)
+s6-rc: info: service go2rtc successfully stopped
+s6-rc: info: service prepare: stopping
+s6-rc: info: service go2rtc-log: stopping
+s6-rc: info: service prepare successfully stopped
+s6-rc: info: service init-devices: stopping
+s6-rc: info: service go2rtc-log successfully stopped
+s6-rc: info: service log-prepare: stopping
+s6-rc: info: service s6rc-fdholder: stopping
+s6-rc: info: service init-devices successfully stopped
+s6-rc: info: service init-usermod: stopping
+s6-rc: info: service log-prepare successfully stopped
+s6-rc: info: service init-usermod successfully stopped
+s6-rc: info: service legacy-cont-init: stopping
+s6-rc: info: service s6rc-fdholder successfully stopped
+s6-rc: info: service legacy-cont-init successfully stopped
+s6-rc: info: service fix-attrs: stopping
+s6-rc: info: service fix-attrs successfully stopped
+s6-rc: info: service s6rc-oneshot-runner: stopping
+s6-rc: info: service s6rc-oneshot-runner successfully stopped
+/package/admin/s6-overlay/libexec/preinit: info: read-only root
+/package/admin/s6-overlay/libexec/preinit: info: writable /run. Checking for executability.
+/package/admin/s6-overlay/libexec/preinit: warning: unable to find /run in /proc/mounts, check that your container manager pre-mounts /proc, and that /run is a tmpfs. The container is likely to crash soon, if /run is (incorrectly) mounted noexec.
+s6-rc: info: service s6rc-fdholder: starting
+s6-rc: info: service s6rc-oneshot-runner: starting
+s6-rc: info: service s6rc-oneshot-runner successfully started
+s6-rc: info: service fix-attrs: starting
+s6-rc: info: service s6rc-fdholder successfully started
+s6-rc: info: service fix-attrs successfully started
+s6-rc: info: service legacy-cont-init: starting
+s6-rc: info: service legacy-cont-init successfully started
+s6-rc: info: service log-prepare: starting
+s6-rc: info: service init-usermod: starting
+s6-rc: info: service log-prepare successfully started
+s6-rc: info: service nginx-log: starting
+s6-rc: info: service go2rtc-log: starting
+s6-rc: info: service frigate-log: starting
+s6-rc: info: service certsync-log: starting
+s6-rc: info: service nginx-log successfully started
+s6-rc: info: service go2rtc-log successfully started
+s6-rc: info: service certsync-log successfully started
+s6-rc: info: service frigate-log successfully started
+s6-rc: info: service init-usermod successfully started
+s6-rc: info: service init-devices: starting
+s6-rc: info: service init-devices successfully started
+s6-rc: info: service prepare: starting
+[INFO] fix-ownership: 1000:1000 (schema 2) already applied, skipping
+s6-rc: info: service prepare successfully started
+s6-rc: info: service go2rtc: starting
+s6-rc: info: service go2rtc successfully started
+s6-rc: info: service go2rtc-healthcheck: starting
+s6-rc: info: service frigate: starting
+s6-rc: info: service go2rtc-healthcheck successfully started
+s6-rc: info: service frigate successfully started
+s6-rc: info: service nginx: starting
+[INFO] Preparing Frigate...
+[INFO] Starting NGINX...
+[INFO] Preparing new go2rtc config...
+s6-rc: info: service nginx successfully started
+s6-rc: info: service certsync: starting
+s6-rc: info: service certsync successfully started
+s6-rc: info: service legacy-services: starting
+[INFO] Starting certsync...
+s6-rc: info: service legacy-services successfully started
+[INFO] Starting Frigate...
+[INFO] Starting go2rtc...
+17:14:17.947 INF go2rtc platform=linux/amd64 revision=e220416 version=1.10.0
+17:14:17.947 INF config path=/config/go2rtc_homekit.yml
+17:14:17.947 INF [api] listen addr=:1984
+17:14:17.947 INF [rtsp] listen addr=:8554
+17:14:17.947 INF [webrtc] listen tcp addr=[::]:8555
+17:14:17.948 INF [webrtc] listen udp addr=172.18.0.3:8555
+[2026-12-12 17:14:19] frigate.util.config            INFO    : Checking if frigate config needs migration...
+[2026-12-12 17:14:19] frigate.util.config            INFO    : frigate config does not need migration...
+[2026-12-12 17:14:19] frigate.util.services          WARNING : Did not detect hwaccel, using a GPU for accelerated video decoding is highly recommended
+[2026-12-12 17:14:19] frigate.config.config          INFO    : detect.width and detect.height not set for warehouse_cam_hq, probing detect stream to determine resolution.
+[2026-12-12 17:14:19] frigate.app                    INFO    : Starting Frigate (0.19.0-5cbfe3be)
+[2026-12-12 17:14:19] peewee_migrate.logs            INFO    : Starting migrations
+[2026-12-12 17:14:19] peewee_migrate.logs            INFO    : There is nothing to migrate
+2026/12/12 17:14:21 [error] 299#299: *2 connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: , request: "GET /api/version HTTP/1.1", subrequest: "/auth", upstream: "http://127.0.0.1:5001/auth", host: "127.0.0.1:5000"
+2026/12/12 17:14:21 [error] 299#299: *2 auth request unexpected status: 502 while sending to client, client: 127.0.0.1, server: , request: "GET /api/version HTTP/1.1", host: "127.0.0.1:5000"
+[2026-12-12 17:14:21] frigate.app                    INFO    : Recording process started: 843
+[2026-12-12 17:14:21] frigate.app                    INFO    : Review process started: 855
+[2026-12-12 17:14:21] frigate.app                    INFO    : go2rtc process pid: 160
+[2026-12-12 17:14:22] frigate.app                    INFO    : Embedding process started: 866
+[2026-12-12 17:14:22] frigate.comms.mqtt             INFO    : MQTT worker started
+[2026-12-12 17:14:22] frigate.detectors              WARNING : CPU detectors are not recommended and should only be used for testing or for trial purposes.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+[2026-12-12 17:14:22] frigate.app                    INFO    : Output process started: 913
+[2026-12-12 17:14:22] frigate.audio_manager          INFO    : Audio processor started (pid: 964)
+[2026-12-12 17:14:22] frigate.camera.maintainer      INFO    : Camera processor started for warehouse_cam: 982
+[2026-12-12 17:14:22] frigate.camera.maintainer      INFO    : Capture process started for warehouse_cam: 1076
+[2026-12-12 17:14:22] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:14:22] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:14:22] frigate.camera.maintainer      INFO    : Camera processor started for warehouse_cam_hq: 1150
+[2026-12-12 17:14:22] frigate.camera.maintainer      INFO    : Capture process started for warehouse_cam_hq: 1219
+[2026-12-12 17:14:22] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:14:22] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:14:23] frigate.api.fastapi_app        INFO    : Starting FastAPI app
+[2026-12-12 17:14:23] frigate.api.fastapi_app        INFO    : FastAPI started
+[INFO] Starting go2rtc healthcheck service...
+[2026-12-12 17:14:42] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:14:42] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:14:42] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x57d602decc80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:14:42] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x57d602de9900] Error opening input: Connection refused
+[2026-12-12 17:14:42] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:14:42] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:14:42] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:14:42] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:14:42] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:14:42] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:14:42] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:14:42] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x5bdd52ab4ec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:14:42] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x5bdd52ab1b40] Error opening input: Connection refused
+[2026-12-12 17:14:42] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:14:42] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:14:42] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:14:42] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:14:42] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:14:52] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:14:52] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:14:52] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x652280fedc80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:14:52] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x652280fea900] Error opening input: Connection refused
+[2026-12-12 17:14:52] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:14:52] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:14:52] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:14:52] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:14:52] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:14:52] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:14:52] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:14:52] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x5f0969058ec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:14:52] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x5f0969055b40] Error opening input: Connection refused
+[2026-12-12 17:14:52] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:14:52] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:14:52] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:14:52] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:14:52] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:15:02] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:15:02] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:15:02] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x5ee3ba228c80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:15:02] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x5ee3ba225900] Error opening input: Connection refused
+[2026-12-12 17:15:02] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:15:02] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:15:02] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:15:02] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:15:02] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:15:02] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:15:02] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:15:02] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x6397387a8ec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:15:02] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x6397387a5b40] Error opening input: Connection refused
+[2026-12-12 17:15:02] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:15:02] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:15:02] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:15:02] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:15:02] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:15:12] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:15:12] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:15:12] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x57945bf7cc80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:15:12] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x57945bf79900] Error opening input: Connection refused
+[2026-12-12 17:15:12] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:15:12] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:15:12] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:15:12] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:15:12] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:15:12] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:15:12] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:15:12] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x61cd4dc7cec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:15:12] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x61cd4dc79b40] Error opening input: Connection refused
+[2026-12-12 17:15:12] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:15:12] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:15:12] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:15:12] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:15:12] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:15:22] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:15:22] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:15:22] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x56fe03820c80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:15:22] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x56fe0381d900] Error opening input: Connection refused
+[2026-12-12 17:15:22] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:15:22] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:15:22] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:15:22] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:15:22] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:15:22] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:15:22] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:15:22] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x5e3570095ec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:15:22] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x5e3570092b40] Error opening input: Connection refused
+[2026-12-12 17:15:22] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:15:22] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:15:22] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:15:22] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:15:22] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:15:32] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:15:32] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:15:32] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x64ed367b2c80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:15:32] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x64ed367af900] Error opening input: Connection refused
+[2026-12-12 17:15:32] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:15:32] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:15:32] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:15:32] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:15:32] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:15:32] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:15:32] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:15:32] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x60b006038ec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:15:32] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x60b006035b40] Error opening input: Connection refused
+[2026-12-12 17:15:32] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:15:32] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:15:32] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:15:32] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:15:32] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:15:42] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:15:42] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:15:42] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x59c64e252c80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:15:42] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x59c64e24f900] Error opening input: Connection refused
+[2026-12-12 17:15:42] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:15:42] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:15:42] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:15:42] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:15:42] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:15:42] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:15:42] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:15:42] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x62a9bcf7cec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:15:42] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x62a9bcf79b40] Error opening input: Connection refused
+[2026-12-12 17:15:42] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:15:42] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:15:42] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:15:42] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:15:42] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:15:52] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:15:52] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:15:52] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x5eb6e4076c00] method DESCRIBE failed: 404 (Not Found)
+[2026-12-12 17:15:52] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x5eb6e4076900] Error opening input: Server returned 404 Not Found
+[2026-12-12 17:15:52] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:15:52] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Server returned 404 Not Found
+[2026-12-12 17:15:52] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:15:52] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:15:52] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:15:52] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:15:52] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:15:52] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x64172f73de40] method DESCRIBE failed: 404 (Not Found)
+[2026-12-12 17:15:52] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x64172f73db40] Error opening input: Server returned 404 Not Found
+[2026-12-12 17:15:52] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:15:52] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Server returned 404 Not Found
+[2026-12-12 17:15:52] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:15:52] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:15:52] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:16:02] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:16:02] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:16:02] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x59c1cf0a5c80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:16:02] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x59c1cf0a2900] Error opening input: Connection refused
+[2026-12-12 17:16:02] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:16:02] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:16:02] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:16:02] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:16:02] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:16:02] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:16:02] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:16:02] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x5a84f5a6dec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:16:02] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x5a84f5a6ab40] Error opening input: Connection refused
+[2026-12-12 17:16:02] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:16:02] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:16:02] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:16:02] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:16:02] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:16:12] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:16:12] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:16:12] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x5d3d074bdc80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:16:12] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x5d3d074ba900] Error opening input: Connection refused
+[2026-12-12 17:16:12] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:16:12] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:16:12] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:16:12] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:16:12] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:16:12] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:16:12] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:16:12] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x61397975bec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:16:12] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x613979758b40] Error opening input: Connection refused
+[2026-12-12 17:16:12] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:16:12] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:16:12] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:16:12] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:16:12] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:16:22] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:16:22] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:16:22] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x63a7adde4c80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:16:22] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x63a7adde1900] Error opening input: Connection refused
+[2026-12-12 17:16:22] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:16:22] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:16:22] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:16:22] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:16:22] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:16:22] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:16:22] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:16:22] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x62bf7fe98ec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:16:22] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x62bf7fe95b40] Error opening input: Connection refused
+[2026-12-12 17:16:22] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:16:22] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:16:22] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:16:22] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:16:22] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:16:32] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:16:32] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:16:32] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x56b1f5dcec80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:16:32] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x56b1f5dcb900] Error opening input: Connection refused
+[2026-12-12 17:16:32] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:16:32] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:16:32] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:16:32] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:16:32] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:16:32] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:16:32] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:16:32] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x564c1d338ec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:16:32] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x564c1d335b40] Error opening input: Connection refused
+[2026-12-12 17:16:32] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:16:32] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:16:32] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:16:32] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:16:32] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:16:42] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:16:42] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:16:42] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x5e77a5e60c80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:16:42] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x5e77a5e5d900] Error opening input: Connection refused
+[2026-12-12 17:16:42] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:16:42] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:16:42] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:16:42] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:16:42] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:16:42] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:16:42] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:16:42] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x55e211b0eec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:16:42] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x55e211b0bb40] Error opening input: Connection refused
+[2026-12-12 17:16:42] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:16:42] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:16:42] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:16:42] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:16:42] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:16:52] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:16:52] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:16:52] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x64ff4adb4c80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:16:52] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x64ff4adb1900] Error opening input: Connection refused
+[2026-12-12 17:16:52] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:16:52] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:16:52] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:16:52] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:16:52] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:16:52] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:16:52] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:16:52] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x61c9a4c26ec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:16:52] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x61c9a4c23b40] Error opening input: Connection refused
+[2026-12-12 17:16:52] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:16:52] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:16:52] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:16:52] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:16:52] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:17:02] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:17:02] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:17:02] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x5bda96ec4c80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:17:02] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x5bda96ec1900] Error opening input: Connection refused
+[2026-12-12 17:17:02] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:17:02] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:17:02] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:17:02] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:17:02] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:17:02] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:17:02] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:17:02] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x5ed832d15ec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:17:02] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x5ed832d12b40] Error opening input: Connection refused
+[2026-12-12 17:17:02] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:17:02] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:17:02] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:17:02] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:17:02] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:17:12] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:17:12] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:17:12] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x6422f5619c80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:17:12] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x6422f5616900] Error opening input: Connection refused
+[2026-12-12 17:17:12] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:17:12] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:17:12] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:17:12] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:17:12] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:17:12] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x5b4f9744eec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:17:12] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x5b4f9744bb40] Error opening input: Connection refused
+[2026-12-12 17:17:12] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:17:12] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:17:12] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:17:12] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:17:12] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:17:12] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:17:12] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:17:22] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:17:22] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:17:22] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x5e73ba3d8c80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:17:22] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x5e73ba3d5900] Error opening input: Connection refused
+[2026-12-12 17:17:22] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:17:22] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:17:22] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:17:22] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:17:22] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:17:22] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:17:22] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x5e01d4a01ec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:17:22] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:17:22] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x5e01d49feb40] Error opening input: Connection refused
+[2026-12-12 17:17:22] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:17:22] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:17:22] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:17:22] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:17:22] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:17:32] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:17:32] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:17:32] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x5fc1d4e71c80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:17:32] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x5fc1d4e6e900] Error opening input: Connection refused
+[2026-12-12 17:17:32] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:17:32] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:17:32] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:17:32] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:17:32] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:17:32] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x555b3773bec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:17:32] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x555b37738b40] Error opening input: Connection refused
+[2026-12-12 17:17:32] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:17:32] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:17:32] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:17:32] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:17:32] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:17:32] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:17:32] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:17:42] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:17:42] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:17:42] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x571a9504fc80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:17:42] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x571a9504c900] Error opening input: Connection refused
+[2026-12-12 17:17:42] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:17:42] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:17:42] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:17:42] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:17:42] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:17:42] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x58e82b4a6ec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:17:42] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x58e82b4a3b40] Error opening input: Connection refused
+[2026-12-12 17:17:42] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:17:42] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:17:42] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:17:42] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:17:42] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:17:42] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:17:42] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:17:52] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:17:52] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:17:52] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x58d42a2ccc00] method DESCRIBE failed: 404 (Not Found)
+[2026-12-12 17:17:52] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x58d42a2cc900] Error opening input: Server returned 404 Not Found
+[2026-12-12 17:17:52] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:17:52] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Server returned 404 Not Found
+[2026-12-12 17:17:52] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:17:52] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:17:52] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:17:52] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x5fa07a8e3e40] method DESCRIBE failed: 404 (Not Found)
+[2026-12-12 17:17:52] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x5fa07a8e3b40] Error opening input: Server returned 404 Not Found
+[2026-12-12 17:17:52] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:17:52] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:17:52] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:17:52] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Server returned 404 Not Found
+[2026-12-12 17:17:52] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:17:52] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:17:52] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:18:02] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:18:02] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:18:02] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x5c5e17b6dc80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:18:02] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x5c5e17b6a900] Error opening input: Connection refused
+[2026-12-12 17:18:02] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:18:02] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:18:02] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:18:02] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:18:02] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:18:02] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:18:02] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:18:02] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x58067fa33ec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:18:02] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x58067fa30b40] Error opening input: Connection refused
+[2026-12-12 17:18:02] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:18:02] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:18:02] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:18:02] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:18:02] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:18:12] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:18:12] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:18:12] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x5fe3ea237c80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:18:12] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x5fe3ea234900] Error opening input: Connection refused
+[2026-12-12 17:18:12] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:18:12] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:18:12] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:18:12] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:18:12] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:18:12] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:18:12] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:18:12] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x5cad9776cec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:18:12] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x5cad97769b40] Error opening input: Connection refused
+[2026-12-12 17:18:12] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:18:12] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:18:12] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:18:12] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:18:12] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:18:22] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:18:22] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:18:22] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x64a4b9f0dc80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:18:22] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x64a4b9f0a900] Error opening input: Connection refused
+[2026-12-12 17:18:22] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:18:22] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:18:22] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:18:22] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:18:22] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:18:22] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:18:22] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:18:22] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x64653824bec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:18:22] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x646538248b40] Error opening input: Connection refused
+[2026-12-12 17:18:22] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:18:22] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:18:22] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:18:22] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:18:22] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:18:32] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:18:32] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:18:32] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x65081bea9c80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:18:32] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x65081bea6900] Error opening input: Connection refused
+[2026-12-12 17:18:32] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:18:32] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:18:32] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:18:32] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:18:32] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:18:32] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:18:32] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:18:32] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x57cc8d94eec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:18:32] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x57cc8d94bb40] Error opening input: Connection refused
+[2026-12-12 17:18:32] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:18:32] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:18:32] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:18:32] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:18:32] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:18:42] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:18:42] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:18:42] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x5751338a7c80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:18:42] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x5751338a4900] Error opening input: Connection refused
+[2026-12-12 17:18:42] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:18:42] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:18:42] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:18:42] frigate.video.ffmpeg           ERROR   : warehouse_cam: Unable to read frames from ffmpeg process.
+[2026-12-12 17:18:42] frigate.video.ffmpeg           ERROR   : warehouse_cam: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:18:42] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:18:42] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:18:42] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x58f3da0c3ec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:18:42] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x58f3da0c0b40] Error opening input: Connection refused
+[2026-12-12 17:18:42] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:18:42] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:18:42] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+[2026-12-12 17:18:42] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: Unable to read frames from ffmpeg process.
+[2026-12-12 17:18:42] frigate.video.ffmpeg           ERROR   : warehouse_cam_hq: ffmpeg process is not running. exiting capture thread...
+[2026-12-12 17:18:52] watchdog.warehouse_cam         ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam.
+[2026-12-12 17:18:52] ffmpeg.warehouse_cam.detect    ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:18:52] ffmpeg.warehouse_cam.detect    ERROR   : [tcp @ 0x6083b5336c80] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:18:52] ffmpeg.warehouse_cam.detect    ERROR   : [in#0 @ 0x6083b5333900] Error opening input: Connection refused
+[2026-12-12 17:18:52] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_sub.
+[2026-12-12 17:18:52] ffmpeg.warehouse_cam.detect    ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:18:52] watchdog.warehouse_cam         INFO    : Restarting ffmpeg...
+[2026-12-12 17:18:52] watchdog.warehouse_cam_hq      ERROR   : Ffmpeg process crashed unexpectedly for warehouse_cam_hq.
+[2026-12-12 17:18:52] ffmpeg.warehouse_cam_hq.detect ERROR   : The following ffmpeg logs include the last 100 lines prior to exit.
+[2026-12-12 17:18:52] ffmpeg.warehouse_cam_hq.detect ERROR   : [tcp @ 0x59079c004ec0] Connection to tcp://host.docker.internal:8654?timeout=10000000 failed: Connection refused
+[2026-12-12 17:18:52] ffmpeg.warehouse_cam_hq.detect ERROR   : [in#0 @ 0x59079c001b40] Error opening input: Connection refused
+[2026-12-12 17:18:52] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input file rtsp://host.docker.internal:8654/warehouse_cam_hq.
+[2026-12-12 17:18:52] ffmpeg.warehouse_cam_hq.detect ERROR   : Error opening input files: Connection refused
+[2026-12-12 17:18:52] watchdog.warehouse_cam_hq      INFO    : Restarting ffmpeg...
+172.18.0.1 - - [12/Dec/2026:17:19:31 +0530] "GET / HTTP/2.0" 200 6962 "-" "curl/8.5.0" "-" request_time="0.000" upstream_response_time="-"
+172.18.0.1 - - [12/Dec/2026:17:19:31 +0530] "GET /api/events HTTP/2.0" 401 172 "-" "curl/8.5.0" "-" request_time="0.005" upstream_response_time="-"
+172.18.0.1 - - [12/Dec/2026:17:19:31 +0530] "" 400 0 "-" "-" "-" request_time="0.000" upstream_response_time="-"
+172.18.0.1 - - [12/Dec/2026:17:19:31 +0530] "GET /api/events?limit=3 HTTP/1.1" 200 2 "-" "curl/8.5.0" "-" request_time="0.100" upstream_response_time="0.096"
+172.18.0.1 - - [12/Dec/2026:17:20:16 +0530] "GET /api/events?limit=3 HTTP/1.1" 200 2777 "-" "curl/8.5.0" "-" request_time="0.008" upstream_response_time="0.005"
+172.18.0.1 - - [12/Dec/2026:17:20:20 +0530] "GET /api/events?limit=3 HTTP/1.1" 200 2777 "-" "curl/8.5.0" "-" request_time="0.002" upstream_response_time="-"
+s6-rc: info: service legacy-services: stopping
+s6-rc: info: service legacy-services successfully stopped
+s6-rc: info: service go2rtc-healthcheck: stopping
+s6-rc: info: service certsync: stopping
+[INFO] The go2rtc-healthcheck service exited with code 256 (by signal 15)
+s6-rc: info: service go2rtc-healthcheck successfully stopped
+[INFO] Service CERTSYNC exited with code 256 (by signal 15)
+s6-rc: info: service certsync successfully stopped
+s6-rc: info: service nginx: stopping
+s6-rc: info: service certsync-log: stopping
+s6-rc: info: service certsync-log successfully stopped
+[INFO] Service NGINX exited with code 0 (by signal 0)
+s6-rc: info: service nginx successfully stopped
+s6-rc: info: service nginx-log: stopping
+s6-rc: info: service frigate: stopping
+s6-rc: info: service nginx-log successfully stopped
+[2026-12-12 17:21:47] frigate.app                    INFO    : Stopping...
+[2026-12-12 17:21:47] frigate.audio_manager          INFO    : Exiting audio processor
+[2026-12-12 17:21:47] frigate.review.maintainer      INFO    : Exiting review maintainer...
+[2026-12-12 17:21:47] frigate.events.cleanup         INFO    : Exiting event cleanup...
+[2026-12-12 17:21:47] frigate.record.cleanup         INFO    : Exiting recording cleanup...
+[2026-12-12 17:21:47] frigate.camera.maintainer      INFO    : Waiting for capture process for warehouse_cam to stop
+[2026-12-12 17:21:47] frigate.watchdog               INFO    : Exiting watchdog...
+[2026-12-12 17:21:47] frigate.embeddings.maintainer  INFO    : Exiting embeddings maintenance...
+[2026-12-12 17:21:47] frigate.ptz.autotrack          INFO    : Exiting autotracker...
+[2026-12-12 17:21:47] frigate.stats.emitter          INFO    : Exiting stats emitter...
+[2026-12-12 17:21:47] frigate.storage                INFO    : Exiting storage maintainer...
+[2026-12-12 17:21:47] frigate.track.object_processing INFO    : Exiting object processor...
+[2026-12-12 17:21:47] frigate.ptz.onvif              INFO    : Exiting ONVIF controller...
+[2026-12-12 17:21:47] root                           INFO    : Waiting for detection process to exit gracefully...
+[2026-12-12 17:21:47] frigate.object_detection.base  INFO    : Exited detection process...
+[2026-12-12 17:21:47] root                           INFO    : Detection process has exited...
+[2026-12-12 17:21:47] watchdog.warehouse_cam         INFO    : Terminating the existing ffmpeg process...
+[2026-12-12 17:21:47] watchdog.warehouse_cam         INFO    : Waiting for ffmpeg to exit gracefully...
+[2026-12-12 17:21:47] frigate.video.detect           INFO    : warehouse_cam: emptying frame queue
+[2026-12-12 17:21:47] frigate.video.detect           INFO    : warehouse_cam: exiting subprocess
+[2026-12-12 17:21:47] watchdog.warehouse_cam         INFO    : FFmpeg has exited
+[2026-12-12 17:21:47] frigate.camera.maintainer      INFO    : Waiting for capture process for warehouse_cam_hq to stop
+[2026-12-12 17:21:48] frigate.events.maintainer      INFO    : Exiting event processor...
+[2026-12-12 17:21:48] watchdog.warehouse_cam_hq      INFO    : Terminating the existing ffmpeg process...
+[2026-12-12 17:21:48] watchdog.warehouse_cam_hq      INFO    : Waiting for ffmpeg to exit gracefully...
+[2026-12-12 17:21:48] frigate.video.detect           INFO    : warehouse_cam_hq: emptying frame queue
+[2026-12-12 17:21:48] frigate.video.detect           INFO    : warehouse_cam_hq: exiting subprocess
+[2026-12-12 17:21:48] frigate.app                    INFO    : Detection queues closed
+[2026-12-12 17:21:48] watchdog.warehouse_cam_hq      INFO    : FFmpeg has exited
+[2026-12-12 17:21:48] frigate.camera.maintainer      INFO    : Waiting for process for warehouse_cam to stop
+[2026-12-12 17:21:48] frigate.camera.maintainer      INFO    : Closing frame queue for warehouse_cam
+[2026-12-12 17:21:48] frigate.app                    INFO    : Detected frames queue closed
+[2026-12-12 17:21:48] frigate.output.output          INFO    : exiting output process...
+[2026-12-12 17:21:49] frigate.camera.maintainer      INFO    : Waiting for process for warehouse_cam_hq to stop
+[2026-12-12 17:21:49] frigate.camera.maintainer      INFO    : Closing frame queue for warehouse_cam_hq
+[2026-12-12 17:21:49] frigate.app                    INFO    : Timeline queue closed
+[2026-12-12 17:21:49] frigate.comms.ws               INFO    : Exiting websocket client...
+[2026-12-12 17:21:50] peewee.sqliteq                 INFO    : writer received shutdown request, exiting.
+[INFO] Service Frigate exited with code 0 (by signal 0)
+s6-rc: info: service frigate successfully stopped
+s6-rc: info: service go2rtc: stopping
+s6-rc: info: service frigate-log: stopping
+exit with signal: terminated
+s6-rc: info: service frigate-log successfully stopped
+[INFO] The go2rtc service exited with code 0 (by signal 0)
+s6-rc: info: service go2rtc successfully stopped
+s6-rc: info: service prepare: stopping
+s6-rc: info: service go2rtc-log: stopping
+s6-rc: info: service prepare successfully stopped
+s6-rc: info: service init-devices: stopping
+s6-rc: info: service init-devices successfully stopped
+s6-rc: info: service init-usermod: stopping
+s6-rc: info: service init-usermod successfully stopped
+s6-rc: info: service go2rtc-log successfully stopped
+s6-rc: info: service log-prepare: stopping
+s6-rc: info: service s6rc-fdholder: stopping
+s6-rc: info: service log-prepare successfully stopped
+s6-rc: info: service legacy-cont-init: stopping
+s6-rc: info: service s6rc-fdholder successfully stopped
+s6-rc: info: service legacy-cont-init successfully stopped
+s6-rc: info: service fix-attrs: stopping
+s6-rc: info: service fix-attrs successfully stopped
+s6-rc: info: service s6rc-oneshot-runner: stopping
+s6-rc: info: service s6rc-oneshot-runner successfully stopped
+/package/admin/s6-overlay/libexec/preinit: info: read-only root
+/package/admin/s6-overlay/libexec/preinit: info: writable /run. Checking for executability.
+/package/admin/s6-overlay/libexec/preinit: warning: unable to find /run in /proc/mounts, check that your container manager pre-mounts /proc, and that /run is a tmpfs. The container is likely to crash soon, if /run is (incorrectly) mounted noexec.
+s6-rc: info: service s6rc-fdholder: starting
+s6-rc: info: service s6rc-oneshot-runner: starting
+s6-rc: info: service s6rc-oneshot-runner successfully started
+s6-rc: info: service fix-attrs: starting
+s6-rc: info: service s6rc-fdholder successfully started
+s6-rc: info: service fix-attrs successfully started
+s6-rc: info: service legacy-cont-init: starting
+s6-rc: info: service legacy-cont-init successfully started
+s6-rc: info: service log-prepare: starting
+s6-rc: info: service init-usermod: starting
+s6-rc: info: service log-prepare successfully started
+s6-rc: info: service nginx-log: starting
+s6-rc: info: service go2rtc-log: starting
+s6-rc: info: service frigate-log: starting
+s6-rc: info: service certsync-log: starting
+s6-rc: info: service nginx-log successfully started
+s6-rc: info: service frigate-log successfully started
+s6-rc: info: service go2rtc-log successfully started
+s6-rc: info: service certsync-log successfully started
+s6-rc: info: service init-usermod successfully started
+s6-rc: info: service init-devices: starting
+s6-rc: info: service init-devices successfully started
+s6-rc: info: service prepare: starting
+[INFO] fix-ownership: 1000:1000 (schema 2) already applied, skipping
+s6-rc: info: service prepare successfully started
+s6-rc: info: service go2rtc: starting
+s6-rc: info: service go2rtc successfully started
+s6-rc: info: service go2rtc-healthcheck: starting
+s6-rc: info: service frigate: starting
+s6-rc: info: service go2rtc-healthcheck successfully started
+s6-rc: info: service frigate successfully started
+s6-rc: info: service nginx: starting
+[INFO] Preparing Frigate...
+[INFO] Starting NGINX...
+[INFO] Preparing new go2rtc config...
+[INFO] Starting Frigate...
+[INFO] Starting go2rtc...
+17:21:56.732 INF go2rtc platform=linux/amd64 revision=e220416 version=1.10.0
+17:21:56.733 INF config path=/config/go2rtc_homekit.yml
+17:21:56.733 INF [rtsp] listen addr=:8554
+17:21:56.733 INF [api] listen addr=:1984
+17:21:56.733 INF [webrtc] listen tcp addr=[::]:8555
+17:21:56.733 INF [webrtc] listen udp addr=172.18.0.3:8555
+s6-rc: info: service nginx successfully started
+s6-rc: info: service certsync: starting
+s6-rc: info: service certsync successfully started
+s6-rc: info: service legacy-services: starting
+[INFO] Starting certsync...
+s6-rc: info: service legacy-services successfully started
+[2026-12-12 17:21:58] frigate.util.config            INFO    : Checking if frigate config needs migration...
+[2026-12-12 17:21:58] frigate.util.config            INFO    : frigate config does not need migration...
+[2026-12-12 17:21:58] frigate.util.services          WARNING : Did not detect hwaccel, using a GPU for accelerated video decoding is highly recommended
+[2026-12-12 17:21:58] frigate.config.config          INFO    : detect.width and detect.height not set for warehouse_cam_hq, probing detect stream to determine resolution.
+2026/12/12 17:22:00 [error] 301#301: *2 connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: , request: "GET /api/version HTTP/1.1", subrequest: "/auth", upstream: "http://127.0.0.1:5001/auth", host: "127.0.0.1:5000"
+2026/12/12 17:22:00 [error] 301#301: *2 auth request unexpected status: 502 while sending to client, client: 127.0.0.1, server: , request: "GET /api/version HTTP/1.1", host: "127.0.0.1:5000"
+[2026-12-12 17:22:01] frigate.app                    INFO    : Starting Frigate (0.19.0-5cbfe3be)
+[2026-12-12 17:22:01] peewee_migrate.logs            INFO    : Starting migrations
+[2026-12-12 17:22:01] peewee_migrate.logs            INFO    : There is nothing to migrate
+[2026-12-12 17:22:04] frigate.app                    INFO    : Recording process started: 841
+[2026-12-12 17:22:04] frigate.app                    INFO    : Review process started: 853
+[2026-12-12 17:22:04] frigate.app                    INFO    : go2rtc process pid: 161
+[2026-12-12 17:22:04] frigate.app                    INFO    : Embedding process started: 864
+[2026-12-12 17:22:04] frigate.comms.mqtt             INFO    : MQTT worker started
+[2026-12-12 17:22:04] frigate.detectors              WARNING : CPU detectors are not recommended and should only be used for testing or for trial purposes.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+[2026-12-12 17:22:04] frigate.app                    INFO    : Output process started: 913
+[2026-12-12 17:22:04] frigate.audio_manager          INFO    : Audio processor started (pid: 945)
+[2026-12-12 17:22:04] frigate.camera.maintainer      INFO    : Camera processor started for warehouse_cam: 1005
+[2026-12-12 17:22:04] frigate.camera.maintainer      INFO    : Capture process started for warehouse_cam: 1074
+[2026-12-12 17:22:04] frigate.camera.maintainer      INFO    : Camera processor started for warehouse_cam_hq: 1150
+[2026-12-12 17:22:04] frigate.camera.maintainer      INFO    : Capture process started for warehouse_cam_hq: 1219
+2026/12/12 17:22:05 [error] 302#302: *4 connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: , request: "GET /api/version HTTP/1.1", subrequest: "/auth", upstream: "http://127.0.0.1:5001/auth", host: "127.0.0.1:5000"
+2026/12/12 17:22:05 [error] 302#302: *4 auth request unexpected status: 502 while sending to client, client: 127.0.0.1, server: , request: "GET /api/version HTTP/1.1", host: "127.0.0.1:5000"
+[2026-12-12 17:22:05] frigate.app                    INFO    : ********************************************************
+[2026-12-12 17:22:05] frigate.app                    INFO    : ********************************************************
+[2026-12-12 17:22:05] frigate.app                    INFO    : ***    Reset admin password set in the config.       ***
+[2026-12-12 17:22:05] frigate.app                    INFO    : ***    Password: cc394fb34da99c2457053e820b52c938   ***
+[2026-12-12 17:22:05] frigate.app                    INFO    : ********************************************************
+[2026-12-12 17:22:05] frigate.app                    INFO    : ********************************************************
+[2026-12-12 17:22:05] frigate.api.fastapi_app        INFO    : Starting FastAPI app
+[2026-12-12 17:22:05] frigate.api.fastapi_app        INFO    : FastAPI started
+[INFO] Starting go2rtc healthcheck service...
+s6-rc: info: service legacy-services: stopping
+s6-rc: info: service legacy-services successfully stopped
+s6-rc: info: service go2rtc-healthcheck: stopping
+s6-rc: info: service certsync: stopping
+[INFO] The go2rtc-healthcheck service exited with code 256 (by signal 15)
+s6-rc: info: service go2rtc-healthcheck successfully stopped
+[INFO] Service CERTSYNC exited with code 256 (by signal 15)
+s6-rc: info: service certsync successfully stopped
+s6-rc: info: service nginx: stopping
+s6-rc: info: service certsync-log: stopping
+s6-rc: info: service certsync-log successfully stopped
+[INFO] Service NGINX exited with code 0 (by signal 0)
+s6-rc: info: service nginx successfully stopped
+s6-rc: info: service nginx-log: stopping
+s6-rc: info: service frigate: stopping
+s6-rc: info: service nginx-log successfully stopped
+[2026-12-12 17:22:49] frigate.app                    INFO    : Stopping...
+[2026-12-12 17:22:49] frigate.audio_manager          INFO    : Exiting audio processor
+[2026-12-12 17:22:49] frigate.watchdog               INFO    : Exiting watchdog...
+[2026-12-12 17:22:49] frigate.object_detection.base  INFO    : Exited detection process...
+[2026-12-12 17:22:49] frigate.events.cleanup         INFO    : Exiting event cleanup...
+[2026-12-12 17:22:49] frigate.camera.maintainer      INFO    : Waiting for capture process for warehouse_cam to stop
+[2026-12-12 17:22:49] frigate.storage                INFO    : Exiting storage maintainer...
+[2026-12-12 17:22:49] frigate.embeddings.maintainer  INFO    : Exiting embeddings maintenance...
+[2026-12-12 17:22:49] frigate.record.cleanup         INFO    : Exiting recording cleanup...
+[2026-12-12 17:22:49] frigate.ptz.autotrack          INFO    : Exiting autotracker...
+[2026-12-12 17:22:49] frigate.stats.emitter          INFO    : Exiting stats emitter...
+[2026-12-12 17:22:49] frigate.ptz.onvif              INFO    : Exiting ONVIF controller...
+[2026-12-12 17:22:49] root                           INFO    : Waiting for detection process to exit gracefully...
+[2026-12-12 17:22:49] root                           INFO    : Detection process has exited...
+[2026-12-12 17:22:49] frigate.record.maintainer      INFO    : Exiting recording maintenance...
+[2026-12-12 17:22:49] frigate.review.maintainer      INFO    : Exiting review maintainer...
+[2026-12-12 17:22:49] frigate.track.object_processing INFO    : Exiting object processor...
+[2026-12-12 17:22:49] watchdog.warehouse_cam         INFO    : Terminating the existing ffmpeg process...
+[2026-12-12 17:22:49] watchdog.warehouse_cam         INFO    : Waiting for ffmpeg to exit gracefully...
+[2026-12-12 17:22:49] watchdog.warehouse_cam         INFO    : FFmpeg has exited
+[2026-12-12 17:22:49] watchdog.warehouse_cam         INFO    : Terminating the existing ffmpeg process...
+[2026-12-12 17:22:49] watchdog.warehouse_cam         INFO    : Waiting for ffmpeg to exit gracefully...
+[2026-12-12 17:22:49] frigate.app                    INFO    : Detection queues closed
+[2026-12-12 17:22:49] frigate.events.maintainer      INFO    : Exiting event processor...
+[2026-12-12 17:22:50] watchdog.warehouse_cam         INFO    : FFmpeg has exited
+[2026-12-12 17:22:50] frigate.camera.maintainer      INFO    : Waiting for capture process for warehouse_cam_hq to stop
+[2026-12-12 17:22:50] watchdog.warehouse_cam_hq      INFO    : Terminating the existing ffmpeg process...
+[2026-12-12 17:22:50] watchdog.warehouse_cam_hq      INFO    : Waiting for ffmpeg to exit gracefully...
+[2026-12-12 17:22:50] frigate.video.detect           INFO    : warehouse_cam_hq: emptying frame queue
+[2026-12-12 17:22:50] frigate.video.detect           INFO    : warehouse_cam_hq: exiting subprocess
+[2026-12-12 17:22:50] frigate.output.output          INFO    : exiting output process...
+[2026-12-12 17:22:50] frigate.app                    INFO    : Detected frames queue closed
+[2026-12-12 17:22:50] watchdog.warehouse_cam_hq      INFO    : FFmpeg has exited
+[2026-12-12 17:22:50] frigate.camera.maintainer      INFO    : Waiting for process for warehouse_cam to stop
+[2026-12-12 17:22:51] frigate.app                    INFO    : Timeline queue closed
+[2026-12-12 17:22:51] frigate.comms.ws               INFO    : Exiting websocket client...
+[2026-12-12 17:22:54] frigate.video.detect           INFO    : warehouse_cam: emptying frame queue
+[2026-12-12 17:22:54] frigate.video.detect           INFO    : warehouse_cam: exiting subprocess
+[2026-12-12 17:22:54] frigate.camera.maintainer      INFO    : Closing frame queue for warehouse_cam
+[2026-12-12 17:22:54] frigate.camera.maintainer      INFO    : Waiting for process for warehouse_cam_hq to stop
+[2026-12-12 17:22:54] frigate.camera.maintainer      INFO    : Closing frame queue for warehouse_cam_hq
+[2026-12-12 17:22:55] peewee.sqliteq                 INFO    : writer received shutdown request, exiting.
+[INFO] Service Frigate exited with code 0 (by signal 0)
+s6-rc: info: service frigate successfully stopped
+s6-rc: info: service go2rtc: stopping
+s6-rc: info: service frigate-log: stopping
+exit with signal: terminated
+s6-rc: info: service frigate-log successfully stopped
+[INFO] The go2rtc service exited with code 0 (by signal 0)
+s6-rc: info: service go2rtc successfully stopped
+s6-rc: info: service prepare: stopping
+s6-rc: info: service go2rtc-log: stopping
+s6-rc: info: service prepare successfully stopped
+s6-rc: info: service init-devices: stopping
+s6-rc: info: service go2rtc-log successfully stopped
+s6-rc: info: service log-prepare: stopping
+s6-rc: info: service s6rc-fdholder: stopping
+s6-rc: info: service init-devices successfully stopped
+s6-rc: info: service init-usermod: stopping
+s6-rc: info: service log-prepare successfully stopped
+s6-rc: info: service init-usermod successfully stopped
+s6-rc: info: service legacy-cont-init: stopping
+s6-rc: info: service s6rc-fdholder successfully stopped
+s6-rc: info: service legacy-cont-init successfully stopped
+s6-rc: info: service fix-attrs: stopping
+s6-rc: info: service fix-attrs successfully stopped
+s6-rc: info: service s6rc-oneshot-runner: stopping
+s6-rc: info: service s6rc-oneshot-runner successfully stopped
+/package/admin/s6-overlay/libexec/preinit: info: read-only root
+/package/admin/s6-overlay/libexec/preinit: info: writable /run. Checking for executability.
+/package/admin/s6-overlay/libexec/preinit: warning: unable to find /run in /proc/mounts, check that your container manager pre-mounts /proc, and that /run is a tmpfs. The container is likely to crash soon, if /run is (incorrectly) mounted noexec.
+s6-rc: info: service s6rc-fdholder: starting
+s6-rc: info: service s6rc-oneshot-runner: starting
+s6-rc: info: service s6rc-oneshot-runner successfully started
+s6-rc: info: service fix-attrs: starting
+s6-rc: info: service s6rc-fdholder successfully started
+s6-rc: info: service fix-attrs successfully started
+s6-rc: info: service legacy-cont-init: starting
+s6-rc: info: service legacy-cont-init successfully started
+s6-rc: info: service log-prepare: starting
+s6-rc: info: service init-usermod: starting
+s6-rc: info: service log-prepare successfully started
+s6-rc: info: service nginx-log: starting
+s6-rc: info: service go2rtc-log: starting
+s6-rc: info: service frigate-log: starting
+s6-rc: info: service certsync-log: starting
+s6-rc: info: service nginx-log successfully started
+s6-rc: info: service go2rtc-log successfully started
+s6-rc: info: service frigate-log successfully started
+s6-rc: info: service certsync-log successfully started
+s6-rc: info: service init-usermod successfully started
+s6-rc: info: service init-devices: starting
+s6-rc: info: service init-devices successfully started
+s6-rc: info: service prepare: starting
+[INFO] fix-ownership: 1000:1000 (schema 2) already applied, skipping
+s6-rc: info: service prepare successfully started
+s6-rc: info: service go2rtc: starting
+s6-rc: info: service go2rtc successfully started
+s6-rc: info: service go2rtc-healthcheck: starting
+s6-rc: info: service frigate: starting
+s6-rc: info: service go2rtc-healthcheck successfully started
+s6-rc: info: service frigate successfully started
+s6-rc: info: service nginx: starting
+[INFO] Preparing Frigate...
+[INFO] Starting NGINX...
+[INFO] Preparing new go2rtc config...
+[INFO] Starting Frigate...
+[INFO] Starting go2rtc...
+17:23:01.824 INF go2rtc platform=linux/amd64 revision=e220416 version=1.10.0
+17:23:01.824 INF config path=/config/go2rtc_homekit.yml
+17:23:01.825 INF [rtsp] listen addr=:8554
+17:23:01.825 INF [webrtc] listen tcp addr=[::]:8555
+17:23:01.825 INF [api] listen addr=:1984
+17:23:01.825 INF [webrtc] listen udp addr=172.18.0.3:8555
+s6-rc: info: service nginx successfully started
+s6-rc: info: service certsync: starting
+s6-rc: info: service certsync successfully started
+s6-rc: info: service legacy-services: starting
+[INFO] Starting certsync...
+s6-rc: info: service legacy-services successfully started
+[2026-12-12 17:23:03] frigate.util.config            INFO    : Checking if frigate config needs migration...
+[2026-12-12 17:23:04] frigate.util.config            INFO    : frigate config does not need migration...
+[2026-12-12 17:23:04] frigate.util.services          WARNING : Did not detect hwaccel, using a GPU for accelerated video decoding is highly recommended
+[2026-12-12 17:23:04] frigate.config.config          INFO    : detect.width and detect.height not set for warehouse_cam_hq, probing detect stream to determine resolution.
+2026/12/12 17:23:05 [error] 324#324: *2 connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: , request: "GET /api/version HTTP/1.1", subrequest: "/auth", upstream: "http://127.0.0.1:5001/auth", host: "127.0.0.1:5000"
+2026/12/12 17:23:05 [error] 324#324: *2 auth request unexpected status: 502 while sending to client, client: 127.0.0.1, server: , request: "GET /api/version HTTP/1.1", host: "127.0.0.1:5000"
+[2026-12-12 17:23:06] frigate.app                    INFO    : Starting Frigate (0.19.0-5cbfe3be)
+[2026-12-12 17:23:06] peewee_migrate.logs            INFO    : Starting migrations
+[2026-12-12 17:23:06] peewee_migrate.logs            INFO    : There is nothing to migrate
+[2026-12-12 17:23:08] frigate.app                    INFO    : Recording process started: 842
+[2026-12-12 17:23:08] frigate.app                    INFO    : Review process started: 852
+[2026-12-12 17:23:08] frigate.app                    INFO    : go2rtc process pid: 161
+[2026-12-12 17:23:08] frigate.app                    INFO    : Embedding process started: 865
+[2026-12-12 17:23:08] frigate.comms.mqtt             INFO    : MQTT worker started
+[2026-12-12 17:23:08] frigate.detectors              WARNING : CPU detectors are not recommended and should only be used for testing or for trial purposes.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+[2026-12-12 17:23:08] frigate.app                    INFO    : Output process started: 912
+[2026-12-12 17:23:08] frigate.audio_manager          INFO    : Audio processor started (pid: 946)
+[2026-12-12 17:23:08] frigate.camera.maintainer      INFO    : Camera processor started for warehouse_cam: 1006
+[2026-12-12 17:23:08] frigate.camera.maintainer      INFO    : Capture process started for warehouse_cam: 1075
+[2026-12-12 17:23:08] frigate.camera.maintainer      INFO    : Camera processor started for warehouse_cam_hq: 1151
+[2026-12-12 17:23:08] frigate.camera.maintainer      INFO    : Capture process started for warehouse_cam_hq: 1220
+[2026-12-12 17:23:09] frigate.api.fastapi_app        INFO    : Starting FastAPI app
+[2026-12-12 17:23:09] frigate.api.fastapi_app        INFO    : FastAPI started
+[INFO] Starting go2rtc healthcheck service...
+172.18.0.1 - - [12/Dec/2026:17:23:40 +0530] "POST /api/login HTTP/2.0" 200 0 "-" "curl/8.5.0" "-" request_time="0.413" upstream_response_time="0.413"
+172.18.0.1 - - [12/Dec/2026:17:23:41 +0530] "GET /api/events?limit=1 HTTP/2.0" 200 975 "-" "curl/8.5.0" "-" request_time="0.159" upstream_response_time="0.153"
+172.18.0.1 - - [12/Dec/2026:17:23:41 +0530] "GET /api/events?limit=1 HTTP/2.0" 401 172 "-" "curl/8.5.0" "-" request_time="0.006" upstream_response_time="-"
+172.18.0.1 - - [12/Dec/2026:17:24:22 +0530] "GET /api/events?limit=5 HTTP/1.1" 200 4814 "-" "curl/8.5.0" "-" request_time="0.004" upstream_response_time="0.002"
+172.18.0.1 - - [12/Dec/2026:17:24:59 +0530] "GET /api/events HTTP/2.0" 401 172 "-" "curl/8.5.0" "-" request_time="0.005" upstream_response_time="-"
+172.18.0.1 - - [12/Dec/2026:17:24:59 +0530] "GET /api/events HTTP/2.0" 200 14779 "-" "curl/8.5.0" "-" request_time="0.018" upstream_response_time="0.013"

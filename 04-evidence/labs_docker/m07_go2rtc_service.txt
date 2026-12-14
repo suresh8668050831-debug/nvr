@@ -1,0 +1,57 @@
+# Lab 07 - go2rtc restream service (live)
+Date: 2026-12-14T08:32:29+05:30
+go2rtc version: go2rtc version 1.10.0 (e220416) linux/amd64
+
+== 1. Service is running (pidfile) ==
+$ /home/balamanivannan/Downloads/visionguard-lab/bin/go2rtc_service.sh status
+go2rtc running (pid 32619)
+rc=0
+
+== 2. go2rtc API /api ==
+$ curl -s http://127.0.0.1:1984/api
+{"config_path":"/home/balamanivannan/Downloads/visionguard-lab/bin/go2rtc/go2rtc-live.yaml","host":"127.0.0.1:1984","revision":"e220416","rtsp":{"listen":"127.0.0.1:8556","default_query":"video\u0026audio"},"version":"1.10.0"}
+rc=0
+
+== 3. Streams known to the service ==
+$ curl -s http://127.0.0.1:1984/api/streams
+{"dog_replay":{"producers":[{"url":"rtsp://127.0.0.1:8654/dog_replay"}],"consumers":null},"warehouse_restream":{"producers":[{"url":"rtsp://127.0.0.1:8654/warehouse_cam_hq"}],"consumers":[]}}
+rc=0
+
+== 4. Probe the restreamed RTSP output (port 8556) ==
+$ ffprobe rtsp://127.0.0.1:8556/warehouse_restream
+[h264 @ 0x32186d00] co located POCs unavailable
+[h264 @ 0x32186d00] mmco: unref short failure
+codec_name=h264
+width=1280
+height=720
+avg_frame_rate=12/1
+bit_rate=N/A
+rc=0
+
+== 5. Decode 100 frames from the restream ==
+$ ffmpeg -i rtsp://127.0.0.1:8556/warehouse_restream -frames:v 100 -f null -
+        encoder         : Lavc61.3.100 wrapped_avframe
+frame=    2 fps=1.0 q=-0.0 size=N/A time=00:00:02.50 bitrate=N/A speed=1.25x    frame=    8 fps=3.2 q=-0.0 size=N/A time=00:00:03.00 bitrate=N/A speed= 1.2x    frame=   14 fps=4.7 q=-0.0 size=N/A time=00:00:03.50 bitrate=N/A speed=1.17x    frame=   20 fps=5.7 q=-0.0 size=N/A time=00:00:04.00 bitrate=N/A speed=1.14x    frame=   26 fps=6.5 q=-0.0 size=N/A time=00:00:04.50 bitrate=N/A speed=1.12x    frame=   32 fps=7.1 q=-0.0 size=N/A time=00:00:05.00 bitrate=N/A speed=1.11x    frame=   38 fps=7.6 q=-0.0 size=N/A time=00:00:05.50 bitrate=N/A speed= 1.1x    frame=   44 fps=8.0 q=-0.0 size=N/A time=00:00:06.00 bitrate=N/A speed=1.09x    frame=   50 fps=8.3 q=-0.0 size=N/A time=00:00:06.50 bitrate=N/A speed=1.08x    frame=   56 fps=8.6 q=-0.0 size=N/A time=00:00:07.00 bitrate=N/A speed=1.08x    frame=   62 fps=8.9 q=-0.0 size=N/A time=00:00:07.50 bitrate=N/A speed=1.07x    frame=   68 fps=9.1 q=-0.0 size=N/A time=00:00:08.00 bitrate=N/A speed=1.07x    frame=   74 fps=9.2 q=-0.0 size=N/A time=00:00:08.50 bitrate=N/A speed=1.06x    frame=   93 fps= 11 q=-0.0 size=N/A time=00:00:10.08 bitrate=N/A speed=1.19x    frame=   93 fps= 10 q=-0.0 size=N/A time=00:00:10.08 bitrate=N/A speed=1.12x    frame=   93 fps=9.8 q=-0.0 size=N/A time=00:00:10.08 bitrate=N/A speed=1.06x    frame=   98 fps=9.8 q=-0.0 size=N/A time=00:00:10.50 bitrate=N/A speed=1.05x    [out#0/null @ 0x1c64acc0] video:43KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  100 fps=9.8 q=-0.0 Lsize=N/A time=00:00:10.66 bitrate=N/A speed=1.04x    
+rc=0
+
+== 6. Consumer visible while a client is attached ==
+{"dog_replay":{"producers":[{"url":"rtsp://127.0.0.1:8654/dog_replay"}],"consumers":null},"warehouse_restream":{"producers":[{"id":14,"format_name":"rtsp","protocol":"rtsp+tcp","remote_addr":"127.0.0.1:8654","url":"rtsp://127.0.0.1:8654/warehouse_cam_hq","sdp":"v=0\r\no=- 0 0 IN IP4 127.0.0.1\r\ns=No Name\r\nc=IN IP4 0.0.0.0\r\nt=0 0\r\nm=video 0 RTP/AVP 96\r\na=control:trackID=0\r\na=rtpmap:96 H264/90000\r\na=fmtp:96 packetization-mode=1; profile-level-id=64001F; sprop-parameter-sets=Z2QAH6zZQFAFumoMDAyAAAADAIAAAAwHjBjL,aO+Pyw==\r\n","user_agent":"go2rtc/1.10.0","medias":["video, recvonly, H264"],"receivers":[{"id":15,"codec":{"codec_name":"h264","codec_type":"video","level":31,"profile":"High"},"childs":[16],"bytes":192658,"packets":152}],"bytes_recv":194510}],"consumers":[{"id":13,"format_name":"rtsp","protocol":"rtsp+tcp","remote_addr":"127.0.0.1:34660","sdp":"v=0\r\no=- 1 1 IN IP4 0.0.0.0\r\ns=go2rtc/1.10.0\r\nc=IN IP4 0.0.0.0\r\nt=0 0\r\nm=video 0 RTP/AVP 96\r\na=rtpmap:96 H264/90000\r\na=fmtp:96 packetization-mode=1; profile-level-id=64001F; sprop-parameter-sets=Z2QAH6zZQFAFumoMDAyAAAADAIAAAAwHjBjL,aO+Pyw==\r\na=recvonly\r\na=control:trackID=0\r\n","user_agent":"Lavf61.1.100","medias":["video, sendonly, ANY","audio, sendonly, ANY"],"senders":[{"id":16,"codec":{"codec_name":"h264","codec_type":"video","level":31,"profile":"High"},"parent":15,"bytes":192658,"packets":152}],"bytes_send":195090}]}}
+
+(consumer list captured 3 s into a 6 s pull)
+
+== 7. Restart the service, restream comes back ==
+$ /home/balamanivannan/Downloads/visionguard-lab/bin/go2rtc_service.sh stop
+go2rtc stopped
+rc=0
+$ /home/balamanivannan/Downloads/visionguard-lab/bin/go2rtc_service.sh start
+go2rtc started (pid 34014) api=http://127.0.0.1:1984 rtsp=rtsp://127.0.0.1:8556
+rc=0
+$ ffprobe rtsp://127.0.0.1:8556/warehouse_restream
+h264,1280,720
+rc=0
+
+
+== Evidence files ==
+m07_go2rtc_service.txt (this file), m07_go2rtc_decode.log, m07_go2rtc_negative.txt
+go2rtc log: logs/go2rtc.log

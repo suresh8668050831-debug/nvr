@@ -1,0 +1,22 @@
+# Lab 07 - go2rtc negative cases
+== NEG: unknown stream name ==
+HTTP 404
+$ ffprobe rtsp://127.0.0.1:8556/no_such_stream
+[rtsp @ 0x42d98ac0] method DESCRIBE failed: 404 Not Found
+rtsp://127.0.0.1:8556/no_such_stream: Server returned 404 Not Found
+rc=1
+== NEG: upstream has no publisher ==
+$ curl -s http://127.0.0.1:1984/api/streams?src=dog_replay
+{
+  "producers": [
+    {
+      "url": "rtsp://127.0.0.1:8654/dog_replay"
+    }
+  ],
+  "consumers": null
+}
+
+== NEG: wrong port 8557 ==
+[tcp @ 0x25cf4700] Connection to tcp://127.0.0.1:8557?timeout=0 failed: Connection refused
+rtsp://127.0.0.1:8557/warehouse_restream: Connection refused
+rc=1

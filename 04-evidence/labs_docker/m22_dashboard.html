@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="refresh" content="10">
+<title>VisionGuard ops dashboard</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:24px;background:#0f1720;color:#e7eef5}
+ h1{font-size:20px} h2{font-size:15px;margin-top:26px;color:#9fb3c8}
+ table{border-collapse:collapse;width:100%;max-width:1000px}
+ th,td{text-align:left;padding:5px 8px;border-bottom:1px solid #24313d;font-size:13px}
+ th{color:#9fb3c8;font-weight:600} .ok{color:#5dd39e} .bad{color:#ff7b72}
+ .chip{background:#1c2a36;border-radius:10px;padding:2px 8px;margin-right:6px;font-size:12px}
+ a{color:#79c0ff} .muted{color:#8b9bb0;font-size:12px}
+</style></head><body>
+<h1>VisionGuard operations dashboard</h1>
+<p class="muted">Frigate 0.19.0-5cbfe3be &middot; generated 2026-12-14 09:16:16 &middot;
+auto-refresh 10 s &middot; events sampled 40 &middot; review rows 6</p>
+
+<h2>Camera health</h2>
+<table><tr><th>Camera</th><th>FPS</th><th>Detect regions/s</th><th>Quality</th><th>Reconnects/h</th></tr>
+<tr><td>warehouse_cam</td><td>5.0</td><td>17.5</td><td class='ok'>excellent</td><td>0</td></tr><tr><td>warehouse_cam_hq</td><td>5.0</td><td>0.0</td><td class='ok'>excellent</td><td>0</td></tr></table>
+<h2>Recent events <span class='chip'>car: 14</span> <span class='chip'>person: 26</span></h2>
+<table><tr><th>Start</th><th>Camera</th><th>Label</th><th>Score</th><th>Zones</th><th>Trace</th></tr>
+<tr><td>2026-12-14 09:15:54</td><td>warehouse_cam</td><td><b>person</b></td><td>0.762</td><td>dock_person, fence_line</td><td><a href='/api/trace/1797219954.33902-ax94ny'>trace</a></td></tr><tr><td>2026-12-14 09:15:43</td><td>warehouse_cam</td><td><b>car</b></td><td>0.746</td><td>fence_line</td><td><a href='/api/trace/1797219943.339728-0mc28l'>trace</a></td></tr><tr><td>2026-12-14 09:15:39</td><td>warehouse_cam</td><td><b>person</b></td><td>0.705</td><td>-</td><td><a href='/api/trace/1797219939.75122-a0ikn6'>trace</a></td></tr><tr><td>2026-12-14 09:15:04</td><td>warehouse_cam</td><td><b>person</b></td><td>0.752</td><td>dock_person</td><td><a href='/api/trace/1797219904.337536-wj3rkl'>trace</a></td></tr><tr><td>2026-12-14 09:14:49</td><td>warehouse_cam</td><td><b>car</b></td><td>0.762</td><td>fence_line</td><td><a href='/api/trace/1797219889.341001-9qwz4d'>trace</a></td></tr><tr><td>2026-12-14 09:14:45</td><td>warehouse_cam</td><td><b>person</b></td><td>0.727</td><td>-</td><td><a href='/api/trace/1797219885.750437-139i12'>trace</a></td></tr><tr><td>2026-12-14 09:14:06</td><td>warehouse_cam</td><td><b>person</b></td><td>0.77</td><td>dock_person, fence_line</td><td><a href='/api/trace/1797219846.507006-a556r4'>trace</a></td></tr><tr><td>2026-12-14 09:13:55</td><td>warehouse_cam</td><td><b>car</b></td><td>0.758</td><td>fence_line</td><td><a href='/api/trace/1797219835.512541-eqoxxw'>trace</a></td></tr><tr><td>2026-12-14 09:13:51</td><td>warehouse_cam</td><td><b>person</b></td><td>0.711</td><td>-</td><td><a href='/api/trace/1797219831.751252-7am412'>trace</a></td></tr><tr><td>2026-12-14 09:13:12</td><td>warehouse_cam</td><td><b>person</b></td><td>0.762</td><td>dock_person, fence_line</td><td><a href='/api/trace/1797219792.501763-mez07d'>trace</a></td></tr><tr><td>2026-12-14 09:13:01</td><td>warehouse_cam</td><td><b>car</b></td><td>0.746</td><td>fence_line</td><td><a href='/api/trace/1797219781.760143-f2lrbo'>trace</a></td></tr><tr><td>2026-12-14 09:12:57</td><td>warehouse_cam</td><td><b>person</b></td><td>0.701</td><td>-</td><td><a href='/api/trace/1797219777.922836-5qd003'>trace</a></td></tr></table>
+<h2>Incidents (adjacent camera + same label + 15 s)</h2>
+<table><tr><th>#</th><th>Label</th><th>Cameras</th><th>Events</th><th>Top score</th><th>Start</th></tr>
+<tr><td>1</td><td>car</td><td>warehouse_cam</td><td>1</td><td>0.746</td><td>2026-12-14 09:15:43</td></tr><tr><td>2</td><td>person</td><td>warehouse_cam</td><td>2</td><td>0.762</td><td>2026-12-14 09:15:39</td></tr><tr><td>3</td><td>person</td><td>warehouse_cam</td><td>1</td><td>0.752</td><td>2026-12-14 09:15:04</td></tr><tr><td>4</td><td>car</td><td>warehouse_cam</td><td>1</td><td>0.762</td><td>2026-12-14 09:14:49</td></tr><tr><td>5</td><td>person</td><td>warehouse_cam</td><td>1</td><td>0.727</td><td>2026-12-14 09:14:45</td></tr><tr><td>6</td><td>car</td><td>warehouse_cam</td><td>1</td><td>0.758</td><td>2026-12-14 09:13:55</td></tr><tr><td>7</td><td>person</td><td>warehouse_cam</td><td>2</td><td>0.77</td><td>2026-12-14 09:13:51</td></tr><tr><td>8</td><td>car</td><td>warehouse_cam</td><td>1</td><td>0.746</td><td>2026-12-14 09:13:01</td></tr></table>
+<h2>Recent review items</h2>
+<table><tr><th>Start</th><th>Camera</th><th>Severity</th><th>Objects</th></tr>
+<tr><td>2026-12-14 09:06:41</td><td>warehouse_cam</td><td>alert</td><td>person</td></tr><tr><td>2026-12-14 08:55:04</td><td>warehouse_cam</td><td>alert</td><td>car, person</td></tr><tr><td>2026-12-14 08:48:47</td><td>warehouse_cam</td><td>alert</td><td>car</td></tr><tr><td>2026-12-14 08:46:06</td><td>warehouse_cam</td><td>alert</td><td>car</td></tr><tr><td>2026-12-14 08:42:26</td><td>warehouse_cam</td><td>alert</td><td>car, person</td></tr><tr><td>2026-12-14 08:29:50</td><td>warehouse_cam</td><td>alert</td><td>person, car</td></tr></table>
+<p class="muted">JSON: <a href="/api/summary.json">summary</a> &middot;
+<a href="/api/incidents.json">incidents</a> &middot; <a href="/healthz">health</a></p>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "verifier": "verifier_04_detection",
+  "case": "dog_clip_no_person",
+  "passed": true,
+  "event_id": null,
+  "evidence_files": [
+    "m21_replay.log"
+  ]
+}

@@ -1,0 +1,3 @@
+events in the last 10 minutes: 30
+events per minute bucket (0 = last minute): {0: 3, 1: 3, 2: 3, 3: 3, 4: 2, 5: 3, 6: 4, 7: 1, 8: 5, 9: 3}
+labels: Counter({'person': 20, 'car': 10})

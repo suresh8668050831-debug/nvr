@@ -1,0 +1,18 @@
+Input #0, rtsp, from 'rtsp://127.0.0.1:8556/warehouse_restream':
+  Metadata:
+    title           : go2rtc/1.10.0
+  Duration: N/A, start: -0.166667, bitrate: N/A
+  Stream #0:0: Video: h264 (High), yuv420p(tv, smpte170m, progressive), 1280x720, 12 fps, 12 tbr, 90k tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+Press [q] to stop, [?] for help
+[h264 @ 0x1c644200] mmco: unref short failure
+Output #0, null, to 'pipe:':
+  Metadata:
+    title           : go2rtc/1.10.0
+    encoder         : Lavf61.1.100
+  Stream #0:0: Video: wrapped_avframe, yuv420p(tv, smpte170m, progressive), 1280x720, q=2-31, 200 kb/s, 12 fps, 12 tbn
+      Metadata:
+        encoder         : Lavc61.3.100 wrapped_avframe
+frame=    2 fps=1.0 q=-0.0 size=N/A time=00:00:02.50 bitrate=N/A speed=1.25x    frame=    8 fps=3.2 q=-0.0 size=N/A time=00:00:03.00 bitrate=N/A speed= 1.2x    frame=   14 fps=4.7 q=-0.0 size=N/A time=00:00:03.50 bitrate=N/A speed=1.17x    frame=   20 fps=5.7 q=-0.0 size=N/A time=00:00:04.00 bitrate=N/A speed=1.14x    frame=   26 fps=6.5 q=-0.0 size=N/A time=00:00:04.50 bitrate=N/A speed=1.12x    frame=   32 fps=7.1 q=-0.0 size=N/A time=00:00:05.00 bitrate=N/A speed=1.11x    frame=   38 fps=7.6 q=-0.0 size=N/A time=00:00:05.50 bitrate=N/A speed= 1.1x    frame=   44 fps=8.0 q=-0.0 size=N/A time=00:00:06.00 bitrate=N/A speed=1.09x    frame=   50 fps=8.3 q=-0.0 size=N/A time=00:00:06.50 bitrate=N/A speed=1.08x    frame=   56 fps=8.6 q=-0.0 size=N/A time=00:00:07.00 bitrate=N/A speed=1.08x    frame=   62 fps=8.9 q=-0.0 size=N/A time=00:00:07.50 bitrate=N/A speed=1.07x    frame=   68 fps=9.1 q=-0.0 size=N/A time=00:00:08.00 bitrate=N/A speed=1.07x    frame=   74 fps=9.2 q=-0.0 size=N/A time=00:00:08.50 bitrate=N/A speed=1.06x    frame=   93 fps= 11 q=-0.0 size=N/A time=00:00:10.08 bitrate=N/A speed=1.19x    frame=   93 fps= 10 q=-0.0 size=N/A time=00:00:10.08 bitrate=N/A speed=1.12x    frame=   93 fps=9.8 q=-0.0 size=N/A time=00:00:10.08 bitrate=N/A speed=1.06x    frame=   98 fps=9.8 q=-0.0 size=N/A time=00:00:10.50 bitrate=N/A speed=1.05x    [out#0/null @ 0x1c64acc0] video:43KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  100 fps=9.8 q=-0.0 Lsize=N/A time=00:00:10.66 bitrate=N/A speed=1.04x    

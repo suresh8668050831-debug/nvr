@@ -1,0 +1,53 @@
+== LAB02 Sat Dec 12 09:53:18 AM UTC 2026 commit=5cbfe3be
+-- pos: rev-parse
+5cbfe3be
+-- pos: VERSION in pyproject (handbook says here)
+exit=1
+-- corrected: VERSION in Makefile
+4:VERSION = 0.19.0
+-- pos: LICENSE
+The MIT License
+
+Copyright (c) 2026 Frigate, Inc. (Frigate™)
+
+-- pos: detector backends
+15
+axelera.py
+axengine.py
+cpu_tfl.py
+deepx.py
+edgetpu_tfl.py
+hailo.py
+__init__.py
+memryx.py
+onnx.py
+openvino.py
+rknn.py
+synaptics.py
+teflon_tfl.py
+tensorrt.py
+zmq_ipc.py
+-- pos: comms files
+dispatcher.py
+mqtt.py
+webpush.py
+ws.py
+-- pos: port 8971 in installation.md
+48:| `8971` | Authenticated UI and API access without TLS. Reverse proxies should use this port.                                                                                         |
+371:    -p 8971:8971 \
+714:      - "8971:8971"
+-- NEG: port 8978 anywhere
+exit=0
+-- pos: web web/src
+api
+App.tsx
+assets
+components
+context
+env.ts
+hooks
+index.css
+lib
+login.tsx
+main.tsx
+pages

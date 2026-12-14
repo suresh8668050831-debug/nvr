@@ -1,0 +1,17 @@
+# VisionGuard Lab 07 - go2rtc restream service.
+# Pulls the synthetic warehouse camera from MediaMTX and republishes it.
+api:
+  listen: "127.0.0.1:1984"
+
+rtsp:
+  listen: "127.0.0.1:8556"
+
+webrtc:
+  listen: ""
+
+log:
+  level: info
+
+streams:
+  warehouse_restream: rtsp://127.0.0.1:8654/warehouse_cam_hq
+  dog_replay: rtsp://127.0.0.1:8654/dog_replay

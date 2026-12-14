@@ -1,0 +1,689 @@
+{
+  "generated_at": 1797219976.8762183,
+  "version": "0.19.0-5cbfe3be",
+  "cameras": {
+    "warehouse_cam": {
+      "camera_fps": 5.0,
+      "detection_fps": 17.5,
+      "quality": "excellent",
+      "reconnects_last_hour": 0,
+      "detect_enabled": true
+    },
+    "warehouse_cam_hq": {
+      "camera_fps": 5.0,
+      "detection_fps": 0.0,
+      "quality": "excellent",
+      "reconnects_last_hour": 0,
+      "detect_enabled": false
+    }
+  },
+  "events_sampled": 40,
+  "label_counts": {
+    "person": 26,
+    "car": 14
+  },
+  "review_rows": 6,
+  "incidents": [
+    {
+      "incident_id": "inc-1797219943339",
+      "label": "car",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219943.339728-0mc28l"
+      ],
+      "start": 1797219943.339728,
+      "end": 1797219953.923548,
+      "top_score": 0.74609375,
+      "zones": [
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219939751",
+      "label": "person",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219939.75122-a0ikn6",
+        "1797219954.33902-ax94ny"
+      ],
+      "start": 1797219939.75122,
+      "end": 1797219964.500729,
+      "top_score": 0.76171875,
+      "zones": [
+        "dock_person",
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219904337",
+      "label": "person",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219904.337536-wj3rkl"
+      ],
+      "start": 1797219904.337536,
+      "end": 1797219907.095583,
+      "top_score": 0.751953125,
+      "zones": [
+        "dock_person"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219889341",
+      "label": "car",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219889.341001-9qwz4d"
+      ],
+      "start": 1797219889.341001,
+      "end": 1797219899.506244,
+      "top_score": 0.76171875,
+      "zones": [
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219885750",
+      "label": "person",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219885.750437-139i12"
+      ],
+      "start": 1797219885.750437,
+      "end": 1797219895.34006,
+      "top_score": 0.7265625,
+      "zones": []
+    },
+    {
+      "incident_id": "inc-1797219835512",
+      "label": "car",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219835.512541-eqoxxw"
+      ],
+      "start": 1797219835.512541,
+      "end": 1797219845.088655,
+      "top_score": 0.7578125,
+      "zones": [
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219831751",
+      "label": "person",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219831.751252-7am412",
+        "1797219846.507006-a556r4"
+      ],
+      "start": 1797219831.751252,
+      "end": 1797219856.757762,
+      "top_score": 0.76953125,
+      "zones": [
+        "dock_person",
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219781760",
+      "label": "car",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219781.760143-f2lrbo"
+      ],
+      "start": 1797219781.760143,
+      "end": 1797219791.335697,
+      "top_score": 0.74609375,
+      "zones": [
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219777922",
+      "label": "person",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219777.922836-5qd003",
+        "1797219792.501763-mez07d"
+      ],
+      "start": 1797219777.922836,
+      "end": 1797219802.752389,
+      "top_score": 0.76171875,
+      "zones": [
+        "dock_person",
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219727753",
+      "label": "car",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219727.753117-vfqz0b"
+      ],
+      "start": 1797219727.753117,
+      "end": 1797219737.672707,
+      "top_score": 0.740234375,
+      "zones": [
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219723921",
+      "label": "person",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219723.921965-kliaii",
+        "1797219738.765758-nrt03k"
+      ],
+      "start": 1797219723.921965,
+      "end": 1797219748.50941,
+      "top_score": 0.76953125,
+      "zones": [
+        "dock_person",
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219673755",
+      "label": "car",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219673.755022-1qyemk"
+      ],
+      "start": 1797219673.755022,
+      "end": 1797219683.919031,
+      "top_score": 0.7265625,
+      "zones": [
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219670090",
+      "label": "person",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219670.090043-3tvfaw",
+        "1797219684.757449-5a2vfu"
+      ],
+      "start": 1797219670.090043,
+      "end": 1797219694.923499,
+      "top_score": 0.76953125,
+      "zones": [
+        "dock_person",
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219619922",
+      "label": "car",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219619.922116-1cjngf"
+      ],
+      "start": 1797219619.922116,
+      "end": 1797219630.08903,
+      "top_score": 0.724609375,
+      "zones": [
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219616095",
+      "label": "person",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219616.095882-efx5pa",
+        "1797219630.921959-xco86g"
+      ],
+      "start": 1797219616.095882,
+      "end": 1797219640.92178,
+      "top_score": 0.76953125,
+      "zones": [
+        "dock_person"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219576922",
+      "label": "person",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219576.922466-398b4h"
+      ],
+      "start": 1797219576.922466,
+      "end": 1797219587.088777,
+      "top_score": 0.76953125,
+      "zones": [
+        "dock_person",
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219565918",
+      "label": "car",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219565.918295-z3kxqm"
+      ],
+      "start": 1797219565.918295,
+      "end": 1797219576.089714,
+      "top_score": 0.75,
+      "zones": [
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219512506",
+      "label": "car",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219512.506426-7yiqfn"
+      ],
+      "start": 1797219512.506426,
+      "end": 1797219521.342387,
+      "top_score": 0.7578125,
+      "zones": [
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219508338",
+      "label": "person",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219508.338362-bc6dhj",
+        "1797219523.085188-nzpew9"
+      ],
+      "start": 1797219508.338362,
+      "end": 1797219533.086121,
+      "top_score": 0.76953125,
+      "zones": [
+        "dock_person",
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219458090",
+      "label": "car",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219458.09085-vjhxht"
+      ],
+      "start": 1797219458.09085,
+      "end": 1797219468.085564,
+      "top_score": 0.736328125,
+      "zones": [
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219454504",
+      "label": "person",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219454.504534-x5zbhz",
+        "1797219469.084381-auf6n3"
+      ],
+      "start": 1797219454.504534,
+      "end": 1797219479.084384,
+      "top_score": 0.76953125,
+      "zones": [
+        "dock_person",
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219404501",
+      "label": "car",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219404.501131-uug2zm"
+      ],
+      "start": 1797219404.501131,
+      "end": 1797219414.089863,
+      "top_score": 0.720703125,
+      "zones": [
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219400500",
+      "label": "person",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219400.500858-4tvrv4",
+        "1797219415.091379-7saodg"
+      ],
+      "start": 1797219400.500858,
+      "end": 1797219425.335955,
+      "top_score": 0.76171875,
+      "zones": [
+        "dock_person",
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219350339",
+      "label": "car",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219350.339857-ffb3q2"
+      ],
+      "start": 1797219350.339857,
+      "end": 1797219360.090241,
+      "top_score": 0.75,
+      "zones": [
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219296501",
+      "label": "car",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219296.501253-viexab"
+      ],
+      "start": 1797219296.501253,
+      "end": 1797219306.503428,
+      "top_score": 0.744140625,
+      "zones": [
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219292505",
+      "label": "person",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219292.50526-xqx157",
+        "1797219307.338808-gf2tas"
+      ],
+      "start": 1797219292.50526,
+      "end": 1797219317.50323,
+      "top_score": 0.76953125,
+      "zones": [
+        "dock_person",
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219242338",
+      "label": "car",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219242.338782-s9dzwb"
+      ],
+      "start": 1797219242.338782,
+      "end": 1797219252.75983,
+      "top_score": 0.7578125,
+      "zones": [
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219238667",
+      "label": "person",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219238.667306-poc7s7",
+        "1797219253.338671-1uej36"
+      ],
+      "start": 1797219238.667306,
+      "end": 1797219263.502261,
+      "top_score": 0.76953125,
+      "zones": [
+        "dock_person",
+        "fence_line"
+      ]
+    },
+    {
+      "incident_id": "inc-1797219199505",
+      "label": "person",
+      "cameras": [
+        "warehouse_cam"
+      ],
+      "event_ids": [
+        "1797219199.505525-gttzdw"
+      ],
+      "start": 1797219199.505525,
+      "end": 1797219209.506908,
+      "top_score": 0.76953125,
+      "zones": [
+        "dock_person",
+        "fence_line"
+      ]
+    }
+  ],
+  "recent_events": [
+    {
+      "id": "1797219954.33902-ax94ny",
+      "camera": "warehouse_cam",
+      "label": "person",
+      "score": 0.76171875,
+      "zones": [
+        "dock_person",
+        "fence_line"
+      ],
+      "start_time": 1797219954.33902
+    },
+    {
+      "id": "1797219943.339728-0mc28l",
+      "camera": "warehouse_cam",
+      "label": "car",
+      "score": 0.74609375,
+      "zones": [
+        "fence_line"
+      ],
+      "start_time": 1797219943.339728
+    },
+    {
+      "id": "1797219939.75122-a0ikn6",
+      "camera": "warehouse_cam",
+      "label": "person",
+      "score": 0.705078125,
+      "zones": [],
+      "start_time": 1797219939.75122
+    },
+    {
+      "id": "1797219904.337536-wj3rkl",
+      "camera": "warehouse_cam",
+      "label": "person",
+      "score": 0.751953125,
+      "zones": [
+        "dock_person"
+      ],
+      "start_time": 1797219904.337536
+    },
+    {
+      "id": "1797219889.341001-9qwz4d",
+      "camera": "warehouse_cam",
+      "label": "car",
+      "score": 0.76171875,
+      "zones": [
+        "fence_line"
+      ],
+      "start_time": 1797219889.341001
+    },
+    {
+      "id": "1797219885.750437-139i12",
+      "camera": "warehouse_cam",
+      "label": "person",
+      "score": 0.7265625,
+      "zones": [],
+      "start_time": 1797219885.750437
+    },
+    {
+      "id": "1797219846.507006-a556r4",
+      "camera": "warehouse_cam",
+      "label": "person",
+      "score": 0.76953125,
+      "zones": [
+        "dock_person",
+        "fence_line"
+      ],
+      "start_time": 1797219846.507006
+    },
+    {
+      "id": "1797219835.512541-eqoxxw",
+      "camera": "warehouse_cam",
+      "label": "car",
+      "score": 0.7578125,
+      "zones": [
+        "fence_line"
+      ],
+      "start_time": 1797219835.512541
+    },
+    {
+      "id": "1797219831.751252-7am412",
+      "camera": "warehouse_cam",
+      "label": "person",
+      "score": 0.7109375,
+      "zones": [],
+      "start_time": 1797219831.751252
+    },
+    {
+      "id": "1797219792.501763-mez07d",
+      "camera": "warehouse_cam",
+      "label": "person",
+      "score": 0.76171875,
+      "zones": [
+        "dock_person",
+        "fence_line"
+      ],
+      "start_time": 1797219792.501763
+    },
+    {
+      "id": "1797219781.760143-f2lrbo",
+      "camera": "warehouse_cam",
+      "label": "car",
+      "score": 0.74609375,
+      "zones": [
+        "fence_line"
+      ],
+      "start_time": 1797219781.760143
+    },
+    {
+      "id": "1797219777.922836-5qd003",
+      "camera": "warehouse_cam",
+      "label": "person",
+      "score": 0.701171875,
+      "zones": [],
+      "start_time": 1797219777.922836
+    }
+  ],
+  "recent_reviews": [
+    {
+      "id": "1797219401.086849-nalsi4",
+      "camera": "warehouse_cam",
+      "severity": "alert",
+      "start_time": 1797219401.086849,
+      "objects": [
+        "person"
+      ]
+    },
+    {
+      "id": "1797218704.751101-vijtac",
+      "camera": "warehouse_cam",
+      "severity": "alert",
+      "start_time": 1797218704.751101,
+      "objects": [
+        "car",
+        "person"
+      ]
+    },
+    {
+      "id": "1797218327.090358-zul1nv",
+      "camera": "warehouse_cam",
+      "severity": "alert",
+      "start_time": 1797218327.090358,
+      "objects": [
+        "car"
+      ]
+    },
+    {
+      "id": "1797218166.421715-59voag",
+      "camera": "warehouse_cam",
+      "severity": "alert",
+      "start_time": 1797218166.421715,
+      "objects": [
+        "car"
+      ]
+    },
+    {
+      "id": "1797217946.421643-wb18rn",
+      "camera": "warehouse_cam",
+      "severity": "alert",
+      "start_time": 1797217946.421643,
+      "objects": [
+        "car",
+        "person"
+      ]
+    },
+    {
+      "id": "1797217190.754926-q1ql6a",
+      "camera": "warehouse_cam",
+      "severity": "alert",
+      "start_time": 1797217190.754926,
+      "objects": [
+        "person",
+        "car"
+      ]
+    }
+  ]
+}

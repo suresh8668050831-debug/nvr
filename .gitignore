@@ -1,0 +1,9 @@
+# never publish secrets or large runtime files
+admin-password.txt
+.gh_token
+*.wal
+*.shm
+venv/
+__pycache__/
+*.pyc
+.DS_Store

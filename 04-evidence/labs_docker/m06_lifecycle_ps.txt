@@ -1,0 +1,53 @@
+    PID    PPID     ELAPSED CMD
+      1       0       02:40 /package/admin/s6/command/s6-svscan -d4 -- /run/service
+     18       1       02:39 s6-supervise s6-linux-init-shutdownd
+     19      18       02:39 /package/admin/s6-linux-init/command/s6-linux-init-shutdownd -d3 -c /run/s6/basedir -g 3000 -C -B
+     28       1       02:39 s6-supervise go2rtc-healthcheck
+     29       1       02:39 s6-supervise s6rc-fdholder
+     30       1       02:39 s6-supervise certsync
+     31       1       02:39 s6-supervise go2rtc
+     32       1       02:39 s6-supervise go2rtc-log
+     33       1       02:39 s6-supervise certsync-log
+     34       1       02:39 s6-supervise frigate-log
+     35       1       02:39 s6-supervise s6rc-oneshot-runner
+     36       1       02:39 s6-supervise frigate
+     37       1       02:39 s6-supervise nginx
+     38       1       02:39 s6-supervise nginx-log
+     47      29       02:39 /package/admin/s6-2.13.2.0/command/s6-fdholderd -1 -n 256 -i data/rules
+     52      35       02:39 /package/admin/s6/command/s6-ipcserverd -1 -- /package/admin/s6/command/s6-ipcserver-access -v0 -E -l0 -i data/rules -- /package/admin/s6/command/s6-sudod -t 30000 -- /package/admin/s6-rc/command/s6-rc-oneshot-run -l ../.. --
+    100      38       02:39 s6-log -b -- T 1 n0 s10000000 T /dev/shm/logs/nginx
+    101      34       02:39 s6-log -b -- T 1 n0 s10000000 T /dev/shm/logs/frigate
+    102      32       02:39 s6-log -b -- T 1 n0 s10000000 T /dev/shm/logs/go2rtc
+    103      33       02:39 s6-log -b -- T 1 n0 s10000000 T /dev/shm/logs/certsync
+    161      31       02:39 /usr/local/go2rtc/bin/go2rtc -config=/config/go2rtc_homekit.yml -config=/dev/shm/go2rtc.yaml
+    169      28       02:39 bash ./run.user go2rtc-healthcheck
+    170      36       02:39 python3 -u -m frigate
+    177      37       02:39 nginx: master process nginx -e stderr -c /tmp/nginx/conf/nginx.conf
+    324     177       02:38 nginx: worker process
+    337     177       02:38 nginx: worker process
+    338     177       02:38 nginx: worker process
+    339     177       02:38 nginx: worker process
+    341     177       02:38 nginx: cache manager process
+    495      30       02:37 bash ./run.user certsync
+    593     170       02:36 python3 -u -m frigate
+    599     170       02:36 /usr/bin/python3 -Wignore:::numpy.core.getlimits -c from multiprocessing.resource_tracker import main;main(4)
+    794     170       02:33 /usr/bin/python3 -Wignore:::numpy.core.getlimits -c from multiprocessing.forkserver import main; main(27, 28, ['sqlite3', 'numpy', 'cv2', 'peewee', 'zmq', 'ruamel.yaml', 'frigate.camera.maintainer'], **{'sys_path': ['/opt/frigate', '/usr/lib/python311.zip', '/usr/lib/python3.11', '/usr/lib/python3.11/lib-dynload', '/usr/local/lib/python3.11/dist-packages', '/usr/lib/python3/dist-packages']})
+    842     794       02:32 frigate.recording_manager
+    852     794       02:32 frigate.review_segment_manager
+    865     794       02:32 frigate.embeddings_manager
+    892     794       02:32 frigate.detector:cpu
+    912     794       02:32 frigate.output
+    946     794       02:32 frigate.audio_manager
+    947     912       02:32 /usr/lib/ffmpeg/8.0/bin/ffmpeg -threads 1 -f rawvideo -pix_fmt yuv420p -video_size 640x360 -i pipe: -threads 1 -f mpegts -s 1280x720 -codec:v mpeg1video -q 8 -bf 0 pipe:
+    952     912       02:32 /usr/lib/ffmpeg/8.0/bin/ffmpeg -threads 1 -f rawvideo -pix_fmt yuv420p -video_size 1280x720 -i pipe: -threads 1 -f mpegts -s 1280x720 -codec:v mpeg1video -q 8 -bf 0 pipe:
+    957     912       02:32 /usr/lib/ffmpeg/8.0/bin/ffmpeg -threads 1 -f rawvideo -pix_fmt yuv420p -video_size 1280x720 -i pipe: -threads 1 -f mpegts -s 1280x720 -codec:v mpeg1video -q 8 -bf 0 pipe:
+   1006     794       02:32 frigate.process:warehouse_cam
+   1075     794       02:31 frigate.capture:warehouse_cam
+   1130    1075       02:31 /usr/lib/ffmpeg/8.0/bin/ffmpeg -hide_banner -loglevel warning -threads 2 -user_agent FFmpeg Frigate/0.19.0-5cbfe3be -avoid_negative_ts make_zero -fflags +genpts+discardcorrupt -rtsp_transport tcp -timeout 10000000 -use_wallclock_as_timestamps 1 -i rtsp://host.docker.internal:8654/warehouse_cam_sub -r 5 -vf fps=5,scale=640:360 -threads 2 -f rawvideo -pix_fmt yuv420p pipe:
+   1138    1075       02:31 /usr/lib/ffmpeg/8.0/bin/ffmpeg -hide_banner -loglevel warning -threads 2 -user_agent FFmpeg Frigate/0.19.0-5cbfe3be -avoid_negative_ts make_zero -fflags +genpts+discardcorrupt -rtsp_transport tcp -timeout 10000000 -use_wallclock_as_timestamps 1 -i rtsp://host.docker.internal:8654/warehouse_cam_hq -f segment -segment_time 10 -segment_format mp4 -reset_timestamps 1 -strftime 1 -c:v copy -c:a aac /tmp/cache/warehouse_cam@%Y%m%d%H%M%S%z.mp4
+   1151     794       02:31 frigate.process:warehouse_cam_hq
+   1220     794       02:31 frigate.capture:warehouse_cam_hq
+   1274    1220       02:31 /usr/lib/ffmpeg/8.0/bin/ffmpeg -hide_banner -loglevel warning -threads 2 -user_agent FFmpeg Frigate/0.19.0-5cbfe3be -avoid_negative_ts make_zero -fflags +genpts+discardcorrupt -rtsp_transport tcp -timeout 10000000 -use_wallclock_as_timestamps 1 -i rtsp://host.docker.internal:8654/warehouse_cam_hq -f segment -segment_time 10 -segment_format mp4 -reset_timestamps 1 -strftime 1 -c:v copy -c:a aac /tmp/cache/warehouse_cam_hq@%Y%m%d%H%M%S%z.mp4 -r 5 -vf fps=5,scale=1280:720 -threads 2 -f rawvideo -pix_fmt yuv420p pipe:
+   2017     495       00:36 sleep 60
+   2079     169       00:29 sleep 30s
+   2268       0       00:00 ps -e -o pid,ppid,etime,cmd

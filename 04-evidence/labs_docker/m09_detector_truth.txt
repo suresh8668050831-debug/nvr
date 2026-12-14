@@ -1,0 +1,72 @@
+# Lab 09 - detector truth: dog vs person replay
+Date: 2026-12-14T08:54:06+05:30
+Frigate 0.19.0-5cbfe3be, CPU TFLite detector, model /config/model_cache/cpu_model.tflite
+
+== 1. Source values the handbook quotes ==
+$ grep -n -E fps|max_disappeared /home/balamanivannan/Downloads/visionguard-lab/src/frigate/frigate/config/camera/detect.py
+71:    fps: int = Field(
+79:        description="Number of consecutive detection hits required before creating a tracked object. Increase to reduce false initializations. Default value is fps divided by 2.",
+82:    max_disappeared: int | None = Field(
+rc=0
+
+== 2. Direct model replay on real frames (same tflite model the detector uses) ==
+Frames were cut from the actual replay clips, resized to 320x320, and run
+through cpu_model.tflite inside the frigate container.
+frame_dog_husky_1.jpg            DOG ABOVE 0.5        top=dog 0.641
+frame_dog_husky_3.jpg            DOG ABOVE 0.5        top=dog 0.746
+frame_dog_husky_8.jpg            DOG ABOVE 0.5        top=dog 0.754
+frame_dog_puppies_1.jpg          NO dog >= 0.5        top=chair 0.574
+frame_dog_puppies_10.jpg         NO dog >= 0.5        top=cup 0.598
+frame_dog_puppies_5.jpg          NO dog >= 0.5        top=vase 0.609
+frame_person_15.jpg              NO person >= 0.5     top=boat 0.707
+frame_person_3.jpg               PERSON ABOVE 0.5     top=person 0.547
+frame_person_8.jpg               NO person >= 0.5     top=airplane 0.477
+
+dog frames with dog >= 0.5: 3
+person frames with person >= 0.5: 1
+detail: evidence/labs_docker/m09_model_frames.txt
+
+== 3. Live pipeline: replayed clips on cameras ==
+Dog clip: Wikimedia Commons 'Howling Husky Dog.webm' (CC0), looped at 640x360
+10 fps, published to MediaMTX path dog_replay and consumed by temporary
+camera dog_cam (motion threshold 10, default 25 suppressed the small motion).
+Person clip: existing warehouse_cam feed (person-bicycle-car-detection.mp4).
+
+cameras in /api/stats:
+  warehouse_cam        camera_fps=5.0 detection_fps=24.0 quality=excellent detection_enabled=True
+  dog_cam              camera_fps=5.1 detection_fps=0.0 quality=excellent detection_enabled=True
+  warehouse_cam_hq     camera_fps=5.1 detection_fps=0.0 quality=excellent detection_enabled=False
+
+dog_cam events (real event rows from /api/events):
+count 3
+1797218279.658142-f1u71f dog_cam label=dog top_score=0.75 zones=[] snapshot=True clip=False
+1797218159.65773-d3jf5q dog_cam label=dog top_score=0.75 zones=[] snapshot=True clip=False
+1797218099.75972-qh484j dog_cam label=dog top_score=0.740234375 zones=[] snapshot=True clip=False
+labels seen on dog_cam: ['dog']
+person events on dog_cam: 0
+
+warehouse_cam events in the same window (person control):
+count 20 labels ['car', 'person']
+person events: 12
+dog events on warehouse_cam: 0
+1797218606.339032-peouqj warehouse_cam person 0.76953125
+1797218595.33386-p3s13j warehouse_cam car 0.7578125
+1797218591.672739-14l5xz warehouse_cam person 0.7109375
+1797218556.339252-62vmcj warehouse_cam person 0.7265625
+1797218541.502528-08gxz9 warehouse_cam car 0.765625
+1797218537.922395-spq7hu warehouse_cam person 0.705078125
+
+== 4. Snapshot for the strongest dog event ==
+event id: 1797218279.658142-f1u71f
+/home/balamanivannan/Downloads/visionguard-lab/evidence/labs_docker/m09_dog_event_snapshot.jpg: JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16, baseline, precision 8, 640x360, components 3
+
+== 5. Negative results ==
+- Puppy clip frames score cat/chair (0.3-0.6) and never dog >= 0.5:
+  the live pipeline made 0 dog events while that clip was playing.
+- Person frames at t=8 s and t=15 s misclassify as airplane/boat; the
+  tracked live clip still produced person events at 0.72-0.77.
+- Dog clip produced 0 person events (see labels seen on dog_cam above).
+
+Files: m09_detector_truth.txt, m09_model_frames.txt, m09_model_frames.json,
+m09_dog_events.json, m09_person_events.json, m09_dog_event_detail.json,
+m09_dog_event_snapshot.jpg

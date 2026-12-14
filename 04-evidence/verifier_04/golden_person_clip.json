@@ -1,0 +1,9 @@
+{
+  "verifier": "verifier_04_detection",
+  "case": "golden_person_clip",
+  "passed": true,
+  "event_id": "g1",
+  "evidence_files": [
+    "m21_replay.log"
+  ]
+}

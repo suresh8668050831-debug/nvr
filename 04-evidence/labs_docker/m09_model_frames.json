@@ -1,0 +1,605 @@
+[
+  {
+    "frame": "frame_dog_husky_1.jpg",
+    "expected": "dog",
+    "status": "DOG ABOVE 0.5",
+    "detections": [
+      {
+        "label": "dog",
+        "score": 0.641,
+        "box": [
+          0.012,
+          0.139,
+          0.982,
+          0.94
+        ]
+      },
+      {
+        "label": "suitcase",
+        "score": 0.336,
+        "box": [
+          -0.003,
+          0.145,
+          0.532,
+          0.986
+        ]
+      },
+      {
+        "label": "backpack",
+        "score": 0.23,
+        "box": [
+          -0.004,
+          0.297,
+          0.149,
+          0.844
+        ]
+      },
+      {
+        "label": "suitcase",
+        "score": 0.23,
+        "box": [
+          0.684,
+          0.033,
+          0.998,
+          0.96
+        ]
+      },
+      {
+        "label": "laptop",
+        "score": 0.219,
+        "box": [
+          0.74,
+          -0.0,
+          0.993,
+          0.496
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.219,
+        "box": [
+          0.038,
+          0.604,
+          0.915,
+          1.0
+        ]
+      }
+    ]
+  },
+  {
+    "frame": "frame_dog_husky_3.jpg",
+    "expected": "dog",
+    "status": "DOG ABOVE 0.5",
+    "detections": [
+      {
+        "label": "dog",
+        "score": 0.746,
+        "box": [
+          0.01,
+          0.105,
+          0.995,
+          0.942
+        ]
+      },
+      {
+        "label": "dog",
+        "score": 0.488,
+        "box": [
+          0.012,
+          0.632,
+          0.981,
+          1.0
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.238,
+        "box": [
+          0.004,
+          0.417,
+          0.723,
+          0.993
+        ]
+      },
+      {
+        "label": "dog",
+        "score": 0.23,
+        "box": [
+          -0.019,
+          0.727,
+          0.628,
+          1.002
+        ]
+      },
+      {
+        "label": "dog",
+        "score": 0.195,
+        "box": [
+          0.226,
+          0.454,
+          0.967,
+          0.99
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.188,
+        "box": [
+          0.677,
+          0.594,
+          0.87,
+          0.818
+        ]
+      }
+    ]
+  },
+  {
+    "frame": "frame_dog_husky_8.jpg",
+    "expected": "dog",
+    "status": "DOG ABOVE 0.5",
+    "detections": [
+      {
+        "label": "dog",
+        "score": 0.754,
+        "box": [
+          0.022,
+          0.065,
+          0.993,
+          0.843
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.285,
+        "box": [
+          -0.003,
+          0.831,
+          0.303,
+          0.996
+        ]
+      },
+      {
+        "label": "suitcase",
+        "score": 0.266,
+        "box": [
+          0.07,
+          0.734,
+          0.68,
+          0.998
+        ]
+      },
+      {
+        "label": "car",
+        "score": 0.254,
+        "box": [
+          -0.004,
+          0.064,
+          0.262,
+          0.981
+        ]
+      },
+      {
+        "label": "teddy bear",
+        "score": 0.246,
+        "box": [
+          0.575,
+          0.723,
+          0.997,
+          0.999
+        ]
+      },
+      {
+        "label": "teddy bear",
+        "score": 0.23,
+        "box": [
+          0.785,
+          0.595,
+          0.985,
+          0.833
+        ]
+      }
+    ]
+  },
+  {
+    "frame": "frame_dog_puppies_1.jpg",
+    "expected": "dog",
+    "status": "NO dog >= 0.5",
+    "detections": [
+      {
+        "label": "chair",
+        "score": 0.574,
+        "box": [
+          0.388,
+          0.76,
+          0.923,
+          0.972
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.547,
+        "box": [
+          0.403,
+          0.54,
+          0.634,
+          0.619
+        ]
+      },
+      {
+        "label": "chair",
+        "score": 0.523,
+        "box": [
+          0.179,
+          0.696,
+          0.827,
+          0.989
+        ]
+      },
+      {
+        "label": "cat",
+        "score": 0.512,
+        "box": [
+          0.477,
+          0.245,
+          0.733,
+          0.453
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.488,
+        "box": [
+          -0.003,
+          0.355,
+          0.152,
+          0.657
+        ]
+      },
+      {
+        "label": "clock",
+        "score": 0.488,
+        "box": [
+          0.542,
+          0.48,
+          0.61,
+          0.538
+        ]
+      }
+    ]
+  },
+  {
+    "frame": "frame_dog_puppies_10.jpg",
+    "expected": "dog",
+    "status": "NO dog >= 0.5",
+    "detections": [
+      {
+        "label": "cup",
+        "score": 0.598,
+        "box": [
+          0.401,
+          0.657,
+          0.609,
+          0.749
+        ]
+      },
+      {
+        "label": "vase",
+        "score": 0.477,
+        "box": [
+          0.37,
+          0.876,
+          0.626,
+          0.961
+        ]
+      },
+      {
+        "label": "cat",
+        "score": 0.453,
+        "box": [
+          0.444,
+          0.31,
+          0.635,
+          0.444
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.414,
+        "box": [
+          0.91,
+          -0.004,
+          0.953,
+          0.086
+        ]
+      },
+      {
+        "label": "remote",
+        "score": 0.359,
+        "box": [
+          0.544,
+          0.793,
+          0.605,
+          0.87
+        ]
+      },
+      {
+        "label": "book",
+        "score": 0.359,
+        "box": [
+          0.654,
+          0.405,
+          0.768,
+          0.541
+        ]
+      }
+    ]
+  },
+  {
+    "frame": "frame_dog_puppies_5.jpg",
+    "expected": "dog",
+    "status": "NO dog >= 0.5",
+    "detections": [
+      {
+        "label": "vase",
+        "score": 0.609,
+        "box": [
+          0.411,
+          0.763,
+          0.66,
+          0.842
+        ]
+      },
+      {
+        "label": "cup",
+        "score": 0.559,
+        "box": [
+          0.427,
+          0.546,
+          0.639,
+          0.636
+        ]
+      },
+      {
+        "label": "microwave",
+        "score": 0.535,
+        "box": [
+          0.38,
+          -0.008,
+          0.682,
+          0.226
+        ]
+      },
+      {
+        "label": "potted plant",
+        "score": 0.465,
+        "box": [
+          0.104,
+          0.629,
+          0.608,
+          0.973
+        ]
+      },
+      {
+        "label": "tv",
+        "score": 0.441,
+        "box": [
+          -0.0,
+          0.569,
+          0.174,
+          0.893
+        ]
+      },
+      {
+        "label": "cat",
+        "score": 0.414,
+        "box": [
+          0.455,
+          0.25,
+          0.648,
+          0.396
+        ]
+      }
+    ]
+  },
+  {
+    "frame": "frame_person_15.jpg",
+    "expected": "person",
+    "status": "NO person >= 0.5",
+    "detections": [
+      {
+        "label": "boat",
+        "score": 0.707,
+        "box": [
+          0.632,
+          0.099,
+          0.997,
+          0.375
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.293,
+        "box": [
+          0.88,
+          0.898,
+          0.894,
+          0.912
+        ]
+      },
+      {
+        "label": "airplane",
+        "score": 0.273,
+        "box": [
+          0.008,
+          0.204,
+          0.602,
+          0.989
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.246,
+        "box": [
+          0.954,
+          0.685,
+          1.0,
+          0.755
+        ]
+      },
+      {
+        "label": "airplane",
+        "score": 0.23,
+        "box": [
+          -0.003,
+          0.058,
+          0.4,
+          0.985
+        ]
+      },
+      {
+        "label": "airplane",
+        "score": 0.211,
+        "box": [
+          0.022,
+          0.029,
+          0.993,
+          0.986
+        ]
+      }
+    ]
+  },
+  {
+    "frame": "frame_person_3.jpg",
+    "expected": "person",
+    "status": "PERSON ABOVE 0.5",
+    "detections": [
+      {
+        "label": "person",
+        "score": 0.547,
+        "box": [
+          0.585,
+          0.71,
+          0.823,
+          0.778
+        ]
+      },
+      {
+        "label": "snowboard",
+        "score": 0.336,
+        "box": [
+          0.732,
+          0.711,
+          0.815,
+          0.75
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.211,
+        "box": [
+          0.881,
+          0.896,
+          0.896,
+          0.907
+        ]
+      },
+      {
+        "label": "surfboard",
+        "score": 0.211,
+        "box": [
+          0.949,
+          0.679,
+          0.999,
+          0.758
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.195,
+        "box": [
+          0.63,
+          0.707,
+          0.807,
+          0.763
+        ]
+      },
+      {
+        "label": "person",
+        "score": 0.18,
+        "box": [
+          0.636,
+          0.745,
+          0.714,
+          0.779
+        ]
+      }
+    ]
+  },
+  {
+    "frame": "frame_person_8.jpg",
+    "expected": "person",
+    "status": "NO person >= 0.5",
+    "detections": [
+      {
+        "label": "airplane",
+        "score": 0.477,
+        "box": [
+          -0.001,
+          0.099,
+          0.451,
+          0.989
+        ]
+      },
+      {
+        "label": "airplane",
+        "score": 0.465,
+        "box": [
+          0.015,
+          0.037,
+          0.936,
+          0.985
+        ]
+      },
+      {
+        "label": "boat",
+        "score": 0.285,
+        "box": [
+          0.95,
+          0.682,
+          0.999,
+          0.758
+        ]
+      },
+      {
+        "label": "airplane",
+        "score": 0.23,
+        "box": [
+          -0.006,
+          0.019,
+          0.642,
+          0.792
+        ]
+      },
+      {
+        "label": "kite",
+        "score": 0.195,
+        "box": [
+          0.097,
+          0.221,
+          0.134,
+          0.26
+        ]
+      },
+      {
+        "label": "bird",
+        "score": 0.188,
+        "box": [
+          0.876,
+          0.893,
+          0.892,
+          0.908
+        ]
+      }
+    ]
+  }
+]

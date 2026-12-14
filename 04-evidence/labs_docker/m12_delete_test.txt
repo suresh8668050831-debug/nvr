@@ -1,0 +1,10 @@
+before: 617 files, 399M
+after: 643 files, 416M
+2026-12-12 17:12:32.986938213  [2026-12-12 17:12:32] peewee_migrate.logs            INFO    : Done 036_add_recordings_stream_metadata
+2026-12-12 17:12:33.057683485  [2026-12-12 17:12:33] peewee_migrate.logs            INFO    : Migrate "037_add_recordings_stream_index"
+2026-12-12 17:12:33.058778185  [2026-12-12 17:12:33] peewee_migrate.logs            INFO    : sql ('CREATE INDEX IF NOT EXISTS "recordings_camera_stream_type_start_time" ON "recordings" ("camera", "stream_type", "start_time" DESC)', None)
+2026-12-12 17:12:33.059386280  [2026-12-12 17:12:33] peewee_migrate.logs            INFO    : sql ('DROP INDEX IF EXISTS "recordings_camera_stream_type"', None)
+2026-12-12 17:12:33.059984401  [2026-12-12 17:12:33] peewee_migrate.logs            INFO    : Done 037_add_recordings_stream_index
+2026-12-12 17:12:33.270203154  [2026-12-12 17:12:33] peewee_migrate.logs            INFO    : Migrate "040_add_recordings_audio_duration"
+2026-12-12 17:12:33.270908491  [2026-12-12 17:12:33] peewee_migrate.logs            INFO    : sql ('ALTER TABLE "recordings" ADD COLUMN "audio_duration" REAL', None)
+2026-12-12 17:12:33.274078769  [2026-12-12 17:12:33] peewee_migrate.logs            INFO    : Done 040_add_recordings_audio_duration

@@ -1,0 +1,16 @@
+events: 15
+person zones ['dock_person', 'fence_line'] snapshot True
+car zones ['fence_line'] snapshot False
+person zones [] snapshot False
+person zones ['dock_person'] snapshot True
+car zones ['fence_line'] snapshot False
+person zones [] snapshot False
+person zones ['dock_person', 'fence_line'] snapshot True
+car zones ['fence_line'] snapshot False
+in dock_person: 6 snapshots: 6
+outside dock_person: 9 snapshots: 3
+after zone deletion - events: 6 snapshots: 0
+  person ['fence_line'] snapshot False
+  car ['fence_line'] snapshot False
+  person [] snapshot False
+  person ['fence_line'] snapshot False
