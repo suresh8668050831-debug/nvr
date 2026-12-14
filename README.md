@@ -21,6 +21,7 @@ handbook against Frigate **0.19.0 (commit `5cbfe3be`)**.
 | `07-media/` | The test clips used by the labs: 720p, 360p, HEVC, a corrupt file, a person clip and two dog clips. |
 | `08-database-backup/` | The database backup taken in module 13 (3.4 MB). |
 | `09-frigate-source/` | The Frigate source code at the exact commit that was tested (`5cbfe3be`, version 0.19.0). |
+| `10-casts/` | 29 asciinema `.cast` recordings. Each one prints saved evidence, `REPORT.md`, `SETUP.md` or `docker ps`. They do not run the labs again. Play one with `asciinema play 10-casts/m09_detector_truth.cast`. |
 
 ## Results at a glance
 

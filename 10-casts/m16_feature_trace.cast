@@ -1,0 +1,7 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1797231876, "idle_time_limit": 2.0, "env": {"SHELL": "/bin/bash", "TERM": "xterm-256color"}, "title": "Module 16 - feature trace drill"}
+[0.002257, "o", "\u001b[1;36m== Module 16 - feature trace drill ==\u001b[0m\r\n\u001b[2mRead-only replay. Nothing is started, rebuilt or re-run.\u001b[0m\r\n"]
+[0.002508, "o", "\u001b[2mProject: /home/balamanivannan/Downloads/visionguard-lab\u001b[0m\r\n\r\n"]
+[0.505151, "o", "\u001b[1;33m$ show evidence/m16_feature_trace.md\u001b[0m\r\n"]
+[0.810439, "o", "# Lab 16 — Feature trace: Review screen\r\n\r\nVerified chain at commit `5cbfe3be`.\r\n\r\n1. Screen: `web/src/pages/Events.tsx` (route page).\r\n2. View: `web/src/views/events/` (review/event views).\r\n3. Type: `web/src/types/review.ts` -> `ReviewSegment` {id, camera, severity,\r\n   start_time, end_time?, thumb_path, has_been_reviewed, data}.\r\n4. Data hook: `web/src/hooks/use-api-filter.ts` (`useApiFilter`).\r\n5. Backend routes: `frigate/api/event.py` line 96 `\"/events\"`;\r\n   review auth paths in `frigate/api/auth.py` lines 114–115 (`/review`, `/reviews/`).\r\n6. Handler files exist: `frigate/api/event.py`, `frigate/api/media_auth.py`.\r\n\r\nNegative check: invented file `web/src/views/Review.tsx` does not exist —\r\nno invented path appears in this trace.\r\n\r\nEvidence: `evidence/static_results.json` (LAB16 checks).\r\n"]
+[0.810616, "o", "\r\n"]
+[1.512893, "o", "\u001b[1;36m== end of Module 16 - feature trace drill ==\u001b[0m\r\n"]

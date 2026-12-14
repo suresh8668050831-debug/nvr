@@ -1,0 +1,9 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1797231803, "idle_time_limit": 2.0, "env": {"SHELL": "/bin/bash", "TERM": "xterm-256color"}, "title": "Module 01 - inspect a real video file"}
+[0.002363, "o", "\u001b[1;36m== Module 01 - inspect a real video file ==\u001b[0m\r\n\u001b[2mRead-only replay. Nothing is started, rebuilt or re-run.\u001b[0m\r\n\u001b[2mProject: /home/balamanivannan/Downloads/visionguard-lab\u001b[0m\r\n\r\n"]
+[0.503936, "o", "\u001b[1;33m$ show evidence/m01_probe_720p.txt\u001b[0m\r\n"]
+[0.812832, "o", "== test_720p.mp4\r\ncodec_name=h264\r\nwidth=1280\r\nheight=720\r\navg_frame_rate=25/1\r\nbit_rate=78707\r\nfile_bytes=102259\r\n== test_360p.mp4\r\ncodec_name=h264\r\nwidth=640\r\nheight=360\r\navg_frame_rate=25/1\r\nbit_rate=42443\r\nfile_bytes=56930\r\n== test_720p_h265.mp4\r\ncodec_name=hevc\r\nwidth=1280\r\nheight=720\r\navg_frame_rate=25/1\r\nbit_rate=53217\r\nfile_bytes=72893\r\n"]
+[0.813339, "o", "\r\n"]
+[1.515518, "o", "\u001b[1;33m$ show evidence/m01_negative.txt\u001b[0m\r\n"]
+[1.818887, "o", "== NEG1: probe missing file\r\nmedia/does_not_exist.mp4: No such file or directory\r\nrc=1\r\n== NEG2: corrupt file\r\n[mov,mp4,m4a,3gp,3g2,mj2 @ 0xbef2dc0] moov atom not found\r\nmedia/corrupt.mp4: Invalid data found when processing input\r\nrc=1\r\n== NEG3: assert 360p is 1280 wide (must fail)\r\nassert failed as expected: width=640\r\n== storage math for 4 Mbps\r\nMB/s 0.5\r\nGB/h 1.8\r\nGB/day 43.2\r\n"]
+[1.818974, "o", "\r\n"]
+[2.520893, "o", "\u001b[1;36m== end of Module 01 - inspect a real video file ==\u001b[0m\r\n"]
