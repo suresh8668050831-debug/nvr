@@ -20,6 +20,7 @@ handbook against Frigate **0.19.0 (commit `5cbfe3be`)**.
 | `06-config/` | The running `config.yml`, `docker-compose.yml` and `labelmap.txt`. |
 | `07-media/` | The test clips used by the labs: 720p, 360p, HEVC, a corrupt file, a person clip and two dog clips. |
 | `08-database-backup/` | The database backup taken in module 13 (3.4 MB). |
+| `09-frigate-source/` | The Frigate source code at the exact commit that was tested (`5cbfe3be`, version 0.19.0). |
 
 ## Results at a glance
 
@@ -60,4 +61,13 @@ run it from this repository.
 name and password hash. Do not use this database outside the lab. The password file
 itself is not published here.
 
-Frigate itself is MIT licensed. Its source is not included in this repository.
+## Source code
+
+`09-frigate-source/` is a copy of the Frigate source at commit `5cbfe3be`
+(version 0.19.0), which is the version used in all the labs. It comes from
+https://github.com/blakeblackshear/frigate and is MIT licensed (see
+`09-frigate-source/LICENSE`). The `.git` history of Frigate is not copied, so
+this folder holds the files only.
+
+The `venv/`, `docker-media/` and `logs/` folders of the original working folder
+are not published, because they are large machine-made data and not source code.
